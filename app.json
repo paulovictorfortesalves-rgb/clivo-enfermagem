@@ -1,0 +1,30 @@
+{
+  "expo": {
+    "name": "Clivo Enfermagem",
+    "slug": "clivo-enfermagem",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/logo/ico.png",
+    "scheme": "clivo-enfermagem",
+    "userInterfaceStyle": "dark",
+    "backgroundColor": "#090B0A",
+    "assetBundlePatterns": [
+      "**/*"
+    ],
+    "ios": {
+      "supportsTablet": true
+    },
+    "android": {
+      "package": "com.clivo.enfermagem"
+    },
+    "plugins": [
+      "expo-sqlite",
+      "expo-secure-store"
+    ],
+    "extra": {
+      "eas": {
+        "projectId": "81ce6bfc-b14a-4cb3-9aec-1fa936db4816"
+      }
+    }
+  }
+}

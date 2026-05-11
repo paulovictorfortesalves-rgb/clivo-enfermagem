@@ -1,0 +1,13 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(Get-ChildItem -Force)",
+      "Bash(Select-Object Name, PSIsContainer)",
+      "Bash(npx tsc *)",
+      "Bash(npx expo *)",
+      "Bash(timeout 15)",
+      "Bash(Get-ChildItem -Path \"C:\\\\Users\\\\Paulo Victor\\\\OneDrive\\\\Desktop\\\\aplicativo para estudos enfermagem - Copia\" -Force)",
+      "Bash(node -e ' *)"
+    ]
+  }
+}

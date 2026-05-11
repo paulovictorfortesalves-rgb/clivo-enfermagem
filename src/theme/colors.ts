@@ -1,0 +1,20 @@
+export const colors = {
+  background: '#07090D',
+  surface: '#10141A',
+  elevated: '#171C23',
+  subtle: '#1D2530',
+  border: '#2A3542',
+  borderStrong: '#3A4654',
+  primary: '#3B82F6',
+  primarySoft: '#1D4ED8',
+  primaryMuted: '#93C5FD',
+  accent: '#D6A84F',
+  accentSoft: '#F1D58A',
+  danger: '#F87171',
+  success: '#49D3A0',
+  text: '#F6F8FB',
+  textSoft: '#D7DEE8',
+  muted: '#97A3B3',
+  mutedStrong: '#6F7B8B',
+  overlay: 'rgba(7, 9, 13, 0.72)'
+};
