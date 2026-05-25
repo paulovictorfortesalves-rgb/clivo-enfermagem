@@ -1,7 +1,8 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
-import { colors, radius, spacing, typography } from '../theme';
+import { colors, radius } from '../theme';
+import { AssistantAvatar } from './assistant/AssistantAvatar';
 
 type AssistantHeaderProps = {
   onBack?: () => void;
@@ -26,9 +27,7 @@ export function AssistantHeader({
           </Pressable>
         ) : null}
 
-        <View style={styles.avatar}>
-          <Ionicons color={colors.accentSoft} name="sparkles-outline" size={20} />
-        </View>
+        <AssistantAvatar borderColor={colors.border} size={52} />
 
         <View style={styles.copy}>
           <Text
@@ -37,7 +36,7 @@ export function AssistantHeader({
             numberOfLines={1}
             style={styles.title}
           >
-            Assistente Clivo
+            Airmedys
           </Text>
           <Text
             adjustsFontSizeToFit
@@ -45,7 +44,7 @@ export function AssistantHeader({
             numberOfLines={1}
             style={styles.subtitle}
           >
-            Consulta educacional
+            Assistente educacional de enfermagem
           </Text>
         </View>
       </View>
@@ -54,16 +53,6 @@ export function AssistantHeader({
 }
 
 const styles = StyleSheet.create({
-  avatar: {
-    alignItems: 'center',
-    backgroundColor: colors.subtle,
-    borderColor: colors.accent + '77',
-    borderRadius: 23,
-    borderWidth: 1,
-    height: 46,
-    justifyContent: 'center',
-    width: 46
-  },
   backButton: {
     alignItems: 'center',
     backgroundColor: colors.surface,
@@ -85,19 +74,19 @@ const styles = StyleSheet.create({
   identityRow: {
     alignItems: 'center',
     flexDirection: 'row',
-    gap: 9,
+    gap: 10,
     minWidth: 0,
     width: '100%'
   },
   subtitle: {
     color: colors.muted,
-    fontSize: 11,
+    fontSize: 12,
     fontWeight: '600',
     marginTop: 1
   },
   title: {
     color: colors.text,
-    fontSize: 18,
+    fontSize: 20,
     fontWeight: '900'
   }
 });

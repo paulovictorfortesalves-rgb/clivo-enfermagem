@@ -15,11 +15,13 @@
       "supportsTablet": true
     },
     "android": {
-      "package": "com.clivo.enfermagem"
+      "package": "com.clivo.enfermagem",
+      "softwareKeyboardLayoutMode": "resize"
     },
     "plugins": [
       "expo-sqlite",
-      "expo-secure-store"
+      "expo-secure-store",
+      "expo-font"
     ],
     "extra": {
       "eas": {

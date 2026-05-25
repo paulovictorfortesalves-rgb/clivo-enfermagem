@@ -24,7 +24,9 @@ export const medicationCalculators: CalculatorDefinition[] = [
         unit: 'horas'
       }
     ],
-    compute: ({ volume, tempo }) => {
+    compute: ({ volume: v, tempo: t }) => {
+      const volume = Number(v);
+      const tempo = Number(t);
       if (!volume || !tempo || volume <= 0 || tempo <= 0) return null;
       const minutos = tempo * 60;
       const gotas = (volume * 20) / minutos;
@@ -68,7 +70,9 @@ export const medicationCalculators: CalculatorDefinition[] = [
         unit: 'horas'
       }
     ],
-    compute: ({ volume, tempo }) => {
+    compute: ({ volume: v, tempo: t }) => {
+      const volume = Number(v);
+      const tempo = Number(t);
       if (!volume || !tempo || volume <= 0 || tempo <= 0) return null;
       const minutos = tempo * 60;
       const microgotas = (volume * 60) / minutos;
@@ -112,7 +116,9 @@ export const medicationCalculators: CalculatorDefinition[] = [
         unit: 'kg'
       }
     ],
-    compute: ({ doseKg, peso }) => {
+    compute: ({ doseKg: d, peso: p }) => {
+      const doseKg = Number(d);
+      const peso = Number(p);
       if (!doseKg || !peso || doseKg <= 0 || peso <= 0) return null;
       const total = doseKg * peso;
       return {
@@ -162,7 +168,10 @@ export const medicationCalculators: CalculatorDefinition[] = [
         unit: 'mg'
       }
     ],
-    compute: ({ doseAmpola, volumeAmpola, doseDesejada }) => {
+    compute: ({ doseAmpola: dA, volumeAmpola: vA, doseDesejada: dD }) => {
+      const doseAmpola = Number(dA);
+      const volumeAmpola = Number(vA);
+      const doseDesejada = Number(dD);
       if (!doseAmpola || !volumeAmpola || !doseDesejada) return null;
       if (doseAmpola <= 0 || volumeAmpola <= 0 || doseDesejada <= 0) return null;
       const volumeAspirar = (doseDesejada * volumeAmpola) / doseAmpola;

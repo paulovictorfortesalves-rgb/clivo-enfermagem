@@ -1,51 +1,33 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
 import type { ImageSourcePropType } from 'react-native';
+import { patientProfileIcons as patientProfileImageAssets } from '../assets/icons/patientProfiles/patientProfileIcons';
 
 export type AppIconName = keyof typeof Ionicons.glyphMap;
 export type AppImageIconSource = ImageSourcePropType;
 
-const appImageIcons = {
-  areas: require('../../assets/icones/areas.png'),
-  chat: require('../../assets/icones/chat.png'),
-  dama: require('../../assets/icones/dama.png'),
-  inicio: require('../../assets/icones/inicio.png'),
-  mais: require('../../assets/icones/mais.png')
-} satisfies Record<string, AppImageIconSource>;
-
-export type AppImageIconId = keyof typeof appImageIcons;
-
-const categoryImageIcons = {
-  admissoes: require('../../assets/icones/admissão.png'),
-  altas: require('../../assets/icones/altas.png'),
-  anotacoes: require('../../assets/icones/anotações.png'),
-  calculadoras: require('../../assets/icones/calculadoras.png'),
-  evolucoes: require('../../assets/icones/evoluções.png'),
-  escalas: require('../../assets/icones/escalas.png'),
-  medicamentos: require('../../assets/icones/medicamentos.png'),
-  procedimentos: require('../../assets/icones/procedimentos.png'),
-  protocolos: require('../../assets/icones/protocolos.png')
-} satisfies Record<string, AppImageIconSource>;
-
 const patientProfileImageIcons = {
-  adulto: require('../../assets/icones/adulto.png'),
-  crianca: require('../../assets/icones/criança.png'),
-  gestante: require('../../assets/icones/gestante.png'),
-  idoso: require('../../assets/icones/idoso.png'),
-  puerpera: require('../../assets/icones/puérpera.png'),
-  rn: require('../../assets/icones/RN.png')
+  adulto: patientProfileImageAssets.adulto,
+  crianca: patientProfileImageAssets.crianca,
+  gestante: patientProfileImageAssets.gestante,
+  idoso: patientProfileImageAssets.idoso,
+  puerpera: patientProfileImageAssets.puerpera,
+  rn: patientProfileImageAssets.rn,
+  outro: patientProfileImageAssets.outro,
+  'outro perfil': patientProfileImageAssets.outro
 } satisfies Record<string, AppImageIconSource>;
 
 
 const categoryIcons: Record<string, AppIconName> = {
-  admissoes: 'enter-outline',
-  altas: 'exit-outline',
-  anotacoes: 'create-outline',
+  admissoes: 'person-add-outline',
+  altas: 'bed-outline',
+  anotacoes: 'clipboard-outline',
   calculadoras: 'calculator-outline',
   evolucoes: 'document-text-outline',
-  escalas: 'stats-chart-outline',
+  escalas: 'bar-chart-outline',
   medicamentos: 'medkit-outline',
   procedimentos: 'medical-outline',
-  protocolos: 'shield-checkmark-outline'
+  protocolos: 'shield-checkmark-outline',
+  vacinacao: 'shield-checkmark-outline'
 };
 
 const patientProfileIcons: Record<string, AppIconName> = {
@@ -59,12 +41,6 @@ const patientProfileIcons: Record<string, AppIconName> = {
 
 export function getCategoryIcon(categoryId: string): AppIconName {
   return categoryIcons[categoryId] ?? 'folder-open-outline';
-}
-
-export function getCategoryImageIcon(
-  categoryId: string | null | undefined
-): AppImageIconSource | undefined {
-  return getImageIcon(categoryImageIcons, categoryId);
 }
 
 export function getPatientProfileIcon(profileId: string): AppIconName {
@@ -104,7 +80,7 @@ export function getContentTypeIcon(type: string): AppIconName {
     return 'medical-outline';
   }
 
-  if (normalized.includes('protocolo')) {
+  if (normalized.includes('protocolo') || normalized.includes('vacina')) {
     return 'shield-checkmark-outline';
   }
 
@@ -118,57 +94,6 @@ export function getContentTypeIcon(type: string): AppIconName {
 
   return 'document-text-outline';
 }
-
-export function getContentTypeImageIcon(
-  type: string | null | undefined
-): AppImageIconSource | undefined {
-  const normalized = normalizeIconKey(type ?? '');
-
-  if (normalized.includes('evolucao')) {
-    return categoryImageIcons.evolucoes;
-  }
-
-  if (normalized.includes('admissao')) {
-    return categoryImageIcons.admissoes;
-  }
-
-  if (normalized.includes('alta')) {
-    return categoryImageIcons.altas;
-  }
-
-  if (normalized.includes('anotacao')) {
-    return categoryImageIcons.anotacoes;
-  }
-
-  if (normalized.includes('calculadora') || normalized.includes('calculo')) {
-    return categoryImageIcons.calculadoras;
-  }
-
-  if (normalized.includes('medicamento')) {
-    return categoryImageIcons.medicamentos;
-  }
-
-  if (normalized.includes('procedimento')) {
-    return categoryImageIcons.procedimentos;
-  }
-
-  if (normalized.includes('protocolo')) {
-    return categoryImageIcons.protocolos;
-  }
-
-  if (normalized.includes('escala')) {
-    return categoryImageIcons.escalas;
-  }
-
-  return undefined;
-}
-
-export function getAppImageIcon(
-  iconId: AppImageIconId | string
-): AppImageIconSource | undefined {
-  return getImageIcon(appImageIcons, iconId);
-}
-
 
 function getImageIcon(
   icons: Record<string, AppImageIconSource>,

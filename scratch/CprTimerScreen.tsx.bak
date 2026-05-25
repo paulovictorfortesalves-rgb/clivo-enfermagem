@@ -1,0 +1,717 @@
+import { type ComponentProps, useEffect, useRef, useState } from 'react';
+import {
+  Pressable,
+  ScrollView,
+  StyleSheet,
+  Text,
+  useWindowDimensions,
+  View
+} from 'react-native';
+import { useNavigation } from '@react-navigation/native';
+import { NativeStackNavigationProp } from '@react-navigation/native-stack';
+import { SafeAreaView } from 'react-native-safe-area-context';
+import Ionicons from '@expo/vector-icons/Ionicons';
+
+import { RootStackParamList } from '../navigation/types';
+import { useAppTheme } from '../theme';
+
+type CprNavigation = NativeStackNavigationProp<RootStackParamList, 'CprTimer'>;
+type IoniconName = ComponentProps<typeof Ionicons>['name'];
+
+type CprEvent = {
+  id: string;
+  name: string;
+  timeLabel: string;
+  timestamp: number;
+  type: 'shock' | 'medication' | 'airway' | 'rhythm_check' | 'start';
+};
+
+type QuickChip = {
+  label: string;
+  icon: IoniconName;
+  onPress: () => void;
+};
+
+const CYCLE_DURATION_SEC = 120;
+const SCREEN_HORIZONTAL_PADDING = 20;
+const RECORD_CARD_GAP = 12;
+
+export function CprTimerScreen() {
+  const navigation = useNavigation<CprNavigation>();
+  const { width: screenWidth } = useWindowDimensions();
+  const { colors, isDark } = useAppTheme();
+  const [isRunning, setIsRunning] = useState(false);
+  const [elapsedSeconds, setElapsedSeconds] = useState(0);
+  const [events, setEvents] = useState<CprEvent[]>([]);
+  const [showLog, setShowLog] = useState(false);
+
+  const timerRef = useRef<NodeJS.Timeout | null>(null);
+  const recordCardWidth =
+    (screenWidth - SCREEN_HORIZONTAL_PADDING * 2 - RECORD_CARD_GAP) / 2;
+
+  useEffect(() => {
+    if (isRunning) {
+      timerRef.current = setInterval(() => {
+        setElapsedSeconds((prev) => prev + 1);
+      }, 1000);
+    } else if (timerRef.current) {
+      clearInterval(timerRef.current);
+    }
+
+    return () => {
+      if (timerRef.current) clearInterval(timerRef.current);
+    };
+  }, [isRunning]);
+
+  function formatTime(totalSeconds: number) {
+    const m = Math.floor(totalSeconds / 60)
+      .toString()
+      .padStart(2, '0');
+    const s = (totalSeconds % 60).toString().padStart(2, '0');
+    return `${m}:${s}`;
+  }
+
+  function navigateToCategory(categoryId: string) {
+    navigation.navigate('Category', { categoryId });
+  }
+
+  function openSearch(initialQuery: string) {
+    navigation.navigate('MainTabs', {
+      screen: 'Buscar',
+      params: { initialQuery }
+    });
+  }
+
+  function toggleTimer() {
+    if (!isRunning && elapsedSeconds === 0) {
+      addEvent('Início da RCP', 'start');
+    }
+    setIsRunning(!isRunning);
+  }
+
+  function resetTimer() {
+    setIsRunning(false);
+    setElapsedSeconds(0);
+    setEvents([]);
+  }
+
+  function addEvent(name: string, type: CprEvent['type']) {
+    const newEvent: CprEvent = {
+      id: Date.now().toString() + Math.random().toString(36).slice(2, 6),
+      name,
+      timeLabel: formatTime(elapsedSeconds),
+      timestamp: Date.now(),
+      type
+    };
+    setEvents((prev) => [newEvent, ...prev]);
+  }
+
+  const quickChips: QuickChip[] = [
+    {
+      label: 'Glasgow',
+      icon: 'bar-chart-outline',
+      onPress: () => openSearch('Glasgow')
+    },
+    {
+      label: 'PAM',
+      icon: 'pulse-outline',
+      onPress: () => openSearch('PAM')
+    },
+    {
+      label: 'Gotejamento',
+      icon: 'water-outline',
+      onPress: () => openSearch('Gotejamento')
+    },
+    {
+      label: 'Medicamentos',
+      icon: 'medkit-outline',
+      onPress: () => navigateToCategory('medicamentos')
+    },
+    {
+      label: 'Protocolos',
+      icon: 'shield-checkmark-outline',
+      onPress: () => navigateToCategory('protocolos')
+    }
+  ];
+
+  const secondsInCurrentCycle = elapsedSeconds % CYCLE_DURATION_SEC;
+  const isTimeToCheckRhythm =
+    isRunning && elapsedSeconds > 0 && secondsInCurrentCycle === 0;
+  const isApproachingCycleEnd =
+    isRunning &&
+    CYCLE_DURATION_SEC - secondsInCurrentCycle <= 10 &&
+    secondsInCurrentCycle !== 0;
+
+  return (
+    <SafeAreaView style={[styles.container, { backgroundColor: colors.background }]}>
+      <ScrollView
+        contentContainerStyle={styles.scrollContent}
+        showsVerticalScrollIndicator={false}
+      >
+        <View style={styles.emergencyHeader}>
+          <Text style={[styles.emergencyTitle, { color: colors.text }]}>Modo Emergência</Text>
+          <Pressable
+            accessibilityLabel="Fechar modo emergência"
+            onPress={() => navigation.goBack()}
+            style={[
+              styles.closeButton,
+              { backgroundColor: colors.card, borderColor: colors.border }
+            ]}
+          >
+            <Ionicons color={colors.text} name="close" size={22} />
+          </Pressable>
+        </View>
+
+        <View
+          style={[
+            styles.rcpCard,
+            {
+              backgroundColor: colors.card,
+              borderColor: colors.border,
+              shadowOpacity: isDark ? 0 : 0.06
+            }
+          ]}
+        >
+          <View style={styles.rcpHeader}>
+            <View>
+              <Text style={[styles.rcpLabel, { color: colors.primary }]}>CONTROLE DE RCP</Text>
+              <Text style={[styles.rcpTitle, { color: colors.text }]}>Ciclo de 2 minutos</Text>
+            </View>
+            <View style={[styles.rcpBadge, { backgroundColor: colors.primarySoft, borderColor: colors.primaryMuted + '66' }]}>
+              <Ionicons color={colors.primary} name="time-outline" size={15} />
+              <Text style={[styles.rcpBadgeText, { color: colors.primary }]}>RCP</Text>
+            </View>
+          </View>
+
+          <Text style={[styles.timerLabel, { color: colors.textSecondary }]}>TEMPO DE PARADA</Text>
+          <Text
+            style={[
+              styles.timerText,
+              { color: colors.text },
+              isApproachingCycleEnd && styles.timerWarning
+            ]}
+          >
+            {formatTime(elapsedSeconds)}
+          </Text>
+
+          <View
+            style={[
+              styles.rhythmBox,
+              { backgroundColor: colors.surface, borderColor: colors.border }
+            ]}
+          >
+            <Text style={[styles.rhythmLabel, { color: colors.textSecondary }]}>Próxima checagem de ritmo</Text>
+            <Text style={[styles.rhythmTime, { color: colors.primary }, isTimeToCheckRhythm && styles.rhythmAlert]}>
+              {isTimeToCheckRhythm
+                ? 'CHECAR RITMO AGORA'
+                : formatTime(CYCLE_DURATION_SEC - secondsInCurrentCycle)}
+            </Text>
+          </View>
+
+          <View style={styles.controlsRow}>
+            <Pressable
+              onPress={toggleTimer}
+              style={[
+                styles.startControlButton,
+                isRunning ? styles.pauseButton : styles.playButton
+              ]}
+            >
+              <Ionicons
+                color="#FFFFFF"
+                name={isRunning ? 'pause' : 'play'}
+                size={20}
+              />
+              <Text style={styles.startControlButtonText}>
+                {isRunning ? 'Pausar' : elapsedSeconds === 0 ? 'Iniciar RCP' : 'Retomar'}
+              </Text>
+            </Pressable>
+
+            {elapsedSeconds > 0 && !isRunning ? (
+              <Pressable onPress={resetTimer} style={styles.resetButton}>
+                <Ionicons color="#DC2626" name="refresh-outline" size={18} />
+                <Text style={styles.resetButtonText}>Zerar</Text>
+              </Pressable>
+            ) : null}
+          </View>
+        </View>
+
+        <Text style={[styles.quickRecordsTitle, { color: colors.text }]}>Registros rápidos</Text>
+        <View style={styles.quickRecordsGrid}>
+          <EmergencyEventButton
+            disabled={!isRunning}
+            icon="flash-outline"
+            iconBg="#FEE2E2"
+            label="Choque"
+            onPress={() => addEvent('Choque aplicado', 'shock')}
+            tone="#DC2626"
+            width={recordCardWidth}
+          />
+          <EmergencyEventButton
+            disabled={!isRunning}
+            icon="medical-outline"
+            iconBg="#F0E5FF"
+            label="Adrenalina"
+            onPress={() => addEvent('Adrenalina', 'medication')}
+            tone="#7C3AED"
+            width={recordCardWidth}
+          />
+          <EmergencyEventButton
+            disabled={!isRunning}
+            icon="medical-outline"
+            iconBg="#E3F2FF"
+            label="Amiodarona"
+            onPress={() => addEvent('Amiodarona', 'medication')}
+            tone="#2563EB"
+            width={recordCardWidth}
+          />
+          <EmergencyEventButton
+            disabled={!isRunning}
+            icon="git-network-outline"
+            iconBg="#DDF8EF"
+            label="Via aérea"
+            onPress={() => addEvent('Via aérea avançada', 'airway')}
+            tone="#14B8A6"
+            width={recordCardWidth}
+          />
+        </View>
+
+        <View style={styles.sectionHeader}>
+          <Text style={[styles.sectionTitle, { color: colors.text }]}>Mais usados</Text>
+        </View>
+
+        <View style={styles.chipList}>
+          {quickChips.map((chip) => (
+            <Pressable
+              key={chip.label}
+              onPress={chip.onPress}
+              style={({ pressed }) => [
+                styles.quickChip,
+                { backgroundColor: colors.card, borderColor: colors.border },
+                pressed && styles.pressedCard
+              ]}
+            >
+              <Ionicons color={colors.primary} name={chip.icon} size={16} />
+              <Text style={[styles.quickChipText, { color: colors.text }]}>{chip.label}</Text>
+            </Pressable>
+          ))}
+        </View>
+
+        <View
+          style={[
+            styles.timelineCard,
+            { backgroundColor: colors.card, borderColor: colors.border }
+          ]}
+        >
+          <View style={styles.timelineHeader}>
+            <View>
+              <Text style={styles.timelineTopLabel}>SESSÃO ATUAL</Text>
+              <Text style={[styles.timelineTitle, { color: colors.text }]}>Linha do tempo ({events.length})</Text>
+            </View>
+            <Pressable onPress={() => setShowLog(!showLog)} style={styles.timelineToggle}>
+              <Text style={[styles.timelineAction, { color: colors.primary }]}>
+                {showLog ? 'Ocultar' : 'Ver histórico'}
+              </Text>
+              <Ionicons
+                color={colors.primary}
+                name={showLog ? 'chevron-up' : 'chevron-down'}
+                size={18}
+              />
+            </Pressable>
+          </View>
+
+          {showLog ? (
+            <View style={styles.timelineList}>
+              {events.length === 0 ? (
+                <Text style={[styles.emptyTimeline, { color: colors.textSecondary }]}>Nenhum evento registrado ainda.</Text>
+              ) : (
+                events.map((item) => (
+                  <View
+                    key={item.id}
+                    style={[styles.timelineItem, { borderTopColor: colors.border }]}
+                  >
+                    <Text style={styles.timelineTime}>{item.timeLabel}</Text>
+                    <View style={styles.timelineCopy}>
+                      <Text style={[styles.timelineName, { color: colors.text }]}>{item.name}</Text>
+                      <Text style={styles.timelineClock}>
+                        {new Date(item.timestamp).toLocaleTimeString([], {
+                          hour: '2-digit',
+                          minute: '2-digit',
+                          second: '2-digit'
+                        })}
+                      </Text>
+                    </View>
+                  </View>
+                ))
+              )}
+            </View>
+          ) : null}
+        </View>
+      </ScrollView>
+    </SafeAreaView>
+  );
+}
+
+type EmergencyEventButtonProps = {
+  disabled: boolean;
+  icon: IoniconName;
+  iconBg: string;
+  label: string;
+  onPress: () => void;
+  tone: string;
+  width: number;
+};
+
+function EmergencyEventButton({
+  disabled,
+  icon,
+  iconBg,
+  label,
+  onPress,
+  tone,
+  width
+}: EmergencyEventButtonProps) {
+  const { colors, isDark } = useAppTheme();
+
+  return (
+    <Pressable
+      disabled={disabled}
+      onPress={onPress}
+      style={({ pressed }) => [
+        styles.recordCard,
+        {
+          backgroundColor: colors.card,
+          borderColor: colors.border,
+          width
+        },
+        disabled && styles.disabledRecordCard,
+        pressed && !disabled && styles.pressedCard
+      ]}
+    >
+      <View style={[styles.recordIconBox, { backgroundColor: isDark ? `${tone}24` : iconBg }]}>
+        <Ionicons color={tone} name={icon} size={30} />
+      </View>
+      <Text style={[styles.recordText, { color: colors.text }]}>{label}</Text>
+    </Pressable>
+  );
+}
+
+const styles = StyleSheet.create({
+  chipList: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    gap: 10
+  },
+  closeButton: {
+    alignItems: 'center',
+    backgroundColor: '#FFFFFF',
+    borderColor: '#E5E7EB',
+    borderRadius: 14,
+    borderWidth: 1,
+    height: 42,
+    justifyContent: 'center',
+    width: 42
+  },
+  container: {
+    backgroundColor: '#F8FAFC',
+    flex: 1
+  },
+  controlsRow: {
+    alignItems: 'center',
+    justifyContent: 'center',
+    marginTop: 18
+  },
+  disabledRecordCard: {
+    opacity: 0.48
+  },
+  emergencyHeader: {
+    alignItems: 'center',
+    backgroundColor: 'transparent',
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    paddingBottom: 8,
+    paddingTop: 16
+  },
+  emergencyTitle: {
+    color: '#111827',
+    fontSize: 30,
+    fontWeight: '900',
+    lineHeight: 36
+  },
+  emptyTimeline: {
+    color: '#64748B',
+    fontSize: 13,
+    fontStyle: 'italic',
+    marginTop: 12,
+    textAlign: 'center'
+  },
+  pauseButton: {
+    backgroundColor: '#F97316',
+    shadowColor: '#F97316'
+  },
+  playButton: {
+    backgroundColor: '#14B8A6',
+    shadowColor: '#14B8A6'
+  },
+  pressedCard: {
+    opacity: 0.86,
+    transform: [{ scale: 0.98 }]
+  },
+  quickChip: {
+    alignItems: 'center',
+    backgroundColor: '#FFFFFF',
+    borderColor: '#E5E7EB',
+    borderRadius: 999,
+    borderWidth: 1,
+    flexDirection: 'row',
+    gap: 7,
+    paddingHorizontal: 13,
+    paddingVertical: 9
+  },
+  quickChipText: {
+    color: '#111827',
+    fontSize: 13,
+    fontWeight: '800'
+  },
+  quickRecordsGrid: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    gap: RECORD_CARD_GAP,
+    marginTop: 12
+  },
+  quickRecordsTitle: {
+    color: '#111827',
+    fontSize: 18,
+    fontWeight: '900',
+    marginTop: 24
+  },
+  rcpBadge: {
+    alignItems: 'center',
+    backgroundColor: '#ECFEFF',
+    borderColor: '#CCFBF1',
+    borderRadius: 999,
+    borderWidth: 1,
+    flexDirection: 'row',
+    gap: 5,
+    paddingHorizontal: 10,
+    paddingVertical: 6
+  },
+  rcpBadgeText: {
+    color: '#0F766E',
+    fontSize: 12,
+    fontWeight: '900'
+  },
+  rcpCard: {
+    backgroundColor: '#FFFFFF',
+    borderColor: '#E5E7EB',
+    borderRadius: 24,
+    borderWidth: 1,
+    elevation: 3,
+    marginTop: 10,
+    padding: 20,
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: 4 },
+    shadowOpacity: 0.06,
+    shadowRadius: 12
+  },
+  rcpHeader: {
+    alignItems: 'flex-start',
+    flexDirection: 'row',
+    justifyContent: 'space-between'
+  },
+  rcpLabel: {
+    color: '#14B8A6',
+    fontSize: 12,
+    fontWeight: '900',
+    letterSpacing: 0.8
+  },
+  rcpTitle: {
+    color: '#111827',
+    fontSize: 22,
+    fontWeight: '900',
+    marginTop: 4
+  },
+  recordCard: {
+    alignItems: 'center',
+    backgroundColor: '#FFFFFF',
+    borderColor: '#E5E7EB',
+    borderRadius: 18,
+    borderWidth: 1,
+    justifyContent: 'center',
+    minHeight: 86,
+    paddingHorizontal: 10,
+    paddingVertical: 14
+  },
+  recordIconBox: {
+    alignItems: 'center',
+    borderRadius: 16,
+    height: 48,
+    justifyContent: 'center',
+    width: 48
+  },
+  recordText: {
+    color: '#111827',
+    fontSize: 14,
+    fontWeight: '800',
+    marginTop: 8,
+    textAlign: 'center'
+  },
+  resetButton: {
+    alignItems: 'center',
+    alignSelf: 'center',
+    flexDirection: 'row',
+    gap: 6,
+    marginTop: 12,
+    paddingHorizontal: 10,
+    paddingVertical: 6
+  },
+  resetButtonText: {
+    color: '#DC2626',
+    fontSize: 14,
+    fontWeight: '900'
+  },
+  rhythmAlert: {
+    color: '#DC2626',
+    fontSize: 22
+  },
+  rhythmBox: {
+    alignItems: 'center',
+    backgroundColor: '#F8FAFC',
+    borderColor: '#E5E7EB',
+    borderRadius: 18,
+    borderWidth: 1,
+    marginTop: 14,
+    paddingVertical: 14
+  },
+  rhythmLabel: {
+    color: '#64748B',
+    fontSize: 13,
+    fontWeight: '800'
+  },
+  rhythmTime: {
+    color: '#14B8A6',
+    fontFamily: 'monospace',
+    fontSize: 28,
+    fontWeight: '900',
+    marginTop: 4
+  },
+  scrollContent: {
+    paddingBottom: 44,
+    paddingHorizontal: SCREEN_HORIZONTAL_PADDING,
+    paddingTop: 0
+  },
+  sectionHeader: {
+    marginBottom: 12,
+    marginTop: 24
+  },
+  sectionTitle: {
+    color: '#111827',
+    fontSize: 22,
+    fontWeight: '900'
+  },
+  startControlButton: {
+    alignItems: 'center',
+    alignSelf: 'center',
+    borderRadius: 29,
+    elevation: 4,
+    flexDirection: 'row',
+    gap: 10,
+    height: 58,
+    justifyContent: 'center',
+    minWidth: 220,
+    paddingHorizontal: 22,
+    shadowOffset: { width: 0, height: 5 },
+    shadowOpacity: 0.22,
+    shadowRadius: 12
+  },
+  startControlButtonText: {
+    color: '#FFFFFF',
+    fontSize: 17,
+    fontWeight: '900'
+  },
+  timelineAction: {
+    color: '#14B8A6',
+    fontSize: 13,
+    fontWeight: '900'
+  },
+  timelineCard: {
+    backgroundColor: '#FFFFFF',
+    borderColor: '#E5E7EB',
+    borderRadius: 18,
+    borderWidth: 1,
+    marginTop: 18,
+    padding: 16
+  },
+  timelineClock: {
+    color: '#94A3B8',
+    fontSize: 12,
+    fontWeight: '600',
+    marginTop: 2
+  },
+  timelineCopy: {
+    flex: 1,
+    marginLeft: 12
+  },
+  timelineHeader: {
+    alignItems: 'center',
+    flexDirection: 'row',
+    justifyContent: 'space-between'
+  },
+  timelineItem: {
+    borderTopColor: '#E5E7EB',
+    borderTopWidth: 1,
+    flexDirection: 'row',
+    paddingVertical: 12
+  },
+  timelineList: {
+    marginTop: 12
+  },
+  timelineName: {
+    color: '#111827',
+    fontSize: 14,
+    fontWeight: '800'
+  },
+  timelineTime: {
+    color: '#14B8A6',
+    fontFamily: 'monospace',
+    fontSize: 14,
+    fontWeight: '900',
+    width: 54
+  },
+  timelineTitle: {
+    color: '#111827',
+    fontSize: 20,
+    fontWeight: '900',
+    marginTop: 4
+  },
+  timelineToggle: {
+    alignItems: 'center',
+    flexDirection: 'row',
+    gap: 5,
+    paddingVertical: 6
+  },
+  timelineTopLabel: {
+    color: '#14B8A6',
+    fontSize: 12,
+    fontWeight: '900',
+    letterSpacing: 0.8
+  },
+  timerLabel: {
+    color: '#64748B',
+    fontSize: 12,
+    fontWeight: '900',
+    letterSpacing: 1,
+    marginTop: 18
+  },
+  timerText: {
+    color: '#111827',
+    fontFamily: 'monospace',
+    fontSize: 64,
+    fontWeight: '900',
+    includeFontPadding: false,
+    marginTop: 8,
+    textAlign: 'center'
+  },
+  timerWarning: {
+    color: '#F97316'
+  }
+});

@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import {
   RouteProp,
@@ -24,7 +24,7 @@ import {
   toggleFavorite
 } from '../services/contentService';
 import { RootStackParamList, RootTabParamList } from '../navigation/types';
-import { colors, radius, sharedStyles, spacing, typography } from '../theme';
+import { sharedStyles, spacing, typography, useAppTheme, type AppThemeColors } from '../theme';
 import { Category, ClinicalItem, RecentSearch } from '../types/content';
 
 type SearchRoute = RouteProp<RootTabParamList, 'Buscar'>;
@@ -33,6 +33,8 @@ type SearchNavigation = NativeStackNavigationProp<RootStackParamList>;
 export function SearchScreen() {
   const route = useRoute<SearchRoute>();
   const navigation = useNavigation<SearchNavigation>();
+  const { colors, isDark } = useAppTheme();
+  const styles = useMemo(() => getStyles(colors, isDark), [colors, isDark]);
   const [query, setQuery] = useState(route.params?.initialQuery ?? '');
   const [debouncedQuery, setDebouncedQuery] = useState(
     route.params?.initialQuery ?? ''
@@ -177,8 +179,8 @@ export function SearchScreen() {
 
   return (
     <ScreenContainer scroll>
-      <Text style={sharedStyles.screenTitle}>Buscar</Text>
-      <Text style={[sharedStyles.screenSubtitle, styles.subtitle]}>
+      <Text style={[sharedStyles.screenTitle, { color: colors.text }]}>Buscar</Text>
+      <Text style={[sharedStyles.screenSubtitle, styles.subtitle, { color: colors.textSecondary }]}>
         Pesquise em evoluções, admissões, calculadoras, medicamentos, protocolos e escalas offline.
       </Text>
 
@@ -197,9 +199,13 @@ export function SearchScreen() {
             <Pressable
               key={category.id}
               onPress={() => selectCategory(category)}
-              style={[styles.chip, active && styles.chipActive]}
+              style={[
+                styles.chip,
+                { backgroundColor: colors.card, borderColor: colors.border },
+                active && { backgroundColor: colors.primarySoft, borderColor: colors.primary }
+              ]}
             >
-              <Text style={[styles.chipText, active && styles.chipTextActive]}>
+              <Text style={[styles.chipText, { color: active ? colors.primary : colors.textSecondary }]}>
                 {category.name}
               </Text>
             </Pressable>
@@ -221,17 +227,40 @@ export function SearchScreen() {
           searching={searching}
         />
       ) : (
-        <SearchStartState
-          favoriteIds={favoriteIds}
-          onOpenItem={openItem}
-          onSelectRecentSearch={selectRecentSearch}
-          onToggleFavorite={handleToggleFavorite}
-          recentItems={recentItems}
-          recentSearches={recentSearches}
-        />
+        <SearchStartState />
       )}
     </ScreenContainer>
   );
+}
+
+type ResultGroup = {
+  categoryId: string;
+  categoryName: string;
+  categoryColor: string;
+  items: ClinicalItem[];
+};
+
+function groupResultsByCategory(items: ClinicalItem[], defaultTeal: string): ResultGroup[] {
+  const groups = new Map<string, ResultGroup>();
+
+  items.forEach((item) => {
+    const categoryId = item.category_id;
+    const currentGroup = groups.get(categoryId);
+
+    if (currentGroup) {
+      currentGroup.items.push(item);
+      return;
+    }
+
+    groups.set(categoryId, {
+      categoryColor: item.category_color ?? defaultTeal,
+      categoryId,
+      categoryName: item.category_name ?? item.category_id,
+      items: [item]
+    });
+  });
+
+  return Array.from(groups.values());
 }
 
 type SearchResultsProps = {
@@ -251,21 +280,44 @@ function SearchResults({
   results,
   searching
 }: SearchResultsProps) {
+  const { colors, isDark } = useAppTheme();
+  const styles = useMemo(() => getStyles(colors, isDark), [colors, isDark]);
+  const groupedResults = useMemo(() => groupResultsByCategory(results, colors.teal), [results, colors.teal]);
+
   return (
     <View>
-      <Text style={styles.resultLabel}>{label}</Text>
+      <Text style={[styles.resultLabel, { color: colors.text }]}>{label}</Text>
 
       {searching ? (
-        <Text style={styles.loadingText}>Buscando...</Text>
-      ) : results.length > 0 ? (
-        results.map((item) => (
-          <ItemCard
-            favorite={favoriteIds.includes(item.id)}
-            item={item}
-            key={item.id}
-            onPress={onOpenItem}
-            onToggleFavorite={onToggleFavorite}
-          />
+        <Text style={[styles.loadingText, { color: colors.textSecondary }]}>Buscando...</Text>
+      ) : groupedResults.length > 0 ? (
+        groupedResults.map((group) => (
+          <View key={group.categoryId} style={styles.group}>
+            <View style={styles.groupHeader}>
+              <View style={styles.groupTitleRow}>
+                <View
+                  style={[
+                    styles.categoryDot,
+                    { backgroundColor: group.categoryColor }
+                  ]}
+                />
+              <Text style={[styles.groupTitle, { color: colors.text }]}>{group.categoryName}</Text>
+            </View>
+              <Text style={[styles.groupCount, { color: colors.textSecondary }]}>
+                {group.items.length} {group.items.length === 1 ? 'item' : 'itens'}
+              </Text>
+            </View>
+
+            {group.items.map((item) => (
+              <ItemCard
+                favorite={favoriteIds.includes(item.id)}
+                item={item}
+                key={item.id}
+                onPress={onOpenItem}
+                onToggleFavorite={onToggleFavorite}
+              />
+            ))}
+          </View>
         ))
       ) : (
         <EmptyState
@@ -277,132 +329,127 @@ function SearchResults({
   );
 }
 
-type SearchStartStateProps = {
-  favoriteIds: string[];
-  onOpenItem: (itemId: string) => void;
-  onSelectRecentSearch: (search: RecentSearch) => void;
-  onToggleFavorite: (itemId: string) => void;
-  recentItems: ClinicalItem[];
-  recentSearches: RecentSearch[];
-};
+function SearchStartState() {
+  const { colors, isDark } = useAppTheme();
+  const styles = useMemo(() => getStyles(colors, isDark), [colors, isDark]);
 
-function SearchStartState({
-  favoriteIds,
-  onOpenItem,
-  onSelectRecentSearch,
-  onToggleFavorite,
-  recentItems,
-  recentSearches
-}: SearchStartStateProps) {
   return (
-    <View>
-      <SectionHeader
-        caption="Toque para repetir uma consulta."
-        title="Buscas recentes"
-      />
-
-      {recentSearches.length > 0 ? (
-        <View style={styles.recentSearchRow}>
-          {recentSearches.map((search) => (
-            <Pressable
-              key={search.id}
-              onPress={() => onSelectRecentSearch(search)}
-              style={styles.recentSearchChip}
-            >
-              <Text style={styles.recentSearchText}>{search.query}</Text>
-            </Pressable>
-          ))}
-        </View>
-      ) : (
-        <EmptyState
-          message="As buscas enviadas aparecerão aqui para acesso rápido."
-          title="Nenhuma busca recente"
-        />
-      )}
-
-      <SectionHeader
-        caption="Conteúdos abertos recentemente."
-        title="Itens recentes acessados"
-      />
-
-      {recentItems.length > 0 ? (
-        recentItems.map((item) => (
-          <ItemCard
-            favorite={favoriteIds.includes(item.id)}
-            item={item}
-            key={item.id}
-            onPress={onOpenItem}
-            onToggleFavorite={onToggleFavorite}
-          />
-        ))
-      ) : (
-        <EmptyState
-          message="Ao abrir um resultado, ele ficará salvo nesta lista."
-          title="Nenhum item recente"
-        />
-      )}
+    <View style={styles.startStateContainer}>
+      <Text style={[styles.startStateTitle, { color: colors.text }]}>Pronto para buscar</Text>
+      <Text style={[styles.startStateMessage, { color: colors.textSecondary }]}>
+        Digite um termo acima ou selecione uma categoria para começar a explorar os conteúdos.
+      </Text>
     </View>
   );
 }
 
-const styles = StyleSheet.create({
-  chip: {
-    backgroundColor: colors.surface,
-    borderColor: colors.border,
-    borderRadius: radius.sm,
-    borderWidth: 1,
-    paddingHorizontal: 12,
-    paddingVertical: 9
-  },
-  chipActive: {
-    backgroundColor: colors.primary,
-    borderColor: colors.primary
-  },
-  chipRow: {
-    flexDirection: 'row',
-    flexWrap: 'wrap',
-    gap: 8,
-    marginTop: spacing.md
-  },
-  chipText: {
-    ...typography.caption,
-    color: colors.text,
-    fontSize: 13
-  },
-  chipTextActive: {
-    color: colors.background
-  },
-  loadingText: {
-    ...typography.body,
-    color: colors.muted,
-    marginBottom: spacing.md
-  },
-  recentSearchChip: {
-    backgroundColor: colors.subtle,
-    borderColor: colors.borderStrong,
-    borderRadius: radius.sm,
-    borderWidth: 1,
-    paddingHorizontal: spacing.md,
-    paddingVertical: spacing.sm
-  },
-  recentSearchRow: {
-    flexDirection: 'row',
-    flexWrap: 'wrap',
-    gap: spacing.sm
-  },
-  recentSearchText: {
-    ...typography.caption,
-    color: colors.text
-  },
-  resultLabel: {
-    ...typography.cardTitle,
-    color: colors.text,
-    marginBottom: spacing.md,
-    marginTop: spacing.lg
-  },
-  subtitle: {
-    color: colors.muted,
-    marginBottom: spacing.lg,
-    marginTop: 6
-  }
-});
+function getStyles(colors: AppThemeColors, isDark: boolean) {
+  return StyleSheet.create({
+    chip: {
+      backgroundColor: colors.card,
+      borderColor: colors.border,
+      borderRadius: 16,
+      borderWidth: 1,
+      paddingHorizontal: 12,
+      paddingVertical: 9
+    },
+    chipActive: {
+      backgroundColor: colors.primarySoft,
+      borderColor: colors.primary
+    },
+    chipRow: {
+      flexDirection: 'row',
+      flexWrap: 'wrap',
+      gap: 8,
+      marginTop: spacing.md
+    },
+    chipText: {
+      ...typography.caption,
+      color: colors.textSecondary,
+      fontSize: 13
+    },
+    chipTextActive: {
+      color: colors.primary
+    },
+    loadingText: {
+      ...typography.body,
+      color: colors.textSecondary,
+      marginBottom: spacing.md
+    },
+    recentSearchChip: {
+      backgroundColor: colors.card,
+      borderColor: colors.border,
+      borderRadius: 16,
+      borderWidth: 1,
+      paddingHorizontal: spacing.md,
+      paddingVertical: spacing.sm
+    },
+    recentSearchRow: {
+      flexDirection: 'row',
+      flexWrap: 'wrap',
+      gap: spacing.sm
+    },
+    recentSearchText: {
+      ...typography.caption,
+      color: colors.text
+    },
+    resultLabel: {
+      ...typography.cardTitle,
+      color: colors.text,
+      marginBottom: spacing.md,
+      marginTop: spacing.lg
+    },
+    categoryDot: {
+      borderRadius: 4,
+      height: 8,
+      width: 8
+    },
+    group: {
+      marginBottom: spacing.lg
+    },
+    groupCount: {
+      ...typography.caption,
+      color: colors.textSecondary
+    },
+    groupHeader: {
+      alignItems: 'center',
+      flexDirection: 'row',
+      justifyContent: 'space-between',
+      marginBottom: spacing.sm
+    },
+    groupTitle: {
+      ...typography.sectionTitle,
+      color: colors.text,
+      fontSize: 18
+    },
+    groupTitleRow: {
+      alignItems: 'center',
+      flexDirection: 'row',
+      gap: spacing.xs
+    },
+    startStateContainer: {
+      alignItems: 'center',
+      flex: 1,
+      justifyContent: 'center',
+      marginTop: spacing.xl * 2,
+      paddingHorizontal: spacing.xl
+    },
+    startStateMessage: {
+      ...typography.body,
+      color: colors.textSecondary,
+      marginTop: spacing.sm,
+      textAlign: 'center'
+    },
+    startStateTitle: {
+      ...typography.sectionTitle,
+      color: colors.text,
+      fontSize: 20,
+      textAlign: 'center'
+    },
+    subtitle: {
+      color: colors.textSecondary,
+      marginBottom: spacing.lg,
+      marginTop: 6
+    }
+  });
+}

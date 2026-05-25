@@ -1,19 +1,26 @@
-import Ionicons from '@expo/vector-icons/Ionicons';
 import { StyleSheet, Text, View } from 'react-native';
 
 import { colors, radius, spacing, typography } from '../theme';
 import { AssistantMessage } from '../services/assistantService';
 import { AssistantActionCard } from './AssistantActionCard';
+import type { AssistantProfessionalSections } from './AssistantActionCard';
+import { AssistantAvatar } from './assistant/AssistantAvatar';
 
 type ChatBubbleProps = {
+  actionSections?: AssistantProfessionalSections;
+  canGenerateEvolution?: boolean;
   message: AssistantMessage;
   compact?: boolean;
+  onGenerateEvolution?: () => void;
   showActions?: boolean;
 };
 
 export function ChatBubble({
+  actionSections,
+  canGenerateEvolution = false,
   compact = false,
   message,
+  onGenerateEvolution,
   showActions = false
 }: ChatBubbleProps) {
   const isUser = message.role === 'user';
@@ -22,27 +29,26 @@ export function ChatBubble({
   return (
     <View style={[styles.row, isUser ? styles.userRow : styles.assistantRow]}>
       {!isUser ? (
-        <View style={styles.avatar}>
-          <Ionicons color={colors.accentSoft} name="sparkles-outline" size={15} />
-        </View>
+        <AssistantAvatar size={36} style={styles.avatar} />
       ) : null}
 
       <View
         style={[
           styles.messageStack,
+          !isUser && styles.assistantStack,
           compact && styles.compactStack,
           isUser && styles.userStack
         ]}
       >
         <Text style={[styles.author, isUser ? styles.userAuthor : styles.assistantAuthor]}>
-          {isUser ? 'Você' : showActions ? 'Orientação' : 'Assistente Clivo'}
+          {isUser ? 'Você' : showActions ? 'Orientação' : 'Airmedys'}
         </Text>
 
         <View
           style={[
             styles.bubble,
-            compact && styles.compactBubble,
-            isUser ? styles.userBubble : styles.assistantBubble
+            isUser ? styles.userBubble : styles.assistantBubble,
+            compact && styles.compactBubble
           ]}
         >
           <Text style={[styles.text, isUser ? styles.userText : styles.assistantText]}>
@@ -54,7 +60,13 @@ export function ChatBubble({
           </Text>
         </View>
 
-        {!isUser && showActions ? <AssistantActionCard /> : null}
+        {!isUser && showActions && actionSections ? (
+          <AssistantActionCard
+            canGenerateEvolution={canGenerateEvolution}
+            onGenerateEvolution={onGenerateEvolution}
+            sections={actionSections}
+          />
+        ) : null}
       </View>
     </View>
   );
@@ -79,13 +91,22 @@ const styles = StyleSheet.create({
   },
   assistantBubble: {
     backgroundColor: colors.surface,
-    borderColor: colors.border
+    borderColor: colors.border,
+    borderRadius: 18,
+    paddingHorizontal: 16,
+    paddingVertical: 14
   },
   assistantRow: {
     justifyContent: 'flex-start'
   },
   assistantText: {
-    color: colors.text
+    color: colors.text,
+    fontSize: 15.5,
+    fontWeight: '500',
+    lineHeight: 23
+  },
+  assistantStack: {
+    maxWidth: '86%'
   },
   author: {
     ...typography.caption,
@@ -93,31 +114,21 @@ const styles = StyleSheet.create({
     paddingHorizontal: 2
   },
   avatar: {
-    alignItems: 'center',
-    backgroundColor: colors.subtle,
-    borderColor: colors.border,
-    borderRadius: 13,
-    borderWidth: 1,
-    height: 26,
-    justifyContent: 'center',
-    marginTop: 18,
-    width: 26
+    marginTop: 17
   },
   bubble: {
     borderRadius: radius.lg,
-    borderWidth: 1,
-    paddingHorizontal: 12,
-    paddingVertical: 9
+    borderWidth: 1
   },
   compactBubble: {
-    paddingHorizontal: 10,
-    paddingVertical: 8
+    paddingHorizontal: 14,
+    paddingVertical: 12
   },
   compactStack: {
-    maxWidth: '80%'
+    maxWidth: '86%'
   },
   messageStack: {
-    maxWidth: '82%'
+    maxWidth: '86%'
   },
   row: {
     flexDirection: 'row',
@@ -131,9 +142,9 @@ const styles = StyleSheet.create({
   },
   time: {
     alignSelf: 'flex-end',
-    fontSize: 10,
+    fontSize: 12,
     fontWeight: '700',
-    marginTop: 4
+    marginTop: 8
   },
   userAuthor: {
     color: colors.primaryMuted,
@@ -141,13 +152,16 @@ const styles = StyleSheet.create({
   },
   userBubble: {
     backgroundColor: colors.primary,
-    borderColor: colors.primary
+    borderColor: colors.primary,
+    paddingHorizontal: 12,
+    paddingVertical: 9
   },
   userRow: {
     justifyContent: 'flex-end'
   },
   userStack: {
-    alignItems: 'flex-end'
+    alignItems: 'flex-end',
+    maxWidth: '82%'
   },
   userText: {
     color: colors.text

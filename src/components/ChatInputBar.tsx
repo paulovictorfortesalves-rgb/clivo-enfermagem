@@ -6,6 +6,7 @@ import { colors, radius, spacing, typography } from '../theme';
 type ChatInputBarProps = {
   disabled?: boolean;
   onChangeText: (text: string) => void;
+  onShortcutPress?: () => void;
   onSubmit: () => void;
   value: string;
 };
@@ -13,6 +14,7 @@ type ChatInputBarProps = {
 export function ChatInputBar({
   disabled = false,
   onChangeText,
+  onShortcutPress,
   onSubmit,
   value
 }: ChatInputBarProps) {
@@ -20,11 +22,18 @@ export function ChatInputBar({
 
   return (
     <View style={styles.container}>
-      <Pressable accessibilityLabel="Atalhos" hitSlop={8} style={styles.shortcutButton}>
+      <Pressable
+        accessibilityLabel="Atalhos"
+        hitSlop={8}
+        onPress={onShortcutPress}
+        style={styles.shortcutButton}
+      >
         <Ionicons color={colors.accentSoft} name="add" size={19} />
       </Pressable>
 
       <TextInput
+        editable={!disabled}
+        maxLength={1000}
         multiline
         onChangeText={onChangeText}
         placeholder="Pergunte sobre evolução, escala ou cálculo..."
@@ -68,10 +77,11 @@ const styles = StyleSheet.create({
     flex: 1,
     fontSize: 14,
     lineHeight: 19,
-    maxHeight: 76,
+    maxHeight: 110,
     minHeight: 36,
     paddingHorizontal: 2,
-    paddingVertical: 8
+    paddingVertical: 8,
+    textAlignVertical: 'top'
   },
   sendButton: {
     alignItems: 'center',

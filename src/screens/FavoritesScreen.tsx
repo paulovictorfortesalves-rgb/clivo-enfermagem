@@ -3,16 +3,15 @@ import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { useFocusEffect, useNavigation } from '@react-navigation/native';
 import { NativeStackNavigationProp } from '@react-navigation/native-stack';
 
-import { IconThumbnail } from '../components/IconThumbnail';
 import { ItemCard } from '../components/ItemCard';
 import { ScreenContainer } from '../components/ScreenContainer';
 import { getFavoriteItems, toggleFavorite } from '../services/contentService';
-import { getAppImageIcon } from '../services/iconService';
 import {
-  colors,
   sharedStyles,
   spacing,
-  typography
+  typography,
+  useAppTheme,
+  type AppThemeColors
 } from '../theme';
 import { RootStackParamList } from '../navigation/types';
 import { ClinicalItem } from '../types/content';
@@ -27,8 +26,10 @@ type FavoriteGroup = {
 
 export function FavoritesScreen() {
   const navigation = useNavigation<FavoritesNavigation>();
+  const { colors } = useAppTheme();
   const [items, setItems] = useState<ClinicalItem[]>([]);
-  const groupedItems = useMemo(() => groupFavoritesByCategory(items), [items]);
+  const groupedItems = useMemo(() => groupFavoritesByCategory(items, colors.teal), [items, colors.teal]);
+  const styles = getStyles(colors);
 
   const loadFavorites = useCallback(async () => {
     setItems(await getFavoriteItems());
@@ -57,8 +58,8 @@ export function FavoritesScreen() {
 
   return (
     <ScreenContainer scroll>
-      <Text style={sharedStyles.screenTitle}>Favoritos</Text>
-      <Text style={[sharedStyles.screenSubtitle, styles.subtitle]}>
+      <Text style={[sharedStyles.screenTitle, { color: colors.text }]}>Favoritos</Text>
+      <Text style={[sharedStyles.screenSubtitle, styles.subtitle, { color: colors.textSecondary }]}>
         Sua seleção local para consulta rápida no plantão.
       </Text>
 
@@ -73,9 +74,9 @@ export function FavoritesScreen() {
                     { backgroundColor: group.categoryColor }
                   ]}
                 />
-                <Text style={styles.groupTitle}>{group.categoryName}</Text>
+                <Text style={[styles.groupTitle, { color: colors.text }]}>{group.categoryName}</Text>
               </View>
-              <Text style={styles.groupCount}>
+              <Text style={[styles.groupCount, { color: colors.textSecondary }]}>
                 {group.items.length} {group.items.length === 1 ? 'item' : 'itens'}
               </Text>
             </View>
@@ -93,17 +94,15 @@ export function FavoritesScreen() {
           </View>
         ))
       ) : (
-        <View style={[sharedStyles.cardElevated, styles.emptyCard]}>
-          <View style={styles.emptyArtwork}>
-            <IconThumbnail
-              accentColor={colors.accentSoft}
-              iconSource={getAppImageIcon('dama')}
-              label="FV"
-              size="lg"
-            />
-          </View>
-          <Text style={styles.emptyTitle}>Nenhum favorito salvo</Text>
-          <Text style={styles.emptyMessage}>
+        <View
+          style={[
+            sharedStyles.cardElevated,
+            styles.emptyCard,
+            { backgroundColor: colors.card, borderColor: colors.border }
+          ]}
+        >
+          <Text style={[styles.emptyTitle, { color: colors.text }]}>Nenhum favorito salvo</Text>
+          <Text style={[styles.emptyMessage, { color: colors.textSecondary }]}>
             Salve evoluções, calculadoras, escalas e protocolos para montar seu acesso
             rápido de plantão.
           </Text>
@@ -116,7 +115,7 @@ export function FavoritesScreen() {
   );
 }
 
-function groupFavoritesByCategory(items: ClinicalItem[]): FavoriteGroup[] {
+function groupFavoritesByCategory(items: ClinicalItem[], defaultColor: string): FavoriteGroup[] {
   const groups = new Map<string, FavoriteGroup>();
 
   items.forEach((item) => {
@@ -129,7 +128,7 @@ function groupFavoritesByCategory(items: ClinicalItem[]): FavoriteGroup[] {
     }
 
     groups.set(categoryId, {
-      categoryColor: item.category_color ?? colors.primary,
+      categoryColor: item.category_color ?? defaultColor,
       categoryId,
       categoryName: item.category_name ?? item.category_id,
       items: [item]
@@ -139,7 +138,7 @@ function groupFavoritesByCategory(items: ClinicalItem[]): FavoriteGroup[] {
   return Array.from(groups.values());
 }
 
-const styles = StyleSheet.create({
+const getStyles = (colors: AppThemeColors) => StyleSheet.create({
   categoryDot: {
     borderRadius: 4,
     height: 8,
@@ -147,18 +146,17 @@ const styles = StyleSheet.create({
   },
   emptyButton: {
     ...sharedStyles.primaryButton,
+    backgroundColor: colors.primary,
+    borderColor: colors.primary,
     alignSelf: 'flex-start',
     marginTop: spacing.lg
   },
   emptyCard: {
     marginTop: spacing.md
   },
-  emptyArtwork: {
-    marginBottom: spacing.md
-  },
   emptyMessage: {
     ...typography.body,
-    color: colors.muted,
+    color: colors.textSecondary,
     marginTop: spacing.xs
   },
   emptyTitle: {
@@ -171,7 +169,7 @@ const styles = StyleSheet.create({
   },
   groupCount: {
     ...typography.caption,
-    color: colors.muted
+    color: colors.textSecondary
   },
   groupHeader: {
     alignItems: 'center',
@@ -190,7 +188,7 @@ const styles = StyleSheet.create({
     gap: spacing.xs
   },
   subtitle: {
-    color: colors.muted,
+    color: colors.textSecondary,
     marginTop: 6
   },
   title: {
@@ -199,3 +197,4 @@ const styles = StyleSheet.create({
     marginTop: spacing.sm
   }
 });
+

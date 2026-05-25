@@ -1,0 +1,1207 @@
+{
+  "dipirona": {
+    "elegivel": true,
+    "minMgKg": 10,
+    "maxMgKg": 20,
+    "maxDiariaMg": 4000,
+    "observacao": "Dose máxima diária de 4g. Monitorar sinais de reações alérgicas e hipotensão."
+  },
+  "paracetamol": {
+    "elegivel": true,
+    "minMgKg": null,
+    "maxMgKg": null,
+    "maxDiariaMg": 4000,
+    "observacao": "Dose máxima diária de 4g. Em pediatria, calcular por peso conforme bula. Monitorar função hepática em uso prolongado."
+  },
+  "ibuprofeno": {
+    "elegivel": true,
+    "minMgKg": 5,
+    "maxMgKg": 10,
+    "maxDiariaMg": 2400,
+    "observacao": "Dose máxima diária de 2400mg. Usar a menor dose efetiva pelo menor tempo possível."
+  },
+  "tramadol": {
+    "elegivel": true,
+    "minMgKg": null,
+    "maxMgKg": null,
+    "maxDiariaMg": 400,
+    "observacao": "Ajustar dose em idosos, insuficiência renal/hepática. Monitorar efeitos adversos opioides."
+  },
+  "morfina": {
+    "elegivel": true,
+    "minMgKg": 0.1,
+    "maxMgKg": 0.2,
+    "maxDiariaMg": null,
+    "observacao": "Morfina é um opioide forte. A dose deve ser titulada clinicamente. Monitorar efeitos adversos e função respiratória."
+  },
+  "ceftriaxona": {
+    "elegivel": true,
+    "minMgKg": 25,
+    "maxMgKg": 50,
+    "maxDiariaMg": 4000,
+    "observacao": "Dose pediátrica usual de 25-50 mg/kg/dia, dividida em 1-2 doses. Dose máxima diária de 4g."
+  },
+  "cefalexina": {
+    "elegivel": true,
+    "minMgKg": 12.5,
+    "maxMgKg": 25,
+    "maxDiariaMg": 4000,
+    "observacao": "A dose pediátrica é calculada por peso (25-50 mg/kg/dia divididos em 4 doses). Dose máxima diária de 4g."
+  },
+  "amoxicilina-clavulanato": {
+    "elegivel": true,
+    "minMgKg": 25,
+    "maxMgKg": 45,
+    "maxDiariaMg": 4000,
+    "observacao": "Pediatria: 25-45 mg/kg/dia dividido em 3 doses. Adultos: 500/125mg 8/8h ou 875/125mg 12/12h. Máx 4g/dia."
+  },
+  "azitromicina": {
+    "elegivel": true,
+    "minMgKg": 5,
+    "maxMgKg": 30,
+    "maxDiariaMg": 1000,
+    "observacao": "Risco de prolongamento do intervalo QT. Administrar com alimentos para reduzir efeitos gastrointestinais. Monitorar função hepática em casos de insuficiência grave."
+  },
+  "metronidazol": {
+    "elegivel": true,
+    "minMgKg": 7.5,
+    "maxMgKg": 15,
+    "maxDiariaMg": 4000,
+    "observacao": "Dose usual adulto 500 mg q8h. Pediátrico 7.5-15 mg/kg/dose. Máx. diário 4000 mg. Ajustar em disfunção hepática e renal. Evitar álcool."
+  },
+  "losartana": {
+    "elegivel": true,
+    "maxDiariaMg": 100,
+    "observacao": "Monitorar pressão arterial e função renal, especialmente no início do tratamento e ao ajustar a dose. Risco de hipotensão."
+  },
+  "captopril": {
+    "elegivel": true,
+    "maxDiariaMg": 450,
+    "observacao": "Monitorar função renal e eletrólitos. Risco de hipotensão na primeira dose, especialmente em pacientes com depleção de volume."
+  },
+  "furosemida": {
+    "elegivel": true,
+    "minMgKg": 0.5,
+    "maxMgKg": 2,
+    "maxDiariaMg": 2400,
+    "observacao": "Monitorar eletrólitos e função renal. Evitar infusão IV rápida para prevenir hipotensão e ototoxicidade. Doses elevadas para casos refratários."
+  },
+  "insulina-regular": {
+    "elegivel": false,
+    "observacao": "Dose altamente individualizada. Não é possível definir faixas fixas de segurança para validação automática. Requer avaliação clínica contínua."
+  },
+  "insulina-nph": {
+    "elegivel": false,
+    "observacao": "A dosagem de insulina NPH é altamente individualizada, baseada na glicemia, dieta e perfil do paciente, e é expressa em unidades, não em mg/kg. O principal risco é a hipoglicemia. Monitorar glicemia rigorosamente."
+  },
+  "enoxaparina": {
+    "elegivel": true,
+    "minMgKg": 0.4,
+    "maxMgKg": 1.5,
+    "maxDiariaMg": null,
+    "observacao": "Dose varia por indicação e peso. Ajustar em insuficiência renal. Monitorar sinais de sangramento e, se indicado, níveis de anti-Xa."
+  },
+  "adrenalina": {
+    "elegivel": true,
+    "minMgKg": 0.01,
+    "maxMgKg": 0.01,
+    "maxDiariaMg": null,
+    "observacao": "Dose IM para anafilaxia. Em crianças, dose máxima única de 0,3 mg. Para PCR/choque, seguir protocolos ACLS/PALS. Monitorar rigorosamente."
+  },
+  "noradrenalina": {
+    "elegivel": false,
+    "observacao": "Noradrenalina é titulada conforme resposta hemodinâmica e PAM alvo. Requer monitorização contínua e ajuste de dose. Não há dose máxima absoluta fixa."
+  },
+  "salbutamol": {
+    "elegivel": true,
+    "minMgKg": 0.15,
+    "maxMgKg": 0.25,
+    "maxDiariaMg": 30,
+    "observacao": "Dose e via variam por idade e gravidade. Inalação é preferível. Monitorar taquicardia, tremores. Doses elevadas ou frequentes aumentam risco de efeitos adversos."
+  },
+  "omeprazol": {
+    "elegivel": true,
+    "minMgKg": 0.7,
+    "maxMgKg": 2,
+    "maxDiariaMg": 40,
+    "observacao": "Dose máxima diária para a maioria das indicações é 40 mg. Doses pediátricas são ajustadas por peso/idade. Doses maiores para condições específicas."
+  },
+  "propofol": {
+    "elegivel": true,
+    "minMgKg": 1.5,
+    "maxMgKg": 2.5,
+    "observacao": "Monitorar rigorosamente sinais vitais. Risco de hipotensão e depressão respiratória. Evitar infusões prolongadas em altas doses devido ao risco de PRIS."
+  },
+  "cetamina": {
+    "elegivel": true,
+    "minMgKg": 1,
+    "maxMgKg": 4,
+    "maxDiariaMg": null,
+    "observacao": "Doses variam por indicação e via. Titular cuidadosamente e monitorar sinais vitais e nível de sedação. Risco de reações de emergência."
+  },
+  "etomidato": {
+    "elegivel": true,
+    "minMgKg": 0.2,
+    "maxMgKg": 0.3,
+    "observacao": "Dose única para indução. Administrar EV lentamente (30-60s) para minimizar dor no local e mioclonias. Monitorar supressão adrenal pós-dose."
+  },
+  "rocuronio": {
+    "elegivel": true,
+    "minMgKg": 0.6,
+    "maxMgKg": 1.2,
+    "maxDiariaMg": null,
+    "observacao": "Requer ventilação mecânica e monitoramento contínuo. Antídoto (Sugamadex) deve estar disponível. Ajustar dose em disfunção hepática/renal."
+  },
+  "succinilcolina": {
+    "elegivel": true,
+    "minMgKg": 1,
+    "maxMgKg": 4,
+    "observacao": "Bloqueador neuromuscular de ultracurta duração. Uso EV para intubação rápida. Dose IM (3-4 mg/kg) apenas em emergências sem acesso EV. Requer ventilação."
+  },
+  "fentanil": {
+    "elegivel": true,
+    "minMgKg": 0.001,
+    "maxMgKg": 0.002,
+    "maxDiariaMg": null,
+    "observacao": "Opioide potente. Titular dose ao efeito. Monitorar depressão respiratória e bradicardia. Evitar bolus rápido para prevenir rigidez torácica e hipotensão."
+  },
+  "midazolam": {
+    "elegivel": true,
+    "minMgKg": 0.05,
+    "maxMgKg": 0.35,
+    "maxDiariaMg": null,
+    "observacao": "Dose deve ser individualizada e titulada ao efeito. Cuidado redobrado em idosos e neonatos devido à maior sensibilidade e risco de depressão respiratória."
+  },
+  "dopamina": {
+    "elegivel": true,
+    "minMgKg": 0.002,
+    "maxMgKg": 0.02,
+    "observacao": "Dopamina é uma infusão contínua. A dose deve ser titulada conforme resposta clínica e efeitos desejados (dopaminérgico, beta ou alfa). Monitorar rigorosamente."
+  },
+  "dobutamina": {
+    "elegivel": true,
+    "minMgKg": null,
+    "maxMgKg": null,
+    "maxDiariaMg": null,
+    "observacao": "Dobutamina é infusão contínua. Dose segura avaliada pela taxa (2-20 mcg/kg/min), titulada conforme resposta. Não há dose única ou máxima diária absoluta em mg."
+  },
+  "heparina-nao-fracionada": {
+    "elegivel": true,
+    "minMgKg": null,
+    "maxMgKg": null,
+    "maxDiariaMg": null,
+    "observacao": "Heparina é dosada em Unidades Internacionais (UI), não em mg. A dose terapêutica é individualizada e titulada pelo TTPA. Não há dose máxima diária absoluta."
+  },
+  "varfarina": {
+    "elegivel": true,
+    "maxDiariaMg": null,
+    "observacao": "A dose de Varfarina é estritamente titulada pelo INR/TAP. O alvo terapêutico varia conforme a indicação."
+  },
+  "alteplase": {
+    "elegivel": true,
+    "minMgKg": 0.9,
+    "maxMgKg": 0.9,
+    "maxDiariaMg": 90,
+    "observacao": "Dose de 0.9 mg/kg EV, máximo 90 mg. 10% em bolus no 1º min, restante em 1h. Para IAM/TEP, seguir protocolo institucional."
+  },
+  "meropenem": {
+    "elegivel": true,
+    "minMgKg": 10,
+    "maxMgKg": 40,
+    "maxDiariaMg": 6000,
+    "observacao": "Ajuste estrito em insuficiência renal. Doses maiores podem ser usadas em meningite e infecções graves."
+  },
+  "piperacilina-tazobactam": {
+    "elegivel": true,
+    "minMgKg": null,
+    "maxMgKg": null,
+    "maxDiariaMg": 18000,
+    "observacao": "Dose usual 4,5g a cada 6-8h. Ajustar em insuficiência renal. Monitorar função renal e hepática."
+  },
+  "polimixina-b": {
+    "elegivel": true,
+    "minMgKg": 15,
+    "maxMgKg": 25,
+    "maxDiariaMg": null,
+    "observacao": "Dose em UI/kg/dia. Monitorar função renal e peso rigorosamente. Ajustar dose conforme clearance de creatinina."
+  },
+  "cloreto-de-potassio-reposicao": {
+    "elegivel": true,
+    "minMgKg": 0.1,
+    "maxMgKg": 0.5,
+    "maxDiariaMg": 2000,
+    "observacao": "Dose EV titulada por K+ sérico. Infusão EV lenta (<10 mEq/h) para evitar arritmias. VO: 20-60 mEq/dia."
+  },
+  "fosfato-de-potassio": {
+    "elegivel": false,
+    "observacao": "Medicamento de alta vigilância. Dosagem baseada em mmol ou mEq com monitoramento laboratorial. Risco de parada cardíaca se infundido rapidamente."
+  },
+  "glicose-50": {
+    "elegivel": true,
+    "minMgKg": 200,
+    "maxMgKg": 500,
+    "observacao": "Uso restrito EV. Em pediatria, diluir para 10% a 25% para evitar esclerose venosa e lesão tecidual. Administrar lentamente."
+  },
+  "amiodarona": {
+    "elegivel": true,
+    "minMgKg": 5,
+    "maxMgKg": 5,
+    "maxDiariaMg": 2200,
+    "observacao": "Medicamento de alta vigilância. Dose máx diária de 2,2g (EV). Infundir preferencialmente em acesso venoso central e monitorar ECG/PA continuamente."
+  },
+  "ocitocina": {
+    "elegivel": false,
+    "observacao": "Dose expressa em UI e titulada conforme resposta uterina. Inadequado para calculadora baseada em peso (mg/kg) ou limite diário em mg."
+  },
+  "misoprostol": {
+    "elegivel": false,
+    "observacao": "Uso restrito a protocolos obstétricos. Dose varia conforme idade gestacional e viabilidade fetal. Alto risco de hiperestimulação e ruptura uterina."
+  },
+  "adenosina": {
+    "elegivel": true,
+    "minMgKg": 0.1,
+    "maxMgKg": 0.2,
+    "maxDiariaMg": 30,
+    "observacao": "Bolus EV rápido (1-2s) com flush de SF. Pediatria: inicial 0,1 mg/kg (máx 6mg), segunda 0,2 mg/kg (máx 12mg). Monitorização de ECG obrigatória."
+  },
+  "atropina": {
+    "elegivel": true,
+    "minMgKg": 0.02,
+    "maxMgKg": 0.05,
+    "maxDiariaMg": 3,
+    "observacao": "Dose mínima pediátrica de 0,1mg evita bradicardia reflexa. Máximo de 3mg em bradicardia adulta. Casos de intoxicação admitem doses maiores."
+  },
+  "lidocaina": {
+    "elegivel": true,
+    "minMgKg": 1,
+    "maxMgKg": 1.5,
+    "observacao": "Dose máxima cumulativa de 3 mg/kg. Na PCR, administrar em bolus rápido. Monitorar ECG e sinais de toxicidade neurológica (convulsões)."
+  },
+  "nitroglicerina": {
+    "elegivel": false,
+    "observacao": "Medicamento de alta vigilância. Infusão contínua titulada por efeito hemodinâmico (PA/dor). Não elegível para calculadora de dose fixa."
+  },
+  "nitroprussiato-de-sodio": {
+    "elegivel": false,
+    "observacao": "Infusão contínua (mcg/kg/min). Requer monitorização invasiva e apresenta risco de toxicidade por cianeto. Inadequado para dose única."
+  },
+  "sulfato-de-magnesio": {
+    "elegivel": true,
+    "minMgKg": 25,
+    "maxMgKg": 50,
+    "maxDiariaMg": 40000,
+    "observacao": "Infundir lentamente. Monitorar reflexos patelares, frequência respiratória e diurese para evitar toxicidade por hipermagnesemia."
+  },
+  "gluconato-de-calcio": {
+    "elegivel": true,
+    "minMgKg": 50,
+    "maxMgKg": 100,
+    "maxDiariaMg": 15000,
+    "observacao": "Infundir lentamente (2-5 min). Risco de parada cardíaca se rápido. Monitorar ECG e sítio de infusão (risco de necrose por extravasamento)."
+  },
+  "cisatracurio": {
+    "elegivel": true,
+    "minMgKg": 0.15,
+    "maxMgKg": 0.2,
+    "observacao": "Medicamento de alta vigilância. Requer ventilação mecânica e sedação adequada. Dose de manutenção em infusão contínua: 1 a 3 mcg/kg/min."
+  },
+  "dexmedetomidina": {
+    "elegivel": true,
+    "minMgKg": 0.0002,
+    "maxMgKg": 0.0015,
+    "observacao": "Doses em mcg/kg/h. Manutenção: 0,2 a 1,5 mcg/kg/h (0,0002 a 0,0015 mg/kg/h). Monitorar bradicardia e hipotensão. Evitar bolus rápido."
+  },
+  "remifentanil": {
+    "elegivel": false,
+    "observacao": "Medicamento de alta vigilância. Uso restrito a infusão contínua (mcg/kg/min). Risco de rigidez torácica e apneia grave se administrado em bolus."
+  },
+  "diazepam": {
+    "elegivel": true,
+    "minMgKg": 0.2,
+    "maxMgKg": 0.5,
+    "maxDiariaMg": 40,
+    "observacao": "Administrar EV lentamente (máx 5mg/min em adultos) para evitar parada respiratória e hipotensão. Monitorar saturação de O2."
+  },
+  "fenitoina": {
+    "elegivel": true,
+    "minMgKg": 15,
+    "maxMgKg": 20,
+    "maxDiariaMg": 600,
+    "observacao": "Infundir EV a no máx 50mg/min (adultos) ou 1-3mg/kg/min (pediatria). Diluir apenas em SF 0,9%. Risco de hipotensão e arritmias graves."
+  },
+  "fenobarbital": {
+    "elegivel": true,
+    "minMgKg": 15,
+    "maxMgKg": 20,
+    "maxDiariaMg": 1000,
+    "observacao": "Ataque: 15-20mg/kg. Infundir lentamente (máx 50mg/min em adultos; 1mg/kg/min em crianças) para evitar hipotensão e depressão respiratória."
+  },
+  "amoxicilina": {
+    "elegivel": true,
+    "minMgKg": 6.67,
+    "maxMgKg": 45,
+    "maxDiariaMg": 3000,
+    "observacao": "Dose máx. diária de 3g para adultos. Em pediatria, doses de até 90mg/kg/dia para otite média aguda. Ajustar em insuficiência renal grave."
+  },
+  "cefazolina": {
+    "elegivel": true,
+    "minMgKg": 8.3,
+    "maxMgKg": 33.3,
+    "maxDiariaMg": 6000,
+    "observacao": "Dose máx diária de 6g (até 12g em infecções graves). Diluir em SF 0,9% ou SG 5% e infundir em 30 min. Ajustar dose na insuficiência renal."
+  },
+  "cefepima": {
+    "elegivel": true,
+    "minMgKg": 50,
+    "maxMgKg": 50,
+    "maxDiariaMg": 6000,
+    "observacao": "Dose máxima de 2g/dose e 6g/dia. Ajustar dose na insuficiência renal. Infundir EV em 30 min. Risco de neurotoxicidade."
+  },
+  "cefuroxima": {
+    "elegivel": true,
+    "minMgKg": 10,
+    "maxMgKg": 50,
+    "maxDiariaMg": 6000,
+    "observacao": "Ajustar dose na insuficiência renal. Dose máx oral: 1g/dia; EV: 6g/dia. Administrar EV lentamente (3-5 min) ou infusão (20-30 min)."
+  },
+  "cefotaxima": {
+    "elegivel": true,
+    "minMgKg": 12.5,
+    "maxMgKg": 60,
+    "maxDiariaMg": 12000,
+    "observacao": "Dose pediátrica: 50-180mg/kg/dia divididos em 3-4 tomadas. Dose máxima diária de 12g em infecções graves. Ajustar dose em insuficiência renal."
+  },
+  "claritromicina": {
+    "elegivel": true,
+    "minMgKg": 7.5,
+    "maxMgKg": 15,
+    "maxDiariaMg": 1000,
+    "observacao": "Dose pediátrica usual: 7,5 mg/kg a cada 12h. Dose máxima diária de 1g. Ajustar dose em pacientes com insuficiência renal grave (ClCr < 30 mL/min)."
+  },
+  "eritromicina": {
+    "elegivel": true,
+    "minMgKg": 7.5,
+    "maxMgKg": 12.5,
+    "maxDiariaMg": 4000,
+    "observacao": "Dose pediátrica: 30-50mg/kg/dia divididos a cada 6h. Dose adulto: até 4g/dia. Monitorar função hepática e risco de prolongamento do intervalo QT."
+  },
+  "ciprofloxacino": {
+    "elegivel": true,
+    "minMgKg": 10,
+    "maxMgKg": 30,
+    "maxDiariaMg": 1500,
+    "observacao": "Dose máxima diária de 1500mg (VO) ou 1200mg (EV). Infundir EV lentamente (60 min) para evitar reações locais. Ajustar dose em insuficiência renal."
+  },
+  "levofloxacino": {
+    "elegivel": true,
+    "minMgKg": 8,
+    "maxMgKg": 16,
+    "maxDiariaMg": 750,
+    "observacao": "Ajustar dose em insuficiência renal (ClCr < 50 mL/min). Infundir EV lentamente (60-90 min) para evitar hipotensão."
+  },
+  "moxifloxacino": {
+    "elegivel": true,
+    "maxDiariaMg": 400,
+    "observacao": "Dose padrão de 400mg/dia. Uso pediátrico é restrito devido ao risco de artropatia. Ajuste de dose não é necessário em insuficiência renal ou hepática."
+  },
+  "clindamicina": {
+    "elegivel": true,
+    "minMgKg": 8,
+    "maxMgKg": 20,
+    "maxDiariaMg": 2700,
+    "observacao": "Dose pediátrica usual: 8-20 mg/kg/dia divididos em 3-4 doses. Em adultos, limite de 2,7g/dia. Infusão EV deve ser lenta para evitar hipotensão."
+  },
+  "gentamicina": {
+    "elegivel": true,
+    "minMgKg": 2,
+    "maxMgKg": 5,
+    "maxDiariaMg": 500,
+    "observacao": "Monitorar função renal e níveis séricos. Dose única diária é preferencial. Ajustar dose conforme clearance de creatinina. Risco de ototoxicidade."
+  },
+  "amicacina": {
+    "elegivel": true,
+    "minMgKg": 7.5,
+    "maxMgKg": 22.5,
+    "maxDiariaMg": 1500,
+    "observacao": "Dose máxima diária usual de 1500mg. Monitorar função renal e níveis séricos. Ajustar dose em insuficiência renal. Infundir em 30-60 minutos."
+  },
+  "imipenem": {
+    "elegivel": true,
+    "minMgKg": 15,
+    "maxMgKg": 25,
+    "maxDiariaMg": 4000,
+    "observacao": "Dose máxima diária de 4g. Ajustar dose em pacientes com insuficiência renal. Infundir lentamente para reduzir risco de convulsões."
+  },
+  "oxacilina": {
+    "elegivel": true,
+    "minMgKg": 25,
+    "maxMgKg": 50,
+    "maxDiariaMg": 12000,
+    "observacao": "Dose pediátrica: 100-200mg/kg/dia (dividir 6/6h). Dose adulto: 1-2g a cada 4-6h. Monitorar função renal e hepática em tratamentos prolongados."
+  },
+  "ampicilina": {
+    "elegivel": true,
+    "minMgKg": 25,
+    "maxMgKg": 50,
+    "maxDiariaMg": 12000,
+    "observacao": "Dose pediátrica usual: 50-200mg/kg/dia. Em meningites, dose máxima de 12g/dia. Ajustar dose em caso de insuficiência renal."
+  },
+  "sulfametoxazol-trimetoprima": {
+    "elegivel": true,
+    "minMgKg": 6,
+    "maxMgKg": 20,
+    "maxDiariaMg": 960,
+    "observacao": "Doses baseadas no componente trimetoprima. Em pediatria, a dose usual é 8mg/kg/dia. Ajustar dose em pacientes com insuficiência renal."
+  },
+  "nitrofurantoina": {
+    "elegivel": true,
+    "minMgKg": 1.25,
+    "maxMgKg": 1.75,
+    "maxDiariaMg": 400,
+    "observacao": "Dose pediátrica usual: 5-7 mg/kg/dia divididos em 4 doses. Contraindicado em pacientes com insuficiência renal (ClCr < 30-60 mL/min) e neonatos."
+  },
+  "doxiciclina": {
+    "elegivel": true,
+    "minMgKg": 2,
+    "maxMgKg": 4,
+    "maxDiariaMg": 200,
+    "observacao": "Dose pediátrica (acima de 8 anos): 2-4 mg/kg/dia. Em adultos, dose máxima de 200mg/dia. Evitar em menores de 8 anos devido ao risco de manchas dentais."
+  },
+  "linezolida": {
+    "elegivel": true,
+    "minMgKg": 10,
+    "maxMgKg": 10,
+    "maxDiariaMg": 1200,
+    "observacao": "Crianças <12 anos: 10mg/kg a cada 8h. Adultos: 600mg a cada 12h. Monitorar hemograma semanalmente devido ao risco de mielossupressão."
+  },
+  "tigeciclina": {
+    "elegivel": true,
+    "maxDiariaMg": 100,
+    "observacao": "Dose de ataque: 100mg. Dose de manutenção: 50mg a cada 12h. Uso pediátrico restrito a casos graves; requer ajuste rigoroso por peso e supervisão."
+  },
+  "fluconazol": {
+    "elegivel": true,
+    "minMgKg": 3,
+    "maxMgKg": 12,
+    "maxDiariaMg": 800,
+    "observacao": "Dose pediátrica usual: 3-12 mg/kg/dia. Em adultos, dose máxima de 800mg/dia em casos graves. Ajustar dose em pacientes com insuficiência renal."
+  },
+  "cetoconazol": {
+    "elegivel": true,
+    "minMgKg": 3.3,
+    "maxMgKg": 6.6,
+    "maxDiariaMg": 400,
+    "observacao": "Uso sistêmico restrito devido ao risco de hepatotoxicidade. Monitorar enzimas hepáticas. Contraindicado em hepatopatias."
+  },
+  "itraconazol": {
+    "elegivel": true,
+    "maxDiariaMg": 400,
+    "observacao": "Dose máxima diária de 400mg. Monitorar função hepática e interações medicamentosas (CYP3A4). Administrar após refeição para melhor absorção."
+  },
+  "nistatina": {
+    "elegivel": false,
+    "observacao": "A nistatina possui absorção sistêmica desprezível. A dosagem é baseada em UI e não em mg/kg, sendo considerada de uso local/tópico no TGI."
+  },
+  "anfotericina-b": {
+    "elegivel": true,
+    "minMgKg": 0.5,
+    "maxMgKg": 5,
+    "observacao": "Diferenciar formulação: Desoxicolato (0,5-1,5 mg/kg/dia) vs Lipossomal (3-5 mg/kg/dia). Risco de nefrotoxicidade; monitorar função renal e eletrólitos."
+  },
+  "terbinafina": {
+    "elegivel": true,
+    "minMgKg": 3,
+    "maxMgKg": 6,
+    "maxDiariaMg": 250,
+    "observacao": "Dose pediátrica baseada em peso (3-6mg/kg/dia). Monitorar função hepática. Dose máxima absoluta de 250mg/dia para adultos."
+  },
+  "miconazol": {
+    "elegivel": false,
+    "observacao": "Medicamento de uso estritamente tópico/vaginal. Não possui posologia baseada em mg/kg ou limite diário sistêmico para fins de cálculo de dose."
+  },
+  "clotrimazol": {
+    "elegivel": false,
+    "observacao": "Medicamento de uso tópico e vaginal. A absorção sistêmica é mínima, não sendo necessária validação de dose baseada em peso ou limite diário."
+  },
+  "aciclovir": {
+    "elegivel": true,
+    "minMgKg": 5,
+    "maxMgKg": 10,
+    "maxDiariaMg": 3000,
+    "observacao": "Ajustar dose em insuficiência renal. Infundir EV lentamente (mínimo 1h) para prevenir cristalúria e nefrotoxicidade. Manter hidratação adequada."
+  },
+  "oseltamivir": {
+    "elegivel": true,
+    "minMgKg": 2,
+    "maxMgKg": 3,
+    "maxDiariaMg": 150,
+    "observacao": "Dose pediátrica baseada no peso. Ajustar dose em pacientes com insuficiência renal (ClCr < 60 mL/min). Tratamento padrão: 5 dias."
+  },
+  "valaciclovir": {
+    "elegivel": true,
+    "minMgKg": 20,
+    "maxMgKg": 40,
+    "maxDiariaMg": 3000,
+    "observacao": "Ajustar dose em pacientes com insuficiência renal. Dose máxima diária de 3g para Herpes Zoster. Monitorar função renal em idosos."
+  },
+  "zidovudina": {
+    "elegivel": true,
+    "minMgKg": 1,
+    "maxMgKg": 2,
+    "maxDiariaMg": 600,
+    "observacao": "Dose usual adulto 600mg/dia. Em neonatos, a dose deve ser ajustada conforme idade gestacional. Monitorar toxicidade hematológica (anemia/neutropenia)."
+  },
+  "lamivudina": {
+    "elegivel": true,
+    "minMgKg": 2,
+    "maxMgKg": 4,
+    "maxDiariaMg": 300,
+    "observacao": "Dose pediátrica usual: 4 mg/kg 2x ao dia (máx 300mg/dia). Ajustar dose em pacientes com insuficiência renal (ClCr < 50 mL/min)."
+  },
+  "tenofovir": {
+    "elegivel": true,
+    "minMgKg": 8,
+    "maxMgKg": 8,
+    "maxDiariaMg": 300,
+    "observacao": "Dose pediátrica usual: 8mg/kg/dia (máx 300mg). Ajustar dose em pacientes com insuficiência renal (ClCr < 50 mL/min)."
+  },
+  "efavirenz": {
+    "elegivel": true,
+    "minMgKg": 10,
+    "maxMgKg": 15,
+    "maxDiariaMg": 600,
+    "observacao": "Dose pediátrica baseada no peso (10-15 mg/kg/dia). Em adultos, dose fixa de 600 mg/dia. Administrar preferencialmente à noite para reduzir efeitos SNC."
+  },
+  "ritonavir": {
+    "elegivel": true,
+    "maxDiariaMg": 1200,
+    "observacao": "Utilizado principalmente como booster (100mg/dia). Como antiviral, dose máxima de 600mg a cada 12h. Monitorar interações medicamentosas graves."
+  },
+  "enalapril": {
+    "elegivel": true,
+    "minMgKg": 0.08,
+    "maxMgKg": 0.58,
+    "maxDiariaMg": 40,
+    "observacao": "Dose inicial pediátrica: 0,08 mg/kg/dia. Em adultos, dose máxima de 40 mg/dia. Monitorar função renal e potássio sérico. Contraindicado na gravidez."
+  },
+  "valsartana": {
+    "elegivel": true,
+    "maxDiariaMg": 320,
+    "observacao": "Dose máxima diária de 320 mg. Monitorar pressão arterial e função renal. Contraindicado na gravidez (risco fetal)."
+  },
+  "anlodipino": {
+    "elegivel": true,
+    "maxDiariaMg": 10,
+    "observacao": "Dose usual pediátrica: 0,1 mg/kg/dia (máx 5mg). Em adultos, dose máxima de 10mg/dia. Monitorar pressão arterial e sinais de hipotensão."
+  },
+  "nifedipino": {
+    "elegivel": true,
+    "maxDiariaMg": 120,
+    "observacao": "Uso pediátrico off-label. Em adultos, dose máxima de 120mg/dia. Não partir comprimidos de liberação prolongada. Risco de hipotensão severa."
+  },
+  "atenolol": {
+    "elegivel": true,
+    "maxDiariaMg": 100,
+    "observacao": "Dose usual de 25-100mg/dia. Contraindicado em bradicardia, bloqueio AV de 2º ou 3º grau e choque cardiogênico. Monitorar frequência cardíaca."
+  },
+  "metoprolol": {
+    "elegivel": true,
+    "maxDiariaMg": 400,
+    "observacao": "Dose máxima diária de 400mg (succinato). Em uso EV, monitorar FC e PA. Evitar infusão rápida para prevenir hipotensão e bradicardia severa."
+  },
+  "carvedilol": {
+    "elegivel": true,
+    "maxDiariaMg": 100,
+    "observacao": "Dose máxima diária de 50mg a 100mg, dependendo da indicação. Iniciar com doses baixas e titular gradualmente para evitar hipotensão e bradicardia."
+  },
+  "propranolol": {
+    "elegivel": true,
+    "minMgKg": 0.25,
+    "maxMgKg": 1,
+    "maxDiariaMg": 320,
+    "observacao": "Dose pediátrica usual: 0,25-1 mg/kg/dose. EV: administrar lentamente (1mg/min) sob monitorização cardíaca contínua. Contraindicado em asma/bradicardia."
+  },
+  "hidralazina": {
+    "elegivel": true,
+    "minMgKg": 0.1,
+    "maxMgKg": 0.5,
+    "maxDiariaMg": 300,
+    "observacao": "Dose EV: 0,1-0,5 mg/kg/dose. VO: 25-200mg/dia. Risco de hipotensão grave e taquicardia reflexa; administrar EV lentamente."
+  },
+  "metildopa": {
+    "elegivel": true,
+    "maxDiariaMg": 2000,
+    "observacao": "Dose máxima diária de 2g. Em pediatria, a dose usual é de 10 a 40 mg/kg/dia, divididos em 2 a 4 tomadas. Monitorar função hepática e PA."
+  },
+  "clonidina": {
+    "elegivel": true,
+    "minMgKg": 0.001,
+    "maxMgKg": 0.005,
+    "maxDiariaMg": 2.4,
+    "observacao": "Dose pediátrica TDAH: 5-25mcg/kg/dia. Em adultos, monitorar hipotensão e bradicardia. Evitar interrupção abrupta para prevenir hipertensão rebote."
+  },
+  "ramipril": {
+    "elegivel": true,
+    "maxDiariaMg": 10,
+    "observacao": "Dose máxima diária de 10mg. Monitorar função renal e potássio sérico. Contraindicado na gravidez e em casos de estenose de artéria renal."
+  },
+  "hidroclorotiazida": {
+    "elegivel": true,
+    "minMgKg": 0.2,
+    "maxMgKg": 1,
+    "maxDiariaMg": 50,
+    "observacao": "Dose pediátrica usual: 1-2 mg/kg/dia. Em adultos, não exceder 50mg/dia; doses superiores não aumentam a eficácia anti-hipertensiva."
+  },
+  "espironolactona": {
+    "elegivel": true,
+    "minMgKg": 1,
+    "maxMgKg": 3.3,
+    "maxDiariaMg": 400,
+    "observacao": "Monitorar potássio sérico e função renal. Dose pediátrica usual: 1-3,3 mg/kg/dia. Em adultos, dose máxima de 400 mg/dia para ascite grave."
+  },
+  "manitol": {
+    "elegivel": true,
+    "minMgKg": 250,
+    "maxMgKg": 1500,
+    "observacao": "Administrar via EV em 20-60 min. Monitorar osmolaridade sérica e função renal. Risco de desequilíbrio hidroeletrolítico e insuficiência cardíaca."
+  },
+  "bumetanida": {
+    "elegivel": true,
+    "maxDiariaMg": 10,
+    "observacao": "Dose máxima diária de 10mg. Em administração EV, realizar injeção lenta (1-2 min) para evitar ototoxicidade. Monitorar eletrólitos e função renal."
+  },
+  "clortalidona": {
+    "elegivel": true,
+    "maxDiariaMg": 50,
+    "observacao": "Administrar preferencialmente pela manhã para evitar noctúria. Monitorar eletrólitos (potássio, sódio) e função renal."
+  },
+  "insulina-glargina": {
+    "elegivel": false,
+    "observacao": "A dosagem de insulina glargina é estritamente individualizada e baseada em metas glicêmicas, não existindo dose padrão por peso ou limite absoluto."
+  },
+  "insulina-lispro": {
+    "elegivel": false,
+    "observacao": "A dosagem de insulina é altamente individualizada, baseada em metas glicêmicas, sensibilidade e contagem de carboidratos, não sendo segura por mg/kg."
+  },
+  "insulina-asparte": {
+    "elegivel": false,
+    "observacao": "A dosagem de insulina é altamente individualizada, baseada na glicemia e contagem de carboidratos, não sendo possível definir um limite fixo por kg."
+  },
+  "metformina": {
+    "elegivel": true,
+    "maxDiariaMg": 2550,
+    "observacao": "Administrar preferencialmente junto às refeições para reduzir efeitos gastrointestinais. Contraindicado em casos de insuficiência renal grave."
+  },
+  "glibenclamida": {
+    "elegivel": true,
+    "maxDiariaMg": 20,
+    "observacao": "Uso restrito a adultos. Iniciar com dose baixa (2,5mg) devido ao risco de hipoglicemia grave. Não recomendado para uso pediátrico."
+  },
+  "gliclazida": {
+    "elegivel": true,
+    "maxDiariaMg": 120,
+    "observacao": "Dose máxima diária de 120 mg. Administrar em dose única, preferencialmente junto ao café da manhã. Contraindicado em pediatria."
+  },
+  "empagliflozina": {
+    "elegivel": true,
+    "maxDiariaMg": 25,
+    "observacao": "Dose única diária. Não recomendado para menores de 18 anos. Ajustar dose conforme taxa de filtração glomerular (eTFG)."
+  },
+  "dapagliflozina": {
+    "elegivel": true,
+    "maxDiariaMg": 10,
+    "observacao": "Dose única diária de 10mg. Não recomendado para menores de 18 anos. Ajustar dose conforme taxa de filtração glomerular (TFG)."
+  },
+  "semaglutida": {
+    "elegivel": true,
+    "maxDiariaMg": 14,
+    "observacao": "Semaglutida SC: dose semanal máx 2mg. VO: dose diária máx 14mg. Não indicado para menores de 18 anos. Ajuste gradual para evitar efeitos GI."
+  },
+  "liraglutida": {
+    "elegivel": true,
+    "maxDiariaMg": 3,
+    "observacao": "Iniciar com 0,6 mg/dia para reduzir efeitos gastrointestinais. Titular semanalmente até a dose de manutenção de 3,0 mg/dia conforme tolerância."
+  },
+  "rivaroxabana": {
+    "elegivel": true,
+    "maxDiariaMg": 20,
+    "observacao": "Dose máxima diária de 20mg. Ajustar dose conforme clearance de creatinina. Contraindicado em insuficiência hepática grave (Child-Pugh B ou C)."
+  },
+  "apixabana": {
+    "elegivel": true,
+    "maxDiariaMg": 10,
+    "observacao": "Dose padrão: 5mg 2x/dia. Reduzir para 2,5mg 2x/dia se peso ≤60kg, idade ≥80 anos ou creatinina ≥1,5mg/dL (critérios de ajuste de dose)."
+  },
+  "clopidogrel": {
+    "elegivel": true,
+    "maxDiariaMg": 600,
+    "observacao": "Dose de manutenção usual: 75mg/dia. Dose de ataque (SCA): 300-600mg dose única. Uso pediátrico é off-label e requer ajuste rigoroso por especialista."
+  },
+  "acido-acetilsalicilico-antiagregante": {
+    "elegivel": true,
+    "maxDiariaMg": 300,
+    "observacao": "Uso pediátrico restrito (risco de Síndrome de Reye). Dose usual para antiagregação é de 100mg/dia. Não exceder 300mg/dia em adultos."
+  },
+  "tenecteplase": {
+    "elegivel": true,
+    "minMgKg": 0.5,
+    "maxMgKg": 0.5,
+    "maxDiariaMg": 50,
+    "observacao": "Dose única baseada no peso (0,5 mg/kg). Máximo de 50 mg. Administrar em bolus único de 5 a 10 segundos. Risco elevado de hemorragia."
+  },
+  "protamina": {
+    "elegivel": true,
+    "maxDiariaMg": 50,
+    "observacao": "Dose baseada na heparina circulante (1mg:100UI). Infundir EV lento (máx 5mg/min) para evitar hipotensão grave, bradicardia e choque anafilático."
+  },
+  "digoxina": {
+    "elegivel": true,
+    "maxDiariaMg": 0.25,
+    "observacao": "Janela terapêutica estreita. Monitorar níveis séricos (0,5-0,9 ng/mL). Risco de toxicidade digitalica. Ajustar dose em insuficiência renal."
+  },
+  "isossorbida": {
+    "elegivel": true,
+    "maxDiariaMg": 120,
+    "observacao": "Dose máxima diária de 120mg (VO). Monitorar hipotensão severa. Contraindicado com inibidores da fosfodiesterase-5 (ex: sildenafila)."
+  },
+  "fenoterol": {
+    "elegivel": true,
+    "minMgKg": 0.01,
+    "maxMgKg": 0.05,
+    "maxDiariaMg": 8,
+    "observacao": "Dose pediátrica usual: 0,05 mg/kg/dose (máx 2,5mg/dose). Monitorar taquicardia, tremores e hipocalemia. Diluir em 3-4ml de soro fisiológico."
+  },
+  "ipratropio": {
+    "elegivel": true,
+    "minMgKg": 0.05,
+    "maxMgKg": 0.1,
+    "maxDiariaMg": 2,
+    "observacao": "Dose pediátrica usual: 0,05-0,1 mg/kg/dose. Dose máxima diária absoluta de 2mg. Diluir em 3-4ml de SF 0,9%. Monitorar sinais de toxicidade."
+  },
+  "formoterol": {
+    "elegivel": true,
+    "maxDiariaMg": 0.048,
+    "observacao": "Dose máxima diária de 48 mcg (0,048 mg). O Formoterol não deve ser usado como medicação de resgate para sintomas agudos de asma."
+  },
+  "budesonida": {
+    "elegivel": true,
+    "maxDiariaMg": 2,
+    "observacao": "Dose máxima diária de 2mg para nebulização. Ajustar para a menor dose eficaz. Monitorar crescimento em uso prolongado em pediatria."
+  },
+  "beclometasona": {
+    "elegivel": true,
+    "maxDiariaMg": 2,
+    "observacao": "Dose máxima diária recomendada para adultos é de 2000 mcg (2 mg). Em pediatria, a dose deve ser ajustada conforme a gravidade da asma."
+  },
+  "aminofilina": {
+    "elegivel": true,
+    "minMgKg": 5,
+    "maxMgKg": 6,
+    "maxDiariaMg": 1200,
+    "observacao": "Ataque EV deve ser infundido lentamente (20-30 min) para evitar arritmias e hipotensão. Monitorar níveis séricos (10-20 mcg/mL) devido à toxicidade."
+  },
+  "acetilcisteina": {
+    "elegivel": true,
+    "minMgKg": 10,
+    "maxMgKg": 150,
+    "maxDiariaMg": 300000,
+    "observacao": "Dose de ataque do antídoto: 150mg/kg. Mucolítico VO: 600mg/dia. Em uso EV, monitorar reações anafilactoides e ajustar velocidade de infusão."
+  },
+  "ambroxol": {
+    "elegivel": true,
+    "minMgKg": 0.5,
+    "maxMgKg": 1.2,
+    "maxDiariaMg": 120,
+    "observacao": "Dose pediátrica usual: 0,5 a 1,2 mg/kg/dia divididos em 2 a 3 tomadas. Dose máxima diária para adultos é de 120 mg."
+  },
+  "levodropropizina": {
+    "elegivel": true,
+    "minMgKg": 1,
+    "maxMgKg": 1,
+    "maxDiariaMg": 180,
+    "observacao": "Dose pediátrica: 1 mg/kg até 3x ao dia. Intervalo mínimo de 6h entre doses. Contraindicado para crianças menores de 2 anos."
+  },
+  "hidrocortisona": {
+    "elegivel": true,
+    "minMgKg": 1,
+    "maxMgKg": 10,
+    "maxDiariaMg": 2000,
+    "observacao": "Dose pediátrica usual: 1-2 mg/kg/dose (insuficiência adrenal) até 10 mg/kg/dose (choque). Ajustar conforme gravidade. Monitorar eletrólitos e glicemia."
+  },
+  "dexametasona": {
+    "elegivel": true,
+    "minMgKg": 0.02,
+    "maxMgKg": 0.3,
+    "maxDiariaMg": 20,
+    "observacao": "Dose varia conforme indicação clínica. Em edema cerebral, seguir protocolo de ataque e manutenção. Monitorar glicemia e sinais de infecção."
+  },
+  "prednisona": {
+    "elegivel": true,
+    "minMgKg": 0.1,
+    "maxMgKg": 2,
+    "maxDiariaMg": 80,
+    "observacao": "Dose pediátrica usual: 0,1 a 2 mg/kg/dia. Ajustar conforme indicação clínica. Em tratamentos prolongados, realizar desmame gradual."
+  },
+  "prednisolona": {
+    "elegivel": true,
+    "minMgKg": 1,
+    "maxMgKg": 2,
+    "maxDiariaMg": 60,
+    "observacao": "Dose pediátrica usual de 1-2 mg/kg/dia. Em adultos, dose máxima diária de 60 mg. Ajustar conforme resposta clínica e desmame gradual se uso prolongado."
+  },
+  "metilprednisolona": {
+    "elegivel": true,
+    "minMgKg": 10,
+    "maxMgKg": 30,
+    "maxDiariaMg": 1000,
+    "observacao": "Pulsoterapia: infundir em 30-60 min. Risco de arritmias e hipotensão se infusão rápida. Monitorar PA e frequência cardíaca durante a administração."
+  },
+  "betametasona": {
+    "elegivel": true,
+    "maxDiariaMg": 6,
+    "observacao": "Dose máxima diária de 6mg para uso sistêmico. Em maturação pulmonar fetal, seguir protocolo específico de 12mg IM a cada 24h por 2 doses."
+  },
+  "loratadina": {
+    "elegivel": true,
+    "minMgKg": 0.16,
+    "maxMgKg": 0.2,
+    "maxDiariaMg": 10,
+    "observacao": "Crianças < 30kg: 5mg/dia. Crianças > 30kg e adultos: 10mg/dia. Ajustar dose em pacientes com insuficiência hepática ou renal grave."
+  },
+  "desloratadina": {
+    "elegivel": true,
+    "minMgKg": 0.1,
+    "maxMgKg": 0.2,
+    "maxDiariaMg": 5,
+    "observacao": "Dose pediátrica: 6-11 meses (1mg/dia), 1-5 anos (1,25mg/dia), 6-11 anos (2,5mg/dia). Adultos e >12 anos: 5mg/dia. Ajustar em insuficiência renal."
+  },
+  "dexclorfeniramina": {
+    "elegivel": true,
+    "minMgKg": 0.035,
+    "maxMgKg": 0.05,
+    "maxDiariaMg": 12,
+    "observacao": "Dose pediátrica usual: 0,15 mg/kg/dia divididos em 3 ou 4 tomadas. Não exceder 12 mg/dia. Pode causar sedação; monitorar em pacientes pediátricos."
+  },
+  "prometazina": {
+    "elegivel": true,
+    "minMgKg": 0.1,
+    "maxMgKg": 0.5,
+    "maxDiariaMg": 100,
+    "observacao": "Dose pediátrica usual: 0,125 a 0,5 mg/kg/dose. EV: administrar lentamente para evitar hipotensão. Contraindicado em menores de 2 anos."
+  },
+  "fexofenadina": {
+    "elegivel": true,
+    "maxDiariaMg": 180,
+    "observacao": "Crianças de 2-11 anos: 30mg 2x/dia. Adultos e crianças >12 anos: 120mg a 180mg 1x/dia. Ajustar dose em pacientes com insuficiência renal."
+  },
+  "hidroxizina": {
+    "elegivel": true,
+    "minMgKg": 0.5,
+    "maxMgKg": 2,
+    "maxDiariaMg": 100,
+    "observacao": "Dose diária pediátrica fracionada. Em adultos, dose usual de 25mg 2-3x/dia. Monitorar sedação excessiva e efeitos anticolinérgicos."
+  },
+  "pantoprazol": {
+    "elegivel": true,
+    "minMgKg": 0.5,
+    "maxMgKg": 1,
+    "maxDiariaMg": 80,
+    "observacao": "Dose pediátrica usual: 0,5-1 mg/kg/dia. Em adultos, dose máxima usual de 40mg/dia, podendo chegar a 80mg/dia em casos específicos de hipersecreção."
+  },
+  "ranitidina": {
+    "elegivel": true,
+    "minMgKg": 1,
+    "maxMgKg": 2,
+    "maxDiariaMg": 300,
+    "observacao": "Dose pediátrica usual: 2-4 mg/kg/dia divididos em 2 doses. Em adultos, dose máxima de 300mg/dia. Administrar EV lentamente para evitar bradicardia."
+  },
+  "simeticona": {
+    "elegivel": true,
+    "maxDiariaMg": 500,
+    "observacao": "Dose máxima diária recomendada de 500mg. Em pediatria, a dose usual é de 40mg (16 gotas) até 4 vezes ao dia, conforme orientação médica."
+  },
+  "lactulose": {
+    "elegivel": true,
+    "minMgKg": 0.5,
+    "maxMgKg": 2,
+    "maxDiariaMg": 180000,
+    "observacao": "Dose ajustada conforme resposta clínica (2-3 evacuações/dia). Em encefalopatia, a dose pode ser maior. Considerar 667mg/mL na conversão para mg."
+  },
+  "bisacodil": {
+    "elegivel": true,
+    "maxDiariaMg": 10,
+    "observacao": "Dose máxima diária de 10mg. Não utilizar por períodos prolongados sem orientação médica. Contraindicado em casos de obstrução intestinal."
+  },
+  "oleo-mineral": {
+    "elegivel": false,
+    "observacao": "O óleo mineral atua por efeito físico local (lubrificação/emoliência) e não sistêmico. A dosagem é baseada em volume (mL) e não em mg/kg."
+  },
+  "loperamida": {
+    "elegivel": true,
+    "maxDiariaMg": 16,
+    "observacao": "Contraindicado em crianças menores de 2 anos. Em diarreia aguda, não exceder 16mg/dia. Suspender se não houver melhora em 48h ou se houver febre."
+  },
+  "racecadotrila": {
+    "elegivel": true,
+    "minMgKg": 1.5,
+    "maxMgKg": 2,
+    "maxDiariaMg": 300,
+    "observacao": "Dose pediátrica usual: 1,5 mg/kg por dose, 3x ao dia. Adultos: 100 mg, 3x ao dia. Não exceder 300 mg/dia. Suspender após 7 dias de tratamento."
+  },
+  "domperidona": {
+    "elegivel": true,
+    "minMgKg": 0.25,
+    "maxMgKg": 0.5,
+    "maxDiariaMg": 30,
+    "observacao": "Dose pediátrica usual: 0,25-0,5 mg/kg/dose, até 3x/dia. Dose máxima diária de 30mg. Administrar 15-30 min antes das refeições."
+  },
+  "ondansetrona": {
+    "elegivel": true,
+    "minMgKg": 0.1,
+    "maxMgKg": 0.15,
+    "maxDiariaMg": 24,
+    "observacao": "Dose pediátrica usual: 0,1 a 0,15 mg/kg. Em adultos, dose única EV não deve exceder 16 mg para evitar prolongamento do intervalo QT."
+  },
+  "metoclopramida": {
+    "elegivel": true,
+    "minMgKg": 0.1,
+    "maxMgKg": 0.15,
+    "maxDiariaMg": 30,
+    "observacao": "Dose máxima diária de 30mg ou 0,5mg/kg/dia. Risco de reações extrapiramidais. Administrar EV lentamente (3 min) para evitar ansiedade e inquietação."
+  },
+  "dimenidrinato": {
+    "elegivel": true,
+    "minMgKg": 1,
+    "maxMgKg": 1.5,
+    "maxDiariaMg": 400,
+    "observacao": "Dose pediátrica usual: 1 a 1,5 mg/kg/dose (máx 50mg/dose). Em adultos, dose máxima diária de 400mg (VO) ou 300mg (EV). Evitar em menores de 2 anos."
+  },
+  "bromoprida": {
+    "elegivel": true,
+    "minMgKg": 0.1,
+    "maxMgKg": 0.2,
+    "maxDiariaMg": 30,
+    "observacao": "Dose pediátrica usual: 0,1 a 0,2 mg/kg/dose, até 3x ao dia. Dose máxima diária de 30mg. Risco de reações extrapiramidais em crianças."
+  },
+  "meclizina": {
+    "elegivel": true,
+    "maxDiariaMg": 100,
+    "observacao": "Uso pediátrico não recomendado para menores de 12 anos sem orientação médica. Dose máxima diária de 100mg. Pode causar sonolência acentuada."
+  },
+  "cetoprofeno": {
+    "elegivel": true,
+    "maxDiariaMg": 300,
+    "observacao": "Dose máxima diária de 300mg. Contraindicado em casos de úlcera péptica ativa, insuficiência renal grave e histórico de asma induzida por AINEs."
+  },
+  "codeina": {
+    "elegivel": true,
+    "minMgKg": 0.5,
+    "maxMgKg": 1,
+    "maxDiariaMg": 360,
+    "observacao": "Dose pediátrica usual: 0,5 a 1 mg/kg/dose a cada 4-6h. Contraindicado em menores de 12 anos para dor e menores de 18 anos após tonsilectomia."
+  },
+  "nalbufina": {
+    "elegivel": true,
+    "maxDiariaMg": 160,
+    "observacao": "Dose usual: 10-20mg a cada 3-6h. Monitorar depressão respiratória. Dose máxima individual de 20mg. Ajustar conforme resposta clínica."
+  },
+  "metadona": {
+    "elegivel": true,
+    "maxDiariaMg": 120,
+    "observacao": "Ajustar dose individualmente. Risco de prolongamento do intervalo QT e depressão respiratória. Iniciar com doses baixas e titular lentamente."
+  },
+  "diclofenaco": {
+    "elegivel": true,
+    "minMgKg": 0.5,
+    "maxMgKg": 2,
+    "maxDiariaMg": 150,
+    "observacao": "Dose pediátrica usual: 0,5 a 2 mg/kg/dia divididos em 2-3 doses. Dose máxima diária de 150mg. Contraindicado em casos de insuficiência renal grave."
+  },
+  "nimesulida": {
+    "elegivel": true,
+    "minMgKg": 5,
+    "maxMgKg": 5,
+    "maxDiariaMg": 200,
+    "observacao": "Dose pediátrica: 5mg/kg/dose, 2x ao dia. Uso restrito a curto prazo. Contraindicado em menores de 12 anos e pacientes com insuficiência hepática."
+  },
+  "naproxeno": {
+    "elegivel": true,
+    "minMgKg": 5,
+    "maxMgKg": 10,
+    "maxDiariaMg": 1250,
+    "observacao": "Dose pediátrica usual: 5-10 mg/kg/dia divididos em 2 tomadas. Dose máxima diária em adultos: 1250 mg. Contraindicado em casos de úlcera péptica."
+  },
+  "tenoxicam": {
+    "elegivel": true,
+    "maxDiariaMg": 20,
+    "observacao": "Dose única diária de 20mg. O uso em pediatria não é recomendado devido à falta de estudos de segurança e eficácia estabelecidos."
+  },
+  "meloxicam": {
+    "elegivel": true,
+    "maxDiariaMg": 15,
+    "observacao": "Dose máxima diária de 15 mg. Via IM restrita a no máximo 3 dias. Contraindicado em casos de insuficiência renal grave e histórico de úlcera péptica."
+  },
+  "celecoxibe": {
+    "elegivel": true,
+    "maxDiariaMg": 400,
+    "observacao": "Uso não recomendado em pediatria (<18 anos). Em adultos, utilizar a menor dose eficaz pelo menor tempo possível devido ao risco cardiovascular."
+  },
+  "piroxicam": {
+    "elegivel": true,
+    "maxDiariaMg": 20,
+    "observacao": "Uso restrito a adultos. Dose máxima diária de 20 mg. Contraindicado em pediatria, insuficiência renal grave e histórico de úlcera péptica."
+  },
+  "acido-acetilsalicilico": {
+    "elegivel": true,
+    "maxDiariaMg": 4000,
+    "observacao": "Contraindicado em crianças e adolescentes com suspeita de infecção viral (risco de Síndrome de Reye). Dose máxima diária de 4g."
+  },
+  "indometacina": {
+    "elegivel": true,
+    "maxDiariaMg": 200,
+    "observacao": "Dose máxima diária de 200mg. Em neonatologia, o uso é restrito a protocolos de UTI com dosagem baseada em idade gestacional (mcg/kg)."
+  },
+  "etoricoxibe": {
+    "elegivel": true,
+    "maxDiariaMg": 120,
+    "observacao": "Uso não recomendado em menores de 16 anos. Dose máxima diária de 120mg para dor pós-operatória e 60mg para osteoartrite. Contraindicado em cardiopatas."
+  },
+  "clonazepam": {
+    "elegivel": true,
+    "maxDiariaMg": 20,
+    "observacao": "Dose inicial pediátrica usual: 0,01-0,03 mg/kg/dia. Dose máxima diária de 20mg. Ajustar dose em idosos e pacientes com insuficiência hepática."
+  },
+  "haloperidol": {
+    "elegivel": true,
+    "maxDiariaMg": 100,
+    "observacao": "Dose máxima diária usual de 100mg. Monitorar intervalo QT e risco de sintomas extrapiramidais. Uso EV requer monitoramento cardíaco contínuo."
+  },
+  "risperidona": {
+    "elegivel": true,
+    "maxDiariaMg": 16,
+    "observacao": "Dose máxima diária de 16mg. Em pediatria, iniciar com doses baixas (0,01-0,05 mg/kg/dia) e titular conforme resposta clínica e tolerabilidade."
+  },
+  "quetiapina": {
+    "elegivel": true,
+    "maxDiariaMg": 800,
+    "observacao": "Ajustar dose conforme indicação clínica. Iniciar com doses baixas e titular gradualmente para evitar hipotensão ortostática e sedação excessiva."
+  },
+  "amitriptilina": {
+    "elegivel": true,
+    "maxDiariaMg": 150,
+    "observacao": "Dose máxima diária de 150mg. Iniciar com doses baixas e titular gradualmente. Contraindicado em pacientes com infarto do miocárdio recente."
+  },
+  "fluoxetina": {
+    "elegivel": true,
+    "maxDiariaMg": 80,
+    "observacao": "Dose máxima diária de 80mg. Em pediatria (acima de 8 anos), iniciar com 10mg/dia. Ajustar dose em pacientes com insuficiência hepática."
+  },
+  "sertralina": {
+    "elegivel": true,
+    "maxDiariaMg": 200,
+    "observacao": "Dose inicial usual de 50mg/dia. Em pediatria (TOC, 6-17 anos), iniciar com 25mg/dia. Ajustes devem ser graduais com intervalo mínimo de 1 semana."
+  },
+  "escitalopram": {
+    "elegivel": true,
+    "maxDiariaMg": 20,
+    "observacao": "Dose máxima diária de 20mg. Em idosos ou pacientes com insuficiência hepática, a dose máxima recomendada é de 10mg ao dia."
+  },
+  "carbamazepina": {
+    "elegivel": true,
+    "minMgKg": 10,
+    "maxMgKg": 35,
+    "maxDiariaMg": 1600,
+    "observacao": "Ajustar dose gradualmente. Monitorar níveis séricos (4-12 mcg/mL). Dose máxima diária pode variar conforme indicação clínica e tolerabilidade."
+  },
+  "acido-valproico": {
+    "elegivel": true,
+    "minMgKg": 15,
+    "maxMgKg": 60,
+    "maxDiariaMg": 3000,
+    "observacao": "Dose máxima diária usual de 3000mg. Monitorar função hepática e níveis séricos. Em EV, administrar lentamente para evitar hipotensão."
+  },
+  "levetiracetam": {
+    "elegivel": true,
+    "minMgKg": 10,
+    "maxMgKg": 30,
+    "maxDiariaMg": 3000,
+    "observacao": "Dose pediátrica usual: 10-30mg/kg/dose a cada 12h. Ajustar dose em pacientes com insuficiência renal. Infusão EV deve ser feita em 15 minutos."
+  },
+  "gabapentina": {
+    "elegivel": true,
+    "maxDiariaMg": 3600,
+    "observacao": "Ajustar dose em pacientes com insuficiência renal. Iniciar com doses baixas e titular gradualmente para minimizar efeitos adversos (tontura, sonolência)."
+  },
+  "pregabalina": {
+    "elegivel": true,
+    "maxDiariaMg": 600,
+    "observacao": "Dose máxima diária de 600mg. Ajustar dose em pacientes com insuficiência renal. Iniciar com doses menores e titular conforme tolerabilidade."
+  },
+  "biperideno": {
+    "elegivel": true,
+    "maxDiariaMg": 16,
+    "observacao": "Dose máxima diária de 16mg. Em administração EV/IM, injetar lentamente para evitar hipotensão e efeitos colaterais cardiovasculares."
+  },
+  "soro-fisiologico-0-9": {
+    "elegivel": false,
+    "observacao": "O soro fisiológico 0,9% não possui dose fixa em mg/kg, sendo a administração guiada por necessidade clínica, volemia e eletrólitos séricos."
+  },
+  "soro-glicosado-5": {
+    "elegivel": false,
+    "observacao": "O Soro Glicosado 5% não possui dose terapêutica fixa em mg/kg, sendo a infusão baseada em necessidades hídricas, metabólicas e monitoramento glicêmico."
+  },
+  "ringer-lactato": {
+    "elegivel": false,
+    "observacao": "Solução de reposição volêmica. A dosagem é guiada pela avaliação hemodinâmica e necessidade clínica, não possuindo dose fixa em mg/kg ou limite diário."
+  },
+  "bicarbonato-de-sodio": {
+    "elegivel": true,
+    "minMgKg": 84,
+    "maxMgKg": 84,
+    "observacao": "Dose de 1 mEq/kg equivale a 84 mg/kg. Uso restrito a ambiente hospitalar. Monitorar gasometria e eletrólitos. Evitar extravasamento (risco de necrose)."
+  },
+  "cloreto-de-sodio-hipertonico": {
+    "elegivel": false,
+    "observacao": "Medicamento de alta vigilância. A dosagem depende estritamente do déficit de sódio sérico e osmolaridade. Não deve ser calculado por dose fixa mg/kg."
+  },
+  "sulfato-ferroso": {
+    "elegivel": true,
+    "minMgKg": 3,
+    "maxMgKg": 6,
+    "maxDiariaMg": 200,
+    "observacao": "Dose baseada em ferro elementar. Em pediatria, a dose usual é de 3 a 6 mg/kg/dia. Não exceder 200 mg de ferro elementar ao dia."
+  },
+  "acido-folico": {
+    "elegivel": true,
+    "maxDiariaMg": 5,
+    "observacao": "Dose máxima diária de 5mg. Em gestantes com histórico de defeitos do tubo neural, a dose pode ser maior sob estrita orientação médica."
+  },
+  "vitamina-b12": {
+    "elegivel": true,
+    "maxDiariaMg": 1,
+    "observacao": "Dose de 1.000 mcg (1 mg) é o padrão para reposição. Em pediatria, a dose varia conforme a causa da deficiência. Monitorar níveis séricos."
+  },
+  "vitamina-k": {
+    "elegivel": true,
+    "minMgKg": 0.1,
+    "maxMgKg": 1,
+    "maxDiariaMg": 50,
+    "observacao": "Em recém-nascidos, dose única de 0,5-1mg IM. Em adultos, até 10mg/dose. EV deve ser lenta (risco de anafilaxia). Monitorar TP/INR."
+  },
+  "tiamina": {
+    "elegivel": true,
+    "maxDiariaMg": 1500,
+    "observacao": "Dose máxima diária de 1500mg para Wernicke. Em administração EV, infundir lentamente para evitar reações anafilactoides ou hipotensão."
+  },
+  "polivitaminico": {
+    "elegivel": false,
+    "observacao": "Polivitamínicos parenterais são administrados como dose fixa (1 ampola/dia) e não por mg/kg. Não possuem faixa terapêutica de segurança calculável."
+  },
+  "cloreto-de-potassio": {
+    "elegivel": true,
+    "minMgKg": 0.5,
+    "maxMgKg": 2,
+    "maxDiariaMg": 6000,
+    "observacao": "A dose deve ser titulada conforme potassemia. Em EV, nunca administrar em bolus; risco de parada cardíaca. Infusão periférica máxima de 40 mEq/L."
+  }
+}

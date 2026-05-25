@@ -5,27 +5,35 @@ import {
   View
 } from 'react-native';
 import type { ImageSourcePropType } from 'react-native';
+import Ionicons from '@expo/vector-icons/Ionicons';
 
 import { colors, radius, spacing, typography } from '../theme';
+import type { AppIconName } from '../services/iconService';
 
 const appIcon = require('../../assets/logo/ico.png');
 
 type IconThumbnailProps = {
   accentColor: string;
+  iconName?: AppIconName;
   iconSource?: ImageSourcePropType;
   label?: string;
   size?: 'xs' | 'sm' | 'md' | 'lg';
+  applyTintColor?: boolean;
 };
 
 export function IconThumbnail({
   accentColor,
+  iconName,
   iconSource,
   label,
-  size = 'md'
+  size = 'md',
+  applyTintColor = true
 }: IconThumbnailProps) {
   const frameSize = thumbnailSizes[size];
   const markSize = markSizes[size];
-  const displayLabel = iconSource ? undefined : label?.slice(0, 2).toUpperCase();
+  const vectorIconSize = vectorIconSizes[size];
+  const displayLabel =
+    iconSource || iconName ? undefined : label?.slice(0, 2).toUpperCase();
 
   return (
     <View
@@ -41,10 +49,16 @@ export function IconThumbnail({
       {iconSource ? (
         <Image
           accessibilityIgnoresInvertColors
-          resizeMode="cover"
+          resizeMode="contain"
           source={iconSource}
-          style={[styles.iconImage, frameSize]}
+          style={[
+            styles.iconImage,
+            frameSize,
+            applyTintColor ? { tintColor: accentColor } : undefined
+          ]}
         />
+      ) : iconName ? (
+        <Ionicons color={accentColor} name={iconName} size={vectorIconSize} />
       ) : (
         <>
           <Image
@@ -112,6 +126,13 @@ const markSizes = StyleSheet.create({
   }
 });
 
+const vectorIconSizes = {
+  lg: 29,
+  md: 24,
+  sm: 21,
+  xs: 18
+};
+
 const styles = StyleSheet.create({
   brandMark: {
     opacity: 0.9,
@@ -134,7 +155,7 @@ const styles = StyleSheet.create({
     width: 24
   },
   iconImage: {
-    opacity: 0.96
+    opacity: 1
   },
   labelBadge: {
     alignItems: 'center',

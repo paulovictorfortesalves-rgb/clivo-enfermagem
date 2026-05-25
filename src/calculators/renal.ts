@@ -39,7 +39,11 @@ export const renalCalculators: CalculatorDefinition[] = [
         type: 'select'
       }
     ],
-    compute: ({ idade, peso, creatinina, sexo }) => {
+    compute: ({ idade: i, peso: p, creatinina: c, sexo: s }) => {
+      const idade = Number(i);
+      const peso = Number(p);
+      const creatinina = Number(c);
+      const sexo = Number(s);
       if (!idade || !peso || !creatinina || !sexo) return null;
       if (idade <= 0 || peso <= 0 || creatinina <= 0) return null;
       let clcr = ((140 - idade) * peso) / (72 * creatinina);
@@ -109,8 +113,10 @@ export const renalCalculators: CalculatorDefinition[] = [
         unit: 'mL'
       }
     ],
-    compute: ({ entradas, saidas }) => {
-      if (entradas == null || saidas == null) return null;
+    compute: ({ entradas: e, saidas: s }) => {
+      if (e == null || s == null) return null;
+      const entradas = Number(e);
+      const saidas = Number(s);
       if (entradas < 0 || saidas < 0) return null;
       const balanco = entradas - saidas;
       const positivo = balanco > 0;

@@ -2,16 +2,21 @@ import { PropsWithChildren } from 'react';
 import { ScrollView, StyleSheet, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
-import { colors, spacing } from '../theme';
+import { useAppTheme } from '../theme';
 
 type ScreenContainerProps = PropsWithChildren<{
   scroll?: boolean;
 }>;
 
 export function ScreenContainer({ children, scroll }: ScreenContainerProps) {
+  const { colors } = useAppTheme();
+
   if (scroll) {
     return (
-      <SafeAreaView style={styles.safeArea} edges={['top']}>
+      <SafeAreaView
+        style={[styles.safeArea, { backgroundColor: colors.background }]}
+        edges={['top']}
+      >
         <ScrollView
           contentContainerStyle={styles.scrollContent}
           keyboardShouldPersistTaps="handled"
@@ -24,7 +29,10 @@ export function ScreenContainer({ children, scroll }: ScreenContainerProps) {
   }
 
   return (
-    <SafeAreaView style={styles.safeArea} edges={['top']}>
+    <SafeAreaView
+      style={[styles.safeArea, { backgroundColor: colors.background }]}
+      edges={['top']}
+    >
       <View style={styles.content}>{children}</View>
     </SafeAreaView>
   );
@@ -33,14 +41,15 @@ export function ScreenContainer({ children, scroll }: ScreenContainerProps) {
 const styles = StyleSheet.create({
   content: {
     flex: 1,
-    padding: spacing.md
+    paddingHorizontal: 20,
+    paddingTop: 18
   },
   safeArea: {
-    backgroundColor: colors.background,
     flex: 1
   },
   scrollContent: {
-    padding: spacing.md,
-    paddingBottom: 96
+    paddingBottom: 140,
+    paddingHorizontal: 20,
+    paddingTop: 18
   }
 });

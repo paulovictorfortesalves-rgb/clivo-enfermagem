@@ -15,7 +15,8 @@ export const pediatricCalculators: CalculatorDefinition[] = [
         unit: 'kg'
       }
     ],
-    compute: ({ peso }) => {
+    compute: ({ peso: p }) => {
+      const peso = Number(p);
       if (!peso || peso <= 0) return null;
 
       let dia = 0;
@@ -75,7 +76,10 @@ export const pediatricCalculators: CalculatorDefinition[] = [
         type: 'number'
       }
     ],
-    compute: ({ doseKg, peso, tomadas }) => {
+    compute: ({ doseKg: d, peso: p, tomadas: t }) => {
+      const doseKg = Number(d);
+      const peso = Number(p);
+      const tomadas = Number(t);
       if (!doseKg || !peso || !tomadas) return null;
       if (doseKg <= 0 || peso <= 0 || tomadas <= 0) return null;
       const doseDiaria = doseKg * peso;

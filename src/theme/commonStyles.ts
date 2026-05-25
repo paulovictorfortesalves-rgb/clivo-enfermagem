@@ -1,29 +1,31 @@
 import { StyleSheet } from 'react-native';
 
-import { colors } from './colors';
-import { radius, spacing } from './spacing';
+import { spacing } from './spacing';
 import { fontSize, fontWeight, lineHeight, typography } from './typography';
+import { lightColors, lightShadow } from './lightTheme';
 
 export const sharedStyles = StyleSheet.create({
   card: {
-    backgroundColor: colors.surface,
-    borderColor: colors.border,
-    borderRadius: radius.md,
+    backgroundColor: lightColors.card,
+    borderColor: lightColors.border,
+    borderRadius: 18,
     borderWidth: 1,
-    padding: spacing.md
+    padding: spacing.md,
+    ...lightShadow
   },
   cardElevated: {
-    backgroundColor: colors.elevated,
-    borderColor: colors.borderStrong,
-    borderRadius: radius.md,
+    backgroundColor: lightColors.card,
+    borderColor: lightColors.border,
+    borderRadius: 20,
     borderWidth: 1,
-    padding: spacing.md
+    padding: spacing.md,
+    ...lightShadow
   },
   primaryButton: {
     alignItems: 'center',
-    backgroundColor: colors.primary,
-    borderColor: colors.primary,
-    borderRadius: radius.sm,
+    backgroundColor: lightColors.teal,
+    borderColor: lightColors.teal,
+    borderRadius: 14,
     borderWidth: 1,
     justifyContent: 'center',
     minHeight: 36,
@@ -32,9 +34,9 @@ export const sharedStyles = StyleSheet.create({
   },
   secondaryButton: {
     alignItems: 'center',
-    backgroundColor: colors.subtle,
-    borderColor: colors.borderStrong,
-    borderRadius: radius.sm,
+    backgroundColor: '#F1F5F9',
+    borderColor: lightColors.border,
+    borderRadius: 14,
     borderWidth: 1,
     justifyContent: 'center',
     minHeight: 36,
@@ -43,21 +45,21 @@ export const sharedStyles = StyleSheet.create({
   },
   primaryButtonText: {
     ...typography.button,
-    color: colors.background
+    color: '#FFFFFF'
   },
   secondaryButtonText: {
     ...typography.button,
-    color: colors.text
+    color: lightColors.text
   },
   inputFrame: {
-    backgroundColor: colors.elevated,
-    borderColor: colors.borderStrong,
-    borderRadius: radius.md,
+    backgroundColor: lightColors.card,
+    borderColor: lightColors.border,
+    borderRadius: 18,
     borderWidth: 1,
     minHeight: 58
   },
   inputText: {
-    color: colors.text,
+    color: lightColors.text,
     fontSize: fontSize.lg,
     fontWeight: fontWeight.semibold,
     paddingHorizontal: spacing.md
@@ -68,15 +70,15 @@ export const sharedStyles = StyleSheet.create({
   },
   screenTitle: {
     ...typography.screenTitle,
-    color: colors.text
+    color: lightColors.text
   },
   screenSubtitle: {
     ...typography.body,
-    color: colors.muted,
+    color: lightColors.textSoft,
     marginTop: spacing.xs
   },
   eyebrow: {
-    color: colors.accent,
+    color: lightColors.teal,
     fontSize: fontSize.xs,
     fontWeight: fontWeight.black,
     letterSpacing: 0,

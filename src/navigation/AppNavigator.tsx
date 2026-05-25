@@ -1,17 +1,27 @@
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
 
-import { AssistantScreen } from '../screens/AssistantScreen';
 import { AiSettingsScreen } from '../screens/AiSettingsScreen';
+import { CprTimerScreen } from '../screens/CprTimerScreen';
 import { CalculatorScreen } from '../screens/CalculatorScreen';
 import { CategoryScreen } from '../screens/CategoryScreen';
 import { ItemDetailScreen } from '../screens/ItemDetailScreen';
-import { colors } from '../theme';
+import { SettingsScreen } from '../screens/SettingsScreen';
+import { VaccinationCalendarScreen } from '../screens/VaccinationCalendarScreen';
+import { VaccinationAllVaccinesScreen } from '../screens/VaccinationAllVaccinesScreen';
+import { ExamsListScreen } from '../screens/ExamsListScreen';
+import { ExamDetailScreen } from '../screens/ExamDetailScreen';
+import { CriticalValuesScreen } from '../screens/CriticalValuesScreen';
+import { DiagnosisListScreen } from '../screens/DiagnosisListScreen';
+import { DiagnosisDetailScreen } from '../screens/DiagnosisDetailScreen';
+import { useAppTheme } from '../theme';
 import { MainTabsNavigator } from './MainTabsNavigator';
 import { RootStackParamList } from './types';
 
 const Stack = createNativeStackNavigator<RootStackParamList>();
 
 export function AppNavigator() {
+  const { colors } = useAppTheme();
+
   return (
     <Stack.Navigator
       initialRouteName="MainTabs"
@@ -38,14 +48,19 @@ export function AppNavigator() {
         options={{ headerShown: false }}
       />
       <Stack.Screen
-        name="Assistant"
-        component={AssistantScreen}
-        options={{ headerShown: false }}
+        name="CprTimer"
+        component={CprTimerScreen}
+        options={{ animation: 'slide_from_bottom', headerShown: false }}
       />
       <Stack.Screen
         name="AiSettings"
         component={AiSettingsScreen}
-        options={{ title: 'Configurações de IA' }}
+        options={{ headerShown: false }}
+      />
+      <Stack.Screen
+        name="Settings"
+        component={SettingsScreen}
+        options={{ headerShown: false }}
       />
       <Stack.Screen
         name="Category"
@@ -61,6 +76,41 @@ export function AppNavigator() {
         name="Calculator"
         component={CalculatorScreen}
         options={{ title: 'Calculadora' }}
+      />
+      <Stack.Screen
+        name="VaccinationCalendar"
+        component={VaccinationCalendarScreen}
+        options={{ headerShown: false }}
+      />
+      <Stack.Screen
+        name="VaccinationAllVaccines"
+        component={VaccinationAllVaccinesScreen}
+        options={{ headerShown: false }}
+      />
+      <Stack.Screen
+        name="ExamsList"
+        component={ExamsListScreen}
+        options={{ headerShown: false }}
+      />
+      <Stack.Screen
+        name="ExamDetail"
+        component={ExamDetailScreen}
+        options={{ headerShown: false }}
+      />
+      <Stack.Screen
+        name="CriticalValues"
+        component={CriticalValuesScreen}
+        options={{ headerShown: false }}
+      />
+      <Stack.Screen
+        name="DiagnosisList"
+        component={DiagnosisListScreen}
+        options={{ headerShown: false }}
+      />
+      <Stack.Screen
+        name="DiagnosisDetail"
+        component={DiagnosisDetailScreen}
+        options={{ headerShown: false }}
       />
     </Stack.Navigator>
   );

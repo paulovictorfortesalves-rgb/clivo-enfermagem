@@ -11,7 +11,8 @@ export type CoreContentType =
   | 'medicamento'
   | 'modelo'
   | 'procedimento'
-  | 'protocolo';
+  | 'protocolo'
+  | 'vacina';
 
 export type ContentType = CoreContentType | (string & {});
 

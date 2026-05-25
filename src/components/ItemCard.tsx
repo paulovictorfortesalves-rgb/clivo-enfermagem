@@ -1,15 +1,18 @@
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { Image, Pressable, StyleSheet, Text, View } from 'react-native';
+import Ionicons from '@expo/vector-icons/Ionicons';
 
+import { AnimatedPressableCard } from './AnimatedPressableCard';
+import { AnimatedFavoriteButton } from './AnimatedFavoriteButton';
 import {
-  colors,
-  radius,
   sharedStyles,
   spacing,
-  typography
+  typography,
+  useAppTheme,
+  type AppThemeColors
 } from '../theme';
-import { getCategoryImageIcon, getContentTypeImageIcon } from '../services/iconService';
+import { getAreaVisualFromItem } from '../theme/lightTheme';
 import { ClinicalItem } from '../types/content';
-import { IconThumbnail } from './IconThumbnail';
+import { areaIcons } from '../assets/icons/areas/areaIcons';
 
 type ItemCardProps = {
   item: ClinicalItem;
@@ -26,108 +29,130 @@ export function ItemCard({
   onPress,
   onToggleFavorite
 }: ItemCardProps) {
+  const { colors, isDark, theme } = useAppTheme();
   const tags = item.tags.split(',').slice(0, 3);
   const favoriteLabel = favoriteActionLabel ?? (favorite ? 'Salvo' : 'Salvar');
-  const accentColor = item.category_color ?? colors.primary;
-  const categoryLabel = getInitials(item.category_name ?? item.category_id);
-  const iconSource =
-    getCategoryImageIcon(item.category_id) ?? getContentTypeImageIcon(item.type);
+  const visual = getAreaVisualFromItem(item, theme.mode);
+  const accentColor = visual.categoryColor;
+  const styles = getStyles(colors);
 
   return (
-    <Pressable
+    <AnimatedPressableCard
       disabled={!onPress}
       onPress={() => onPress?.(item.id)}
-      style={[sharedStyles.card, styles.card, { borderColor: accentColor }]}
+      style={[
+        styles.card,
+        {
+          backgroundColor: colors.card,
+          borderColor: colors.border,
+          shadowOpacity: isDark ? 0 : 0.05
+        }
+      ]}
     >
-      <View style={[styles.accentRail, { backgroundColor: accentColor }]} />
       <View style={styles.header}>
         <View style={styles.metaCluster}>
-          <IconThumbnail
-            accentColor={accentColor}
-            iconSource={iconSource}
-            label={categoryLabel}
-            size="md"
-          />
+          <View style={[styles.iconBox, { backgroundColor: visual.iconBg }]}>
+            {areaIcons[item.category_id] ? (
+              <Image
+                source={areaIcons[item.category_id]}
+                style={{ width: 26, height: 26 }}
+                resizeMode="contain"
+              />
+            ) : (
+              <Ionicons color={visual.iconColor} name={visual.icon} size={23} />
+            )}
+          </View>
           <View style={styles.metaTextBlock}>
             <Text style={[styles.category, { color: accentColor }]}>
               {item.category_name ?? item.category_id}
             </Text>
-            <View style={styles.typePill}>
-              <Text style={styles.typeText}>{item.type}</Text>
+            <View
+              style={[
+                styles.typePill,
+                { backgroundColor: colors.surface, borderColor: colors.border }
+              ]}
+            >
+              <Text style={[styles.typeText, { color: colors.textSecondary }]}>
+                {item.type}
+              </Text>
             </View>
           </View>
         </View>
 
         {onToggleFavorite ? (
-          <Pressable
+          <AnimatedFavoriteButton
+            favorite={!!favorite}
             hitSlop={8}
             onPress={() => onToggleFavorite(item.id)}
             style={[
               styles.favoriteButton,
-              favorite ? sharedStyles.primaryButton : sharedStyles.secondaryButton
+              favorite
+                ? { backgroundColor: colors.primary, borderColor: colors.primary }
+                : { backgroundColor: colors.surface, borderColor: colors.border }
             ]}
           >
+            <Ionicons
+              color={favorite ? '#FFFFFF' : colors.primary}
+              name={favorite ? 'star' : 'star-outline'}
+              size={14}
+            />
             <Text
               style={[
                 styles.favoriteText,
+                { color: colors.primary },
                 favorite && styles.favoriteTextActive
               ]}
             >
               {favoriteLabel}
             </Text>
-          </Pressable>
+          </AnimatedFavoriteButton>
         ) : null}
       </View>
 
-      <Text style={styles.title}>{item.title}</Text>
-      <Text style={styles.subtitle}>{item.subtitle}</Text>
-      <Text numberOfLines={3} style={styles.body}>
+      <Text style={[styles.title, { color: colors.text }]}>{item.title}</Text>
+      <Text style={[styles.subtitle, { color: colors.textSecondary }]}>
+        {item.subtitle}
+      </Text>
+      <Text numberOfLines={3} style={[styles.body, { color: colors.textSecondary }]}>
         {item.content}
       </Text>
 
       <View style={styles.tagRow}>
         {tags.map((tag) => (
-          <View key={tag} style={styles.tag}>
-            <Text style={styles.tagText}>{tag.trim()}</Text>
+          <View
+            key={tag}
+            style={[
+              styles.tag,
+              { backgroundColor: colors.surface, borderColor: colors.border }
+            ]}
+          >
+            <Text style={[styles.tagText, { color: colors.textSecondary }]}>
+              {tag.trim()}
+            </Text>
           </View>
         ))}
       </View>
-    </Pressable>
+    </AnimatedPressableCard>
   );
 }
 
-const styles = StyleSheet.create({
-  accentRail: {
-    borderBottomRightRadius: radius.sm,
-    borderTopRightRadius: radius.sm,
-    bottom: spacing.md,
-    left: 0,
-    opacity: 0.78,
-    position: 'absolute',
-    top: spacing.md,
-    width: 3
-  },
+const getStyles = (colors: AppThemeColors) => StyleSheet.create({
   body: {
     ...typography.body,
-    color: colors.muted,
+    color: colors.textSecondary,
     fontSize: 13,
     lineHeight: 19,
     marginTop: spacing.sm
   },
   card: {
-    backgroundColor: colors.elevated,
+    ...sharedStyles.card,
+    backgroundColor: colors.card,
+    borderColor: colors.border,
+    borderRadius: 18,
     borderWidth: 1,
-    elevation: 2,
     marginBottom: spacing.md,
     overflow: 'hidden',
-    padding: spacing.lg,
-    shadowColor: colors.primary,
-    shadowOffset: {
-      height: 6,
-      width: 0
-    },
-    shadowOpacity: 0.07,
-    shadowRadius: 14
+    padding: spacing.md
   },
   category: {
     ...typography.caption,
@@ -135,17 +160,30 @@ const styles = StyleSheet.create({
     textTransform: 'uppercase'
   },
   favoriteButton: {
+    alignItems: 'center',
+    borderRadius: 14,
+    borderWidth: 1,
+    flexDirection: 'row',
+    gap: 5,
     minHeight: 32,
     paddingHorizontal: 10,
     paddingVertical: 6
   },
+  favoriteButtonActive: {
+    backgroundColor: colors.teal,
+    borderColor: colors.teal
+  },
+  favoriteButtonIdle: {
+    backgroundColor: colors.background,
+    borderColor: colors.border
+  },
   favoriteText: {
     ...typography.button,
-    color: colors.text
+    color: colors.teal
   },
   favoriteTextActive: {
     ...typography.button,
-    color: colors.background
+    color: '#FFFFFF'
   },
   header: {
     alignItems: 'center',
@@ -163,16 +201,23 @@ const styles = StyleSheet.create({
     flex: 1,
     gap: 4
   },
+  iconBox: {
+    alignItems: 'center',
+    borderRadius: 14,
+    height: 44,
+    justifyContent: 'center',
+    width: 44
+  },
   subtitle: {
     ...typography.body,
-    color: colors.muted,
+    color: colors.textSecondary,
     fontSize: 13,
     marginTop: 4
   },
   tag: {
-    backgroundColor: colors.subtle,
+    backgroundColor: colors.background,
     borderColor: colors.border,
-    borderRadius: radius.sm,
+    borderRadius: 12,
     borderWidth: 1,
     paddingHorizontal: 8,
     paddingVertical: 5
@@ -185,7 +230,7 @@ const styles = StyleSheet.create({
   },
   tagText: {
     ...typography.caption,
-    color: colors.textSoft
+    color: colors.textSecondary
   },
   title: {
     ...typography.cardTitle,
@@ -195,27 +240,17 @@ const styles = StyleSheet.create({
   },
   typePill: {
     alignSelf: 'flex-start',
-    backgroundColor: colors.subtle,
-    borderColor: colors.borderStrong,
-    borderRadius: radius.sm,
+    backgroundColor: colors.background,
+    borderColor: colors.border,
+    borderRadius: 10,
     borderWidth: 1,
     paddingHorizontal: 7,
     paddingVertical: 3
   },
   typeText: {
     ...typography.caption,
-    color: colors.primaryMuted,
+    color: colors.textSecondary,
     textTransform: 'uppercase'
   }
 });
 
-function getInitials(value: string) {
-  return value
-    .normalize('NFD')
-    .replace(/[\u0300-\u036f]/g, '')
-    .split(/[\s_-]+/)
-    .filter(Boolean)
-    .slice(0, 2)
-    .map((word) => word.charAt(0).toUpperCase())
-    .join('');
-}

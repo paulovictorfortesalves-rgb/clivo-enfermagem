@@ -1,4 +1,5 @@
 import { ClinicalItem } from '../types/content';
+import { VaccinationItem } from '../types/vaccination';
 
 export type DetailBlock =
   | { kind: 'text'; text: string }
@@ -36,8 +37,75 @@ export function buildItemDetailSections(item: ClinicalItem): DetailSection[] {
 
   switch (contentType) {
     case 'admissao':
-    case 'alta':
+      return compactSections([
+        section('Quando usar', readSection(contentSections, ['Quando usar'], item.subtitle), 'highlight'),
+        section(
+          'Foco da avaliação',
+          readSection(
+            contentSections,
+            ['Foco da avaliação', 'Foco da avaliacao', 'O que observar'],
+            pick(paragraphs, 0, fallbackObservation(item))
+          ),
+          'accent'
+        ),
+        section(
+          'O que verificar',
+          readSection(contentSections, ['O que verificar', 'Checklist específico', 'Checklist especifico'], '')
+        ),
+        section('Sinais de alerta', readSection(contentSections, ['Sinais de alerta'], ''), 'accent'),
+        section('Pontos de registro', readSection(contentSections, ['Pontos de registro'], modelStructure(item))),
+        section('Estrutura do registro', readSection(contentSections, ['Estrutura do registro'], '')),
+        section('Modelo base', readSection(contentSections, ['Modelo base'], modelTemplate(item)), 'highlight'),
+        section('Versão curta', readSection(contentSections, ['Versão curta', 'Versao curta'], '')),
+        section('Versão completa', readSection(contentSections, ['Versão completa', 'Versao completa'], '')),
+        section('Campos preenchíveis', readSection(contentSections, ['Campos preenchíveis', 'Campos preenchiveis'], '')),
+        section('Exemplo preenchido', readSection(contentSections, ['Exemplo preenchido'], '')),
+        section('Referências', readSection(contentSections, ['Referências', 'Referencias'], '')),
+        section(
+          'Observações',
+          readSection(
+            contentSections,
+            ['Observações', 'Observacoes'],
+            'Conteúdo educacional. Seguir avaliação profissional, Processo de Enfermagem e protocolo institucional.'
+          )
+        ),
+        section('Erros comuns', readSection(contentSections, ['Erros comuns'], commonModelErrors()))
+      ]);
+
     case 'anotacao':
+      return compactSections([
+        section('Quando usar', readSection(contentSections, ['Quando usar'], item.subtitle), 'highlight'),
+        section(
+          'Princípios de registro',
+          readSection(
+            contentSections,
+            ['Princípios de registro', 'Principios de registro', 'O que observar', 'O que verificar', 'O que registrar', 'Pontos importantes para observar'],
+            pick(paragraphs, 0, fallbackObservation(item))
+          ),
+          'accent'
+        ),
+        section('Campos essenciais', readSection(contentSections, ['Campos essenciais'], '')),
+        section('Modelos de anotação', readSection(contentSections, ['Modelos de anotação', 'Modelos de anotacao', 'Modelo base'], modelTemplate(item)), 'highlight'),
+        section('Orientações', readSection(contentSections, ['Orientações', 'Orientacoes'], '')),
+        section('Alertas', readSection(contentSections, ['Alertas', 'Alerta'], ''), 'accent'),
+        section('Sinais de alerta', readSection(contentSections, ['Sinais de alerta'], ''), 'accent'),
+        section('Estrutura do registro', readSection(contentSections, ['Estrutura do registro'], modelStructure(item))),
+        section('Versão curta', readSection(contentSections, ['Versão curta', 'Versao curta'], '')),
+        section('Campos preenchíveis', readSection(contentSections, ['Campos preenchíveis', 'Campos preenchiveis'], '')),
+        section('Exemplo preenchido', readSection(contentSections, ['Exemplo preenchido'], '')),
+        section('Forma melhor de registrar', readSection(contentSections, ['Forma melhor de registrar'], '')),
+        section('Referências', readSection(contentSections, ['Referências', 'Referencias'], '')),
+        section(
+          'Observações',
+          readSection(
+            contentSections,
+            ['Observações', 'Observacoes'],
+            'Conteúdo educacional. Registros devem seguir legislação profissional, protocolo institucional e orientação do enfermeiro responsável.'
+          )
+        ),
+        section('Erros comuns', readSection(contentSections, ['Erros comuns'], commonModelErrors()))
+      ]);
+
     case 'evolucao':
     case 'modelo':
       return compactSections([
@@ -50,6 +118,33 @@ export function buildItemDetailSections(item: ClinicalItem): DetailSection[] {
           readSection(contentSections, ['Exemplo preenchido'], stripLead(paragraphs[1] ?? item.content, ['Modelo:', 'Registrar:']))
         ),
         section('Erros comuns', readSection(contentSections, ['Erros comuns'], commonModelErrors()))
+      ]);
+
+    case 'alta':
+      return compactSections([
+        section('Quando usar', readSection(contentSections, ['Quando usar'], item.subtitle), 'highlight'),
+        section(
+          'Pontos essenciais',
+          readSection(contentSections, ['Pontos essenciais', 'O que verificar', 'O que observar'], pick(paragraphs, 0, fallbackObservation(item)))
+        ),
+        section(
+          'Orientações e segurança',
+          readSection(contentSections, ['Orientações e segurança', 'Orientações', 'Segurança medicamentosa', 'Continuidade do cuidado'], ''),
+          'success'
+        ),
+        section('Sinais de alerta', readSection(contentSections, ['Sinais de alerta'], ''), 'accent'),
+        section('Estrutura do registro', readSection(contentSections, ['Estrutura do registro'], modelStructure(item))),
+        section('Modelo base', readSection(contentSections, ['Modelo base'], modelTemplate(item)), 'highlight'),
+        section('Versão curta', readSection(contentSections, ['Versão curta', 'Versao curta'], '')),
+        section('Versão completa', readSection(contentSections, ['Versão completa', 'Versao completa'], '')),
+        section('Campos preenchíveis', readSection(contentSections, ['Campos preenchíveis', 'Campos preenchiveis'], '')),
+        section(
+          'Exemplo preenchido',
+          readSection(contentSections, ['Exemplo preenchido'], '')
+        ),
+        section('Referências', readSection(contentSections, ['Referências', 'Referencias'], '')),
+        section('Observações', readSection(contentSections, ['Observações', 'Observacoes'], 'Conteúdo educacional. Seguir prescrição, avaliação profissional e protocolo institucional.')),
+        section('Erros comuns', readSection(contentSections, ['Erros comuns'], ''))
       ]);
 
     case 'calculadora':
@@ -107,6 +202,30 @@ export function buildItemDetailSections(item: ClinicalItem): DetailSection[] {
         section('Atenção', readSection(contentSections, ['Atenção', 'Atencao'], 'Checar contexto clínico, identificação do paciente, prescrição, alergias, riscos e protocolo institucional antes de aplicar a informação.')),
         section('Registro', readSection(contentSections, ['Registro'], 'Quando gerar conduta ou orientação, registrar de forma objetiva o achado, a ação e a resposta observada.'))
       ]);
+
+    case 'vacina': {
+      try {
+        const parsed = JSON.parse(item.content) as VaccinationItem;
+        return compactSections([
+          section('Para que serve', parsed.summary, 'highlight'),
+          section('Doenças prevenidas', parsed.prevents && parsed.prevents.length > 0 ? parsed.prevents.map(p => `- ${p}`).join('\n') : undefined),
+          section('Esquema recomendado', parsed.schedule),
+          section('Doses recomendadas', parsed.doses),
+          section('Via de administração', parsed.route),
+          section('Local de aplicação', parsed.administrationSite),
+          section('Cuidados de enfermagem', parsed.nursingCare && parsed.nursingCare.length > 0 ? parsed.nursingCare.map(c => `- ${c}`).join('\n') : undefined, 'success'),
+          section('Eventos adversos comuns', parsed.commonAdverseEvents && parsed.commonAdverseEvents.length > 0 ? parsed.commonAdverseEvents.map(e => `- ${e}`).join('\n') : undefined, 'accent'),
+          section('Contraindicações principais', parsed.contraindications && parsed.contraindications.length > 0 ? parsed.contraindications.map(c => `- ${c}`).join('\n') : undefined, 'accent'),
+          section('Conduta em atraso vacinal', parsed.delayedScheduleGuidance)
+        ]);
+      } catch (e) {
+        return compactSections([
+          section('Resumo', item.subtitle, 'highlight'),
+          section('Conteúdo', item.content),
+          section('Observações', 'Erro ao processar dados detalhados da vacina.')
+        ]);
+      }
+    }
 
     default:
       return compactSections([

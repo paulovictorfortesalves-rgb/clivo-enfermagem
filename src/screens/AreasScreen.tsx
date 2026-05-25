@@ -9,14 +9,11 @@ import {
 import { NativeStackNavigationProp } from '@react-navigation/native-stack';
 
 import { EmptyState } from '../components/EmptyState';
-import { IconThumbnail } from '../components/IconThumbnail';
 import { QuickAction } from '../components/QuickAction';
 import { ScreenContainer } from '../components/ScreenContainer';
-import { SectionHeader } from '../components/SectionHeader';
 import { categorySummaries } from '../data/catalog';
 import { getCategories } from '../services/contentService';
-import { getAppImageIcon, getCategoryImageIcon } from '../services/iconService';
-import { colors, sharedStyles, spacing, typography } from '../theme';
+import { sharedStyles, spacing, typography, useAppTheme } from '../theme';
 import { RootStackParamList, RootTabParamList } from '../navigation/types';
 import { Category } from '../types/content';
 
@@ -27,6 +24,7 @@ type AreasNavigation = CompositeNavigationProp<
 
 export function AreasScreen() {
   const navigation = useNavigation<AreasNavigation>();
+  const { colors } = useAppTheme();
   const [categories, setCategories] = useState<Category[]>([]);
 
   const loadAreas = useCallback(async () => {
@@ -47,25 +45,10 @@ export function AreasScreen() {
 
   return (
     <ScreenContainer scroll>
-      <View style={[sharedStyles.cardElevated, styles.hero]}>
-        <IconThumbnail
-          accentColor={colors.primaryMuted}
-          iconSource={getAppImageIcon('areas')}
-          label="AR"
-          size="lg"
-        />
-        <View style={styles.heroCopy}>
-          <Text style={sharedStyles.screenTitle}>Áreas</Text>
-          <Text style={styles.subtitle}>
-            Conteúdos separados por prática de enfermagem para consulta direta no plantão.
-          </Text>
-        </View>
-      </View>
-
-      <SectionHeader
-        caption="Escolha a área e encontre registros, cálculos e condutas com menos passos."
-        title="Estrutura principal"
-      />
+      <Text style={[sharedStyles.screenTitle, { color: colors.text }]}>Áreas</Text>
+      <Text style={[sharedStyles.screenSubtitle, styles.subtitle, { color: colors.textSecondary }]}>
+        Navegue pelos principais recursos do app.
+      </Text>
 
       {categories.length > 0 ? (
         <View style={styles.grid}>
@@ -73,11 +56,11 @@ export function AreasScreen() {
             <QuickAction
               accentColor={category.color}
               description={categorySummaries[category.id] ?? 'Consulta prática offline.'}
-              iconSource={getCategoryImageIcon(category.id)}
               key={category.id}
               label={category.icon}
               onPress={() => openCategory(category)}
               title={category.name}
+              categoryId={category.id}
             />
           ))}
         </View>
@@ -95,20 +78,11 @@ const styles = StyleSheet.create({
   grid: {
     flexDirection: 'row',
     flexWrap: 'wrap',
-    gap: 12
-  },
-  hero: {
-    alignItems: 'center',
-    flexDirection: 'row',
-    gap: spacing.md,
-    marginBottom: spacing.lg
-  },
-  heroCopy: {
-    flex: 1
+    gap: 12,
+    marginTop: spacing.lg
   },
   subtitle: {
     ...typography.body,
-    color: colors.muted,
     marginTop: spacing.xs
   }
 });

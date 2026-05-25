@@ -20,14 +20,21 @@ export async function setDatabaseUserVersion(db: DatabaseConnection) {
 }
 
 export async function resetDatabase(db: DatabaseConnection) {
-  await db.execAsync(`
-    DROP TABLE IF EXISTS recent_items;
-    DROP TABLE IF EXISTS recent_searches;
-    DROP TABLE IF EXISTS favorites;
-    DROP TABLE IF EXISTS items;
-    DROP TABLE IF EXISTS categories;
-  `);
+  // Desativar chaves estrangeiras temporariamente para evitar deleção em cascata nas tabelas de usuário
+  await db.execAsync('PRAGMA foreign_keys = OFF;');
+  try {
+    await db.execAsync(`
+      DROP TABLE IF EXISTS medications;
+      DROP TABLE IF EXISTS items;
+      DROP TABLE IF EXISTS categories;
+      DROP TABLE IF EXISTS content_metadata;
+    `);
+  } finally {
+    // Reativar chaves estrangeiras
+    await db.execAsync('PRAGMA foreign_keys = ON;');
+  }
 }
+
 
 export async function createTables(db: DatabaseConnection) {
   await db.execAsync(`
@@ -70,6 +77,35 @@ export async function createTables(db: DatabaseConnection) {
       FOREIGN KEY (item_id) REFERENCES items(id) ON DELETE CASCADE
     );
 
+    CREATE TABLE IF NOT EXISTS medications (
+      id TEXT PRIMARY KEY NOT NULL,
+      grupo TEXT NOT NULL,
+      nome_farmaco TEXT NOT NULL,
+      nomes_comerciais TEXT NOT NULL,
+      indicacao_resumo TEXT NOT NULL,
+      efeitos_adversos_principais TEXT NOT NULL,
+      dose_usual_referencia TEXT NOT NULL,
+      vias_administracao TEXT NOT NULL,
+      preparo_diluicao TEXT NOT NULL,
+      pode_diluir_em_sf09 TEXT NOT NULL,
+      observacao_sobre_soro TEXT NOT NULL,
+      cuidados_rapidos_enfermagem TEXT NOT NULL,
+      alto_risco INTEGER NOT NULL DEFAULT 0,
+      controlado INTEGER NOT NULL DEFAULT 0,
+      antimicrobiano INTEGER NOT NULL DEFAULT 0,
+      possui_calculadora_dose INTEGER NOT NULL DEFAULT 0,
+      tipo_calculadora_dose TEXT,
+      fonte TEXT NOT NULL,
+      fontes_clinicas TEXT,
+      nivel_confianca TEXT NOT NULL DEFAULT 'pendente',
+      revisado_por TEXT,
+      data_revisao TEXT,
+      ultima_revisao TEXT NOT NULL,
+      status_revisao TEXT NOT NULL,
+      tags TEXT NOT NULL,
+      faixa_dose_segura TEXT
+    );
+
     CREATE TABLE IF NOT EXISTS content_metadata (
       key TEXT PRIMARY KEY NOT NULL,
       value TEXT NOT NULL,
@@ -82,6 +118,32 @@ export async function createTables(db: DatabaseConnection) {
     CREATE INDEX IF NOT EXISTS idx_favorites_item_id ON favorites(item_id);
     CREATE INDEX IF NOT EXISTS idx_recent_searches_created_at ON recent_searches(created_at);
     CREATE INDEX IF NOT EXISTS idx_recent_items_viewed_at ON recent_items(viewed_at);
+    CREATE INDEX IF NOT EXISTS idx_medications_grupo ON medications(grupo);
+    CREATE INDEX IF NOT EXISTS idx_medications_nome_farmaco ON medications(nome_farmaco);
+    CREATE INDEX IF NOT EXISTS idx_medications_flags ON medications(alto_risco, controlado, antimicrobiano);
     CREATE INDEX IF NOT EXISTS idx_content_metadata_updated_at ON content_metadata(updated_at);
+  `);
+}
+
+export async function ensureMedicationColumns(db: DatabaseConnection) {
+  const rows = await db.getAllAsync<{ name: string }>('PRAGMA table_info(medications)');
+  const columns = new Set(rows.map((row) => row.name));
+  const additions = [
+    { name: 'fontes_clinicas', sql: 'ALTER TABLE medications ADD COLUMN fontes_clinicas TEXT' },
+    { name: 'nivel_confianca', sql: "ALTER TABLE medications ADD COLUMN nivel_confianca TEXT NOT NULL DEFAULT 'pendente'" },
+    { name: 'revisado_por', sql: 'ALTER TABLE medications ADD COLUMN revisado_por TEXT' },
+    { name: 'data_revisao', sql: 'ALTER TABLE medications ADD COLUMN data_revisao TEXT' },
+    { name: 'faixa_dose_segura', sql: 'ALTER TABLE medications ADD COLUMN faixa_dose_segura TEXT' }
+  ];
+
+  for (const addition of additions) {
+    if (!columns.has(addition.name)) {
+      await db.execAsync(addition.sql);
+    }
+  }
+
+  await db.execAsync(`
+    CREATE INDEX IF NOT EXISTS idx_medications_nivel_confianca ON medications(nivel_confianca);
+    CREATE INDEX IF NOT EXISTS idx_medications_status_revisao ON medications(status_revisao);
   `);
 }

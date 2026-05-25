@@ -22,7 +22,9 @@ export const criticalCalculators: CalculatorDefinition[] = [
         unit: 'mmHg'
       }
     ],
-    compute: ({ pas, pad }) => {
+    compute: ({ pas: s, pad: d }) => {
+      const pas = Number(s);
+      const pad = Number(d);
       if (!pas || !pad) return null;
       if (pas <= 0 || pad <= 0 || pas <= pad) return null;
       const pam = (pas + 2 * pad) / 3;
@@ -85,7 +87,9 @@ export const criticalCalculators: CalculatorDefinition[] = [
         unit: '(0.21 a 1.0)'
       }
     ],
-    compute: ({ pao2, fio2 }) => {
+    compute: ({ pao2: p, fio2: f }) => {
+      const pao2 = Number(p);
+      const fio2 = Number(f);
       if (!pao2 || !fio2) return null;
       if (pao2 <= 0 || fio2 <= 0 || fio2 > 1) return null;
       const relacao = pao2 / fio2;
@@ -145,7 +149,9 @@ export const criticalCalculators: CalculatorDefinition[] = [
         unit: 'mmHg'
       }
     ],
-    compute: ({ fc, pas }) => {
+    compute: ({ fc: f, pas: p }) => {
+      const fc = Number(f);
+      const pas = Number(p);
       if (!fc || !pas || fc <= 0 || pas <= 0) return null;
       const ci = fc / pas;
 

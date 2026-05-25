@@ -22,7 +22,9 @@ export const antropometricCalculators: CalculatorDefinition[] = [
         unit: 'm'
       }
     ],
-    compute: ({ peso, altura }) => {
+    compute: ({ peso: p, altura: a }) => {
+      const peso = Number(p);
+      const altura = Number(a);
       if (!peso || !altura || peso <= 0 || altura <= 0) return null;
       const alturaMetros = altura > 3 ? altura / 100 : altura;
       const imc = peso / (alturaMetros * alturaMetros);
@@ -90,7 +92,9 @@ export const antropometricCalculators: CalculatorDefinition[] = [
         type: 'select'
       }
     ],
-    compute: ({ altura, sexo }) => {
+    compute: ({ altura: a, sexo: s }) => {
+      const altura = Number(a);
+      const sexo = Number(s);
       if (!altura || !sexo || altura <= 0) return null;
       const alturaCm = altura < 3 ? altura * 100 : altura;
       if (alturaCm < 152) {
@@ -143,7 +147,9 @@ export const antropometricCalculators: CalculatorDefinition[] = [
         unit: 'cm'
       }
     ],
-    compute: ({ peso, altura }) => {
+    compute: ({ peso: p, altura: a }) => {
+      const peso = Number(p);
+      const altura = Number(a);
       if (!peso || !altura || peso <= 0 || altura <= 0) return null;
       const alturaCm = altura < 3 ? altura * 100 : altura;
       const sc = Math.sqrt((peso * alturaCm) / 3600);

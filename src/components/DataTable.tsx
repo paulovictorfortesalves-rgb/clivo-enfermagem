@@ -1,6 +1,6 @@
 import { ScrollView, StyleSheet, Text, View } from 'react-native';
 
-import { colors, radius, spacing, typography } from '../theme';
+import { radius, spacing, typography, useAppTheme } from '../theme';
 
 type DataTableProps = {
   headers: string[];
@@ -31,26 +31,28 @@ function computeColumnWidths(headers: string[], rows: string[][]): number[] {
   });
 }
 
-export function DataTable({ headers, rows, caption, accentColor = colors.accent }: DataTableProps) {
+export function DataTable({ headers, rows, caption, accentColor }: DataTableProps) {
+  const { colors } = useAppTheme();
+  const accent = accentColor ?? colors.primary;
   const columnWidths = computeColumnWidths(headers, rows);
 
   return (
     <View style={styles.wrapper}>
-      {caption ? <Text style={styles.caption}>{caption}</Text> : null}
+      {caption ? <Text style={[styles.caption, { color: colors.textSecondary }]}>{caption}</Text> : null}
 
       <ScrollView
         horizontal
         showsHorizontalScrollIndicator={false}
-        style={styles.scroll}
+        style={[styles.scroll, { borderColor: colors.border }]}
       >
         <View style={styles.table}>
-          <View style={[styles.headerRow, { borderBottomColor: accentColor + 'AA' }]}>
+          <View style={[styles.headerRow, { backgroundColor: colors.subtle, borderBottomColor: accent + 'AA' }]}>
             {headers.map((header, index) => (
               <View
                 key={`h-${index}`}
                 style={[styles.headerCell, { width: columnWidths[index] }]}
               >
-                <Text style={[styles.headerText, { color: accentColor }]}>
+                <Text style={[styles.headerText, { color: accent }]}>
                   {header}
                 </Text>
               </View>
@@ -62,7 +64,8 @@ export function DataTable({ headers, rows, caption, accentColor = colors.accent 
               key={`r-${rowIndex}`}
               style={[
                 styles.row,
-                rowIndex % 2 === 1 && styles.rowAlt,
+                { backgroundColor: colors.card, borderBottomColor: colors.border },
+                rowIndex % 2 === 1 && { backgroundColor: colors.background },
                 rowIndex === rows.length - 1 && styles.rowLast
               ]}
             >
@@ -74,7 +77,8 @@ export function DataTable({ headers, rows, caption, accentColor = colors.accent 
                   <Text
                     style={[
                       styles.cellText,
-                      cellIndex === 0 && styles.cellTextFirst
+                      { color: colors.textSecondary },
+                      cellIndex === 0 && { color: colors.text, fontWeight: '700' }
                     ]}
                   >
                     {row[cellIndex] ?? ''}
@@ -91,7 +95,6 @@ export function DataTable({ headers, rows, caption, accentColor = colors.accent 
 
 const styles = StyleSheet.create({
   caption: {
-    color: colors.muted,
     fontSize: 12,
     fontStyle: 'italic',
     marginBottom: 6
@@ -103,13 +106,8 @@ const styles = StyleSheet.create({
   },
   cellText: {
     ...typography.body,
-    color: colors.textSoft,
     fontSize: 13,
     lineHeight: 18
-  },
-  cellTextFirst: {
-    color: colors.text,
-    fontWeight: '700'
   },
   headerCell: {
     justifyContent: 'center',
@@ -117,7 +115,6 @@ const styles = StyleSheet.create({
     paddingVertical: 10
   },
   headerRow: {
-    backgroundColor: colors.subtle,
     borderBottomWidth: 2,
     flexDirection: 'row'
   },
@@ -128,19 +125,13 @@ const styles = StyleSheet.create({
     textTransform: 'uppercase'
   },
   row: {
-    backgroundColor: colors.elevated,
-    borderBottomColor: colors.border,
     borderBottomWidth: 1,
     flexDirection: 'row'
-  },
-  rowAlt: {
-    backgroundColor: colors.surface
   },
   rowLast: {
     borderBottomWidth: 0
   },
   scroll: {
-    borderColor: colors.border,
     borderRadius: radius.md,
     borderWidth: 1,
     overflow: 'hidden'

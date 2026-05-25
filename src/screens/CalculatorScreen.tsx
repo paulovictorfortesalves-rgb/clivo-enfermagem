@@ -22,7 +22,7 @@ import type {
   CalculatorResultTone,
   CalculatorValues
 } from '../calculators/types';
-import { colors, radius, spacing } from '../theme';
+import { radius, spacing, useAppTheme, type AppThemeColors } from '../theme';
 import { RootStackParamList } from '../navigation/types';
 
 type CalculatorRoute = RouteProp<RootStackParamList, 'Calculator'>;
@@ -31,6 +31,8 @@ type CalculatorNavigation = NativeStackNavigationProp<RootStackParamList, 'Calcu
 export function CalculatorScreen() {
   const route = useRoute<CalculatorRoute>();
   const navigation = useNavigation<CalculatorNavigation>();
+  const { colors } = useAppTheme();
+  const styles = getStyles(colors);
   const calculator = useMemo(
     () => getCalculatorById(route.params.calculatorId),
     [route.params.calculatorId]
@@ -89,7 +91,7 @@ export function CalculatorScreen() {
     );
   }
 
-  const accent = grupo?.color ?? colors.primary;
+  const accent = grupo?.color ?? colors.teal;
   const hasInfo = Boolean(
     calculator.formula || calculator.howItWorks || calculator.whenToUse || calculator.notes
   );
@@ -116,10 +118,10 @@ export function CalculatorScreen() {
                 {grupo.name.toUpperCase()}
               </Text>
             ) : null}
-            <Text style={styles.heroTitle}>{calculator.title}</Text>
+            <Text style={[styles.heroTitle, { color: colors.text }]}>{calculator.title}</Text>
           </View>
         </View>
-        <Text style={styles.heroSubtitle}>{calculator.subtitle}</Text>
+        <Text style={[styles.heroSubtitle, { color: colors.textSecondary }]}>{calculator.subtitle}</Text>
       </View>
 
       {/* ── Inputs ── */}
@@ -140,8 +142,8 @@ export function CalculatorScreen() {
 
       <View style={styles.actionsRow}>
         <Pressable onPress={clearAll} style={styles.clearButton}>
-          <Ionicons color={colors.muted} name="refresh-outline" size={16} />
-          <Text style={styles.clearText}>Limpar</Text>
+          <Ionicons color={colors.textSecondary} name="refresh-outline" size={16} />
+          <Text style={[styles.clearText, { color: colors.textSecondary }]}>Limpar</Text>
         </Pressable>
       </View>
 
@@ -155,6 +157,7 @@ export function CalculatorScreen() {
             }}
             style={({ pressed }) => [
               styles.infoToggle,
+              { backgroundColor: colors.card, borderColor: colors.border },
               pressed && styles.infoTogglePressed,
               infoOpen && { borderColor: accent + '55' }
             ]}
@@ -164,18 +167,18 @@ export function CalculatorScreen() {
               name={infoOpen ? 'information-circle' : 'information-circle-outline'}
               size={18}
             />
-            <Text style={styles.infoToggleText}>
+            <Text style={[styles.infoToggleText, { color: colors.text }]}>
               {infoOpen ? 'Ocultar informações técnicas' : 'Saiba mais sobre esta calculadora'}
             </Text>
             <Ionicons
-              color={colors.muted}
+              color={colors.textSecondary}
               name={infoOpen ? 'chevron-up' : 'chevron-down'}
               size={16}
             />
           </Pressable>
 
           {infoOpen ? (
-            <View style={[styles.infoCard, { borderColor: accent + '44' }]}>
+            <View style={[styles.infoCard, { backgroundColor: colors.card, borderColor: accent + '44' }]}>
               {calculator.whenToUse ? (
                 <InfoRow accent={accent} icon="help-circle-outline" title="Quando usar">
                   {calculator.whenToUse}
@@ -217,6 +220,8 @@ export function InputField({
   onChange: (value: string) => void;
   value: string;
 }) {
+  const { colors } = useAppTheme();
+  const styles = getStyles(colors);
   let errorMsg = '';
   if (value && input.type === 'number') {
     const num = Number(value.replace(',', '.'));
@@ -243,7 +248,7 @@ export function InputField({
     return (
       <View style={styles.field}>
         <View style={styles.labelRow}>
-          <Text style={styles.label}>{input.label}</Text>
+          <Text style={[styles.label, { color: colors.text }]}>{input.label}</Text>
         </View>
         <View style={styles.optionsRow}>
           {input.options.map((option) => {
@@ -254,17 +259,18 @@ export function InputField({
                 onPress={() => onChange(String(option.value))}
                 style={[
                   styles.option,
+                  { backgroundColor: colors.card, borderColor: colors.border },
                   active && { backgroundColor: accent + '22', borderColor: accent }
                 ]}
               >
-                <Text style={[styles.optionText, active && { color: accent }]}>
+                <Text style={[styles.optionText, { color: colors.textSecondary }, active && { color: accent }]}>
                   {option.label}
                 </Text>
               </Pressable>
             );
           })}
         </View>
-        {input.hint ? <Text style={styles.hint}>{input.hint}</Text> : null}
+        {input.hint ? <Text style={[styles.hint, { color: colors.textSecondary }]}>{input.hint}</Text> : null}
       </View>
     );
   }
@@ -272,59 +278,68 @@ export function InputField({
   return (
     <View style={styles.field}>
       <View style={styles.labelRow}>
-        <Text style={styles.label}>{input.label}</Text>
-        {input.unit ? <Text style={styles.labelUnit}>{input.unit}</Text> : null}
+        <Text style={[styles.label, { color: colors.text }]}>{input.label}</Text>
+        {input.unit ? <Text style={[styles.labelUnit, { color: colors.textSecondary }]}>{input.unit}</Text> : null}
       </View>
       <TextInput
         keyboardType={input.type === 'date' ? 'number-pad' : 'decimal-pad'}
         maxLength={input.type === 'date' ? 10 : undefined}
         onChangeText={input.type === 'date' ? handleDateChange : onChange}
         placeholder={input.placeholder ?? '0'}
-        placeholderTextColor={colors.mutedStrong}
+        placeholderTextColor={colors.muted}
         style={[
           styles.input,
+          { backgroundColor: colors.card, borderColor: colors.border, color: colors.text },
           value ? { borderColor: accent + '88' } : null,
           errorMsg ? { borderColor: colors.danger, backgroundColor: colors.danger + '11' } : null
         ]}
         value={value}
       />
-      {errorMsg ? <Text style={styles.errorText}>{errorMsg}</Text> : null}
-      {input.hint && !errorMsg ? <Text style={styles.hint}>{input.hint}</Text> : null}
+      {errorMsg ? <Text style={[styles.errorText, { color: colors.danger }]}>{errorMsg}</Text> : null}
+      {input.hint && !errorMsg ? <Text style={[styles.hint, { color: colors.textSecondary }]}>{input.hint}</Text> : null}
     </View>
   );
 }
 
 export function ResultCard({ accent, result }: { accent: string; result: CalculatorResult | null }) {
+  const { colors, isDark } = useAppTheme();
+  const styles = getStyles(colors);
+
   if (!result) {
     return (
-      <View style={[styles.resultEmpty, { borderColor: colors.border }]}>
-        <Ionicons color={colors.mutedStrong} name="calculator-outline" size={22} />
-        <Text style={styles.resultEmptyText}>Preencha os campos para calcular</Text>
+      <View
+        style={[
+          styles.resultEmpty,
+          { backgroundColor: colors.card, borderColor: colors.border }
+        ]}
+      >
+        <Ionicons color={colors.muted} name="calculator-outline" size={22} />
+        <Text style={[styles.resultEmptyText, { color: colors.textSecondary }]}>Preencha os campos para calcular</Text>
       </View>
     );
   }
 
-  const toneColor = getToneColor(result.tone);
+  const toneColor = getToneColor(colors, result.tone);
   const cardColor = result.tone === 'default' || !result.tone ? accent : toneColor;
 
   return (
-    <View style={[styles.resultCard, { backgroundColor: cardColor + '15', borderColor: cardColor + '44', shadowColor: cardColor, shadowOffset: {width: 0, height: 4}, shadowOpacity: 0.2, shadowRadius: 12, elevation: 4 }]}>
+    <View style={[styles.resultCard, { backgroundColor: cardColor + '12', borderColor: cardColor + '44', shadowColor: '#000', shadowOffset: {width: 0, height: 4}, shadowOpacity: isDark ? 0 : 0.06, shadowRadius: 8, elevation: isDark ? 0 : 2 }]}>
       <Text style={[styles.resultLabel, { color: cardColor }]}>RESULTADO</Text>
       <View style={styles.resultMainRow}>
-        <Text style={styles.resultPrimary}>{result.primary}</Text>
-        {result.unit ? <Text style={styles.resultUnit}>{result.unit}</Text> : null}
+        <Text style={[styles.resultPrimary, { color: colors.text }]}>{result.primary}</Text>
+        {result.unit ? <Text style={[styles.resultUnit, { color: colors.textSecondary }]}>{result.unit}</Text> : null}
       </View>
 
       {result.interpretation ? (
-        <Text style={styles.resultInterpretation}>{result.interpretation}</Text>
+        <Text style={[styles.resultInterpretation, { color: colors.textSecondary }]}>{result.interpretation}</Text>
       ) : null}
 
       {result.details && result.details.length > 0 ? (
         <View style={styles.detailsBlock}>
           {result.details.map((detail) => (
             <View key={detail.label} style={styles.detailRow}>
-              <Text style={styles.detailLabel}>{detail.label}</Text>
-              <Text style={styles.detailValue}>{detail.value}</Text>
+              <Text style={[styles.detailLabel, { color: colors.textSecondary }]}>{detail.label}</Text>
+              <Text style={[styles.detailValue, { color: colors.text }]}>{detail.value}</Text>
             </View>
           ))}
         </View>
@@ -344,275 +359,279 @@ function InfoRow({
   icon: keyof typeof Ionicons.glyphMap;
   title: string;
 }) {
+  const { colors } = useAppTheme();
+  const styles = getStyles(colors);
+
   return (
     <View style={styles.infoRow}>
       <View style={styles.infoRowHeader}>
         <Ionicons color={accent} name={icon} size={16} />
         <Text style={[styles.infoRowTitle, { color: accent }]}>{title}</Text>
       </View>
-      <Text style={styles.infoRowBody}>{children}</Text>
+      <Text style={[styles.infoRowBody, { color: colors.textSecondary }]}>{children}</Text>
     </View>
   );
 }
 
-export function getToneColor(tone: CalculatorResultTone | undefined): string {
+export function getToneColor(colors: AppThemeColors, tone: CalculatorResultTone | undefined): string {
   switch (tone) {
     case 'success':
-      return colors.success;
+      return colors.tealSoft;
     case 'warning':
-      return colors.accent;
+      return colors.warning;
     case 'danger':
       return colors.danger;
     default:
-      return colors.primary;
+      return colors.teal;
   }
 }
 
-const styles = StyleSheet.create({
-  actionsRow: {
-    alignItems: 'center',
-    flexDirection: 'row',
-    justifyContent: 'flex-end',
-    marginTop: spacing.sm
-  },
-  clearButton: {
-    alignItems: 'center',
-    backgroundColor: 'transparent',
-    flexDirection: 'row',
-    gap: 6,
-    paddingHorizontal: 12,
-    paddingVertical: 8
-  },
-  clearText: {
-    color: colors.muted,
-    fontSize: 13,
-    fontWeight: '700'
-  },
-  detailLabel: {
-    color: colors.muted,
-    flex: 1,
-    fontSize: 13
-  },
-  detailRow: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    paddingVertical: 4
-  },
-  detailValue: {
-    color: colors.text,
-    fontSize: 13,
-    fontWeight: '700'
-  },
-  detailsBlock: {
-    borderColor: colors.border + '88',
-    borderTopWidth: 1,
-    marginTop: spacing.md,
-    paddingTop: spacing.sm
-  },
-  errorText: {
-    color: colors.danger,
-    fontSize: 11,
-    marginTop: 4,
-    fontWeight: '600'
-  },
-  field: {
-    marginBottom: spacing.md
-  },
-  hero: {
-    borderRadius: 14,
-    borderWidth: 1.5,
-    marginTop: spacing.sm,
-    padding: spacing.md
-  },
-  heroCopy: {
-    flex: 1
-  },
-  heroEyebrow: {
-    fontSize: 10,
-    fontWeight: '900',
-    letterSpacing: 1,
-    marginBottom: 2
-  },
-  heroIcon: {
-    alignItems: 'center',
-    borderRadius: 11,
-    borderWidth: 1.5,
-    height: 44,
-    justifyContent: 'center',
-    width: 44
-  },
-  heroSubtitle: {
-    color: colors.textSoft,
-    fontSize: 13,
-    lineHeight: 19,
-    marginTop: 10
-  },
-  heroTitle: {
-    color: colors.text,
-    fontSize: 18,
-    fontWeight: '900'
-  },
-  heroTop: {
-    alignItems: 'center',
-    flexDirection: 'row',
-    gap: spacing.md
-  },
-  hint: {
-    color: colors.muted,
-    fontSize: 11,
-    marginTop: 4
-  },
-  infoBlock: {
-    marginTop: spacing.lg
-  },
-  infoCard: {
-    backgroundColor: colors.elevated,
-    borderRadius: 12,
-    borderWidth: 1,
-    gap: spacing.md,
-    marginTop: spacing.sm,
-    padding: spacing.md
-  },
-  infoRow: {
-    gap: 6
-  },
-  infoRowBody: {
-    color: colors.textSoft,
-    fontSize: 13,
-    lineHeight: 19
-  },
-  infoRowHeader: {
-    alignItems: 'center',
-    flexDirection: 'row',
-    gap: 6
-  },
-  infoRowTitle: {
-    fontSize: 11,
-    fontWeight: '900',
-    letterSpacing: 0.5,
-    textTransform: 'uppercase'
-  },
-  infoToggle: {
-    alignItems: 'center',
-    backgroundColor: colors.surface,
-    borderColor: colors.border,
-    borderRadius: 12,
-    borderWidth: 1,
-    flexDirection: 'row',
-    gap: 10,
-    paddingHorizontal: spacing.md,
-    paddingVertical: 12
-  },
-  infoTogglePressed: {
-    opacity: 0.8
-  },
-  infoToggleText: {
-    color: colors.text,
-    flex: 1,
-    fontSize: 13,
-    fontWeight: '700'
-  },
-  input: {
-    backgroundColor: colors.elevated,
-    borderColor: colors.border,
-    borderRadius: 10,
-    borderWidth: 1.5,
-    color: colors.text,
-    fontSize: 18,
-    fontWeight: '700',
-    paddingHorizontal: 14,
-    paddingVertical: 12
-  },
-  inputsBlock: {
-    marginTop: spacing.lg
-  },
-  label: {
-    color: colors.text,
-    flex: 1,
-    fontSize: 13,
-    fontWeight: '700'
-  },
-  labelRow: {
-    alignItems: 'baseline',
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    marginBottom: 6
-  },
-  labelUnit: {
-    color: colors.muted,
-    fontSize: 11,
-    fontWeight: '700'
-  },
-  option: {
-    backgroundColor: colors.elevated,
-    borderColor: colors.border,
-    borderRadius: 10,
-    borderWidth: 1.5,
-    flexGrow: 1,
-    minWidth: '47%',
-    paddingHorizontal: 12,
-    paddingVertical: 12
-  },
-  optionText: {
-    color: colors.text,
-    fontSize: 14,
-    fontWeight: '700',
-    textAlign: 'center'
-  },
-  optionsRow: {
-    flexDirection: 'row',
-    flexWrap: 'wrap',
-    gap: 8
-  },
-  resultCard: {
-    borderRadius: 14,
-    borderWidth: 1.5,
-    marginTop: spacing.md,
-    padding: spacing.md
-  },
-  resultEmpty: {
-    alignItems: 'center',
-    backgroundColor: colors.surface,
-    borderRadius: 12,
-    borderStyle: 'dashed',
-    borderWidth: 1.5,
-    flexDirection: 'row',
-    gap: 10,
-    marginTop: spacing.md,
-    paddingHorizontal: spacing.md,
-    paddingVertical: 20
-  },
-  resultEmptyText: {
-    color: colors.muted,
-    flex: 1,
-    fontSize: 13
-  },
-  resultInterpretation: {
-    color: colors.textSoft,
-    fontSize: 13,
-    lineHeight: 19,
-    marginTop: spacing.sm
-  },
-  resultLabel: {
-    fontSize: 10,
-    fontWeight: '900',
-    letterSpacing: 1
-  },
-  resultMainRow: {
-    alignItems: 'baseline',
-    flexDirection: 'row',
-    gap: 6,
-    marginTop: 4
-  },
-  resultPrimary: {
-    color: colors.text,
-    fontSize: 38,
-    fontWeight: '900',
-    lineHeight: 42
-  },
-  resultUnit: {
-    color: colors.muted,
-    fontSize: 14,
-    fontWeight: '700'
-  }
-});
+const getStyles = (colors: AppThemeColors) =>
+  StyleSheet.create({
+    actionsRow: {
+      alignItems: 'center',
+      flexDirection: 'row',
+      justifyContent: 'flex-end',
+      marginTop: spacing.sm
+    },
+    clearButton: {
+      alignItems: 'center',
+      backgroundColor: 'transparent',
+      flexDirection: 'row',
+      gap: 6,
+      paddingHorizontal: 12,
+      paddingVertical: 8
+    },
+    clearText: {
+      color: colors.textSecondary,
+      fontSize: 13,
+      fontWeight: '700'
+    },
+    detailLabel: {
+      color: colors.textSecondary,
+      flex: 1,
+      fontSize: 13
+    },
+    detailRow: {
+      flexDirection: 'row',
+      justifyContent: 'space-between',
+      paddingVertical: 4
+    },
+    detailValue: {
+      color: colors.text,
+      fontSize: 13,
+      fontWeight: '700'
+    },
+    detailsBlock: {
+      borderColor: colors.border,
+      borderTopWidth: 1,
+      marginTop: spacing.md,
+      paddingTop: spacing.sm
+    },
+    errorText: {
+      color: colors.danger,
+      fontSize: 11,
+      marginTop: 4,
+      fontWeight: '600'
+    },
+    field: {
+      marginBottom: spacing.md
+    },
+    hero: {
+      borderRadius: 14,
+      borderWidth: 1.5,
+      marginTop: spacing.sm,
+      padding: spacing.md
+    },
+    heroCopy: {
+      flex: 1
+    },
+    heroEyebrow: {
+      fontSize: 10,
+      fontWeight: '900',
+      letterSpacing: 1,
+      marginBottom: 2
+    },
+    heroIcon: {
+      alignItems: 'center',
+      borderRadius: 11,
+      borderWidth: 1.5,
+      height: 44,
+      justifyContent: 'center',
+      width: 44
+    },
+    heroSubtitle: {
+      color: colors.textSecondary,
+      fontSize: 13,
+      lineHeight: 19,
+      marginTop: 10
+    },
+    heroTitle: {
+      color: colors.text,
+      fontSize: 18,
+      fontWeight: '900'
+    },
+    heroTop: {
+      alignItems: 'center',
+      flexDirection: 'row',
+      gap: spacing.md
+    },
+    hint: {
+      color: colors.textSecondary,
+      fontSize: 11,
+      marginTop: 4
+    },
+    infoBlock: {
+      marginTop: spacing.lg
+    },
+    infoCard: {
+      backgroundColor: colors.card,
+      borderRadius: 12,
+      borderWidth: 1,
+      gap: spacing.md,
+      marginTop: spacing.sm,
+      padding: spacing.md
+    },
+    infoRow: {
+      gap: 6
+    },
+    infoRowBody: {
+      color: colors.textSecondary,
+      fontSize: 13,
+      lineHeight: 19
+    },
+    infoRowHeader: {
+      alignItems: 'center',
+      flexDirection: 'row',
+      gap: 6
+    },
+    infoRowTitle: {
+      fontSize: 11,
+      fontWeight: '900',
+      letterSpacing: 0.5,
+      textTransform: 'uppercase'
+    },
+    infoToggle: {
+      alignItems: 'center',
+      backgroundColor: colors.card,
+      borderColor: colors.border,
+      borderRadius: 12,
+      borderWidth: 1,
+      flexDirection: 'row',
+      gap: 10,
+      paddingHorizontal: spacing.md,
+      paddingVertical: 12
+    },
+    infoTogglePressed: {
+      opacity: 0.8
+    },
+    infoToggleText: {
+      color: colors.text,
+      flex: 1,
+      fontSize: 13,
+      fontWeight: '700'
+    },
+    input: {
+      backgroundColor: colors.card,
+      borderColor: colors.border,
+      borderRadius: 10,
+      borderWidth: 1.5,
+      color: colors.text,
+      fontSize: 18,
+      fontWeight: '700',
+      paddingHorizontal: 14,
+      paddingVertical: 12
+    },
+    inputsBlock: {
+      marginTop: spacing.lg
+    },
+    label: {
+      color: colors.text,
+      flex: 1,
+      fontSize: 13,
+      fontWeight: '700'
+    },
+    labelRow: {
+      alignItems: 'baseline',
+      flexDirection: 'row',
+      justifyContent: 'space-between',
+      marginBottom: 6
+    },
+    labelUnit: {
+      color: colors.textSecondary,
+      fontSize: 11,
+      fontWeight: '700'
+    },
+    option: {
+      backgroundColor: colors.card,
+      borderColor: colors.border,
+      borderRadius: 10,
+      borderWidth: 1.5,
+      flexGrow: 1,
+      minWidth: '47%',
+      paddingHorizontal: 12,
+      paddingVertical: 12
+    },
+    optionText: {
+      color: colors.text,
+      fontSize: 14,
+      fontWeight: '700',
+      textAlign: 'center'
+    },
+    optionsRow: {
+      flexDirection: 'row',
+      flexWrap: 'wrap',
+      gap: 8
+    },
+    resultCard: {
+      borderRadius: 14,
+      borderWidth: 1.5,
+      marginTop: spacing.md,
+      padding: spacing.md
+    },
+    resultEmpty: {
+      alignItems: 'center',
+      backgroundColor: colors.card,
+      borderRadius: 12,
+      borderStyle: 'dashed',
+      borderWidth: 1.5,
+      flexDirection: 'row',
+      gap: 10,
+      marginTop: spacing.md,
+      paddingHorizontal: spacing.md,
+      paddingVertical: 20
+    },
+    resultEmptyText: {
+      color: colors.textSecondary,
+      flex: 1,
+      fontSize: 13
+    },
+    resultInterpretation: {
+      color: colors.textSecondary,
+      fontSize: 13,
+      lineHeight: 19,
+      marginTop: spacing.sm
+    },
+    resultLabel: {
+      fontSize: 10,
+      fontWeight: '900',
+      letterSpacing: 1
+    },
+    resultMainRow: {
+      alignItems: 'baseline',
+      flexDirection: 'row',
+      gap: 6,
+      marginTop: 4
+    },
+    resultPrimary: {
+      color: colors.text,
+      fontSize: 38,
+      fontWeight: '900',
+      lineHeight: 42
+    },
+    resultUnit: {
+      color: colors.textSecondary,
+      fontSize: 14,
+      fontWeight: '700'
+    }
+  });

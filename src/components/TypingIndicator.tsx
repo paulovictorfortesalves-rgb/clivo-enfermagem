@@ -1,33 +1,21 @@
 import { ActivityIndicator, StyleSheet, Text, View } from 'react-native';
-import Ionicons from '@expo/vector-icons/Ionicons';
 
 import { colors, radius, spacing, typography } from '../theme';
+import { AssistantAvatar } from './assistant/AssistantAvatar';
 
 export function TypingIndicator() {
   return (
     <View style={styles.row}>
-      <View style={styles.avatar}>
-        <Ionicons color={colors.accentSoft} name="sparkles-outline" size={15} />
-      </View>
+      <AssistantAvatar size={30} />
       <View style={styles.bubble}>
         <ActivityIndicator color={colors.accentSoft} size="small" />
-        <Text style={styles.text}>Assistente Clivo está analisando...</Text>
+        <Text style={styles.text}>Airmedys está analisando...</Text>
       </View>
     </View>
   );
 }
 
 const styles = StyleSheet.create({
-  avatar: {
-    alignItems: 'center',
-    backgroundColor: colors.subtle,
-    borderColor: colors.border,
-    borderRadius: 15,
-    borderWidth: 1,
-    height: 30,
-    justifyContent: 'center',
-    width: 30
-  },
   bubble: {
     alignItems: 'center',
     backgroundColor: colors.surface,

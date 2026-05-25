@@ -1,5 +1,6 @@
 import { generateHybridAssistantResponse } from '../assistant/hybridAssistantEngine';
 import { INITIAL_ASSISTANT_MESSAGE } from '../assistant/localAssistantEngine';
+import { cleanAssistantText } from '../utils/cleanAssistantText';
 
 export type AssistantRole = 'assistant' | 'user';
 
@@ -19,11 +20,13 @@ export function createAssistantMessage(
   role: AssistantRole,
   text: string
 ): AssistantMessage {
+  const messageText = role === 'assistant' ? cleanAssistantText(text) : text;
+
   return {
     createdAt: new Date().toISOString(),
     id: `${role}-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`,
     role,
-    text
+    text: messageText
   };
 }
 

@@ -1,4 +1,5 @@
 import { NavigatorScreenParams } from '@react-navigation/native';
+import { VaccinationCalendarType } from '../types/vaccination';
 
 export type RootTabParamList = {
   Início: undefined;
@@ -16,8 +17,9 @@ export type RootTabParamList = {
 
 export type RootStackParamList = {
   MainTabs: NavigatorScreenParams<RootTabParamList> | undefined;
-  Assistant: undefined;
+  CprTimer: undefined;
   AiSettings: undefined;
+  Settings: undefined;
   Category: {
     categoryId: string;
   };
@@ -27,4 +29,22 @@ export type RootStackParamList = {
   Calculator: {
     calculatorId: string;
   };
+  VaccinationCalendar: {
+    calendarType: VaccinationCalendarType;
+  };
+  VaccinationAllVaccines: undefined;
+  ExamsList: {
+    categoryId?: string;
+  };
+  ExamDetail: {
+    examId: string;
+  };
+  CriticalValues: undefined;
+  DiagnosisList: {
+    systemName: string;
+  };
+  DiagnosisDetail: {
+    problemId: string;
+  };
 };
+

@@ -2,7 +2,7 @@ export type CalculatorInputType = 'number' | 'select' | 'date';
 
 export type CalculatorSelectOption = {
   label: string;
-  value: number;
+  value: number | string;
 };
 
 export type CalculatorInput = {

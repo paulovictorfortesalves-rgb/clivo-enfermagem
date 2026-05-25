@@ -25,7 +25,9 @@ export const burnCalculators: CalculatorDefinition[] = [
         unit: '%'
       }
     ],
-    compute: ({ peso, scq }) => {
+    compute: ({ peso: p, scq: s }) => {
+      const peso = Number(p);
+      const scq = Number(s);
       if (!peso || !scq) return null;
       if (peso <= 0 || scq <= 0 || scq > 100) return null;
       const volumeTotal = 4 * peso * scq;

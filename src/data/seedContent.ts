@@ -3,6 +3,11 @@ import {
   categorySummaries,
   patientProfiles
 } from './catalog';
+import { admissoesContent } from './admissoes';
+import { anotacoesContent } from './anotacoes';
+import { altasContent } from './altas';
+import { legacyMedicationItemIds, medicationClinicalItems } from './medications.seed';
+import { vaccinationClinicalItems } from './vaccination.seed';
 import { ClinicalItem } from '../types/content';
 import { ContentPack } from '../types/contentPack';
 
@@ -1587,13 +1592,19 @@ Observações:
     tags: 'medicamento,diluição,preparo,segurança,administração,dupla checagem,compatibilidade',
     is_featured: 1
   },
+  ...admissoesContent,
+  ...anotacoesContent,
+  ...altasContent,
+  ...medicationClinicalItems,
+  ...vaccinationClinicalItems
 ];
 
 export const retiredSeedItemIds = [
   'curativo-simples',
   'hipoglicemia-conduta-inicial',
   'calculo-gotejamento',
-  'ig-dum-dpp'
+  'ig-dum-dpp',
+  ...legacyMedicationItemIds
 ];
 
 export const seedCategoryMigrations = [
@@ -1621,5 +1632,5 @@ export const bundledContentPack: ContentPack = {
   retiredItemIds: retiredSeedItemIds,
   status: 'bundled',
   title: 'Clivo Enfermagem Core',
-  version: '2026.05.10-calculadoras'
+  version: '2026.05.20-medicamentos'
 };

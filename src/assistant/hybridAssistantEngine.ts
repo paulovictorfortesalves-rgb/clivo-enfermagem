@@ -1,8 +1,13 @@
-import { generateLocalAssistantResponse } from './localAssistantEngine';
+import {
+  buildAirmedysOfflineFallbackResponse,
+  generateLocalAssistantResponse,
+  isGeneratedEvolutionResponse
+} from './localAssistantEngine';
 import { buildGeminiPrompt } from '../services/gemini/geminiPrompt';
-import { getGeminiSettings, isGeminiConfigured } from '../services/gemini/geminiSettings';
-import { generateGeminiResponse } from '../services/gemini/geminiService';
+import { generateAiResponse } from '../services/ai/aiService';
+import { getAiProviderSettings, isAiProviderConfigured } from '../services/ai/aiSettings';
 import type { AssistantMessage } from '../services/assistantService';
+import { cleanAssistantText } from '../utils/cleanAssistantText';
 
 type GenerateHybridAssistantResponseParams = {
   history: AssistantMessage[];
@@ -10,28 +15,35 @@ type GenerateHybridAssistantResponseParams = {
 };
 
 export async function generateHybridAssistantResponse({
+  history,
   question
 }: GenerateHybridAssistantResponseParams) {
-  const localResponse = generateLocalAssistantResponse(question);
-  const settings = await getGeminiSettings();
+  const localResponse = cleanAssistantText(generateLocalAssistantResponse(question, history));
+  const settings = await getAiProviderSettings();
 
-  if (!settings.geminiEnabled || !(await isGeminiConfigured())) {
+  if (isGeneratedEvolutionResponse(localResponse)) {
+    return localResponse;
+  }
+
+  if (!settings.enabled || !(await isAiProviderConfigured())) {
     return localResponse;
   }
 
   try {
-    const prompt = buildGeminiPrompt({
-      localContext: localResponse || 'sem contexto local encontrado',
+    const { contents, systemInstruction } = buildGeminiPrompt({
+      localContext: localResponse,
       localSources: [],
+      history,
       question
     });
 
-    return await generateGeminiResponse({
-      apiKey: settings.geminiApiKey,
-      model: settings.geminiModel,
-      prompt
+    const aiResponse = await generateAiResponse({
+      contents,
+      systemInstruction
     });
+
+    return cleanAssistantText(aiResponse) || localResponse;
   } catch {
-    return localResponse;
+    return cleanAssistantText(buildAirmedysOfflineFallbackResponse(localResponse));
   }
 }

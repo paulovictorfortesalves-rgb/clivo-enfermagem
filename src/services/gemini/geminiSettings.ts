@@ -1,12 +1,14 @@
 import * as SecureStore from 'expo-secure-store';
 
+import { GEMINI_DEFAULT_CONFIG } from './geminiConfig';
+
 export type GeminiSettings = {
   geminiEnabled: boolean;
   geminiApiKey: string;
   geminiModel: string;
 };
 
-export const DEFAULT_GEMINI_MODEL = 'gemini-3.1-flash-lite';
+export const DEFAULT_GEMINI_MODEL = GEMINI_DEFAULT_CONFIG.model;
 
 const SETTINGS_KEYS = {
   enabled: 'clivo.gemini.enabled',
@@ -14,15 +16,22 @@ const SETTINGS_KEYS = {
   model: 'clivo.gemini.model'
 };
 
-const DEFAULT_SETTINGS: GeminiSettings = {
-  geminiApiKey: '',
-  geminiEnabled: false,
-  geminiModel: DEFAULT_GEMINI_MODEL
-};
-
 // Esta integração direta com API key é apenas para teste interno.
 // Não publicar app de produção com chave embutida ou armazenada no cliente.
 export async function getGeminiSettings(): Promise<GeminiSettings> {
+  const savedSettings = await loadSavedGeminiSettings();
+
+  return {
+    geminiApiKey:
+      savedSettings.geminiApiKey?.trim() || GEMINI_DEFAULT_CONFIG.apiKey,
+    geminiEnabled:
+      savedSettings.geminiEnabled ?? GEMINI_DEFAULT_CONFIG.enabled,
+    geminiModel:
+      savedSettings.geminiModel?.trim() || GEMINI_DEFAULT_CONFIG.model
+  };
+}
+
+async function loadSavedGeminiSettings(): Promise<Partial<GeminiSettings>> {
   const [enabled, apiKey, model] = await Promise.all([
     SecureStore.getItemAsync(SETTINGS_KEYS.enabled),
     SecureStore.getItemAsync(SETTINGS_KEYS.apiKey),
@@ -30,16 +39,20 @@ export async function getGeminiSettings(): Promise<GeminiSettings> {
   ]);
 
   return {
-    geminiApiKey: apiKey ?? DEFAULT_SETTINGS.geminiApiKey,
-    geminiEnabled: enabled === 'true',
-    geminiModel: model?.trim() || DEFAULT_SETTINGS.geminiModel
+    geminiApiKey: apiKey ?? undefined,
+    geminiEnabled: enabled === null ? undefined : enabled === 'true',
+    geminiModel: model ?? undefined
   };
 }
 
 export async function saveGeminiSettings(settings: GeminiSettings) {
+  const apiKey = settings.geminiApiKey.trim();
+
   await Promise.all([
     SecureStore.setItemAsync(SETTINGS_KEYS.enabled, String(settings.geminiEnabled)),
-    SecureStore.setItemAsync(SETTINGS_KEYS.apiKey, settings.geminiApiKey.trim()),
+    apiKey && apiKey !== GEMINI_DEFAULT_CONFIG.apiKey
+      ? SecureStore.setItemAsync(SETTINGS_KEYS.apiKey, apiKey)
+      : SecureStore.deleteItemAsync(SETTINGS_KEYS.apiKey),
     SecureStore.setItemAsync(
       SETTINGS_KEYS.model,
       settings.geminiModel.trim() || DEFAULT_GEMINI_MODEL

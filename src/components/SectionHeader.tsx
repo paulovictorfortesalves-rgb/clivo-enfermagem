@@ -1,7 +1,7 @@
 import { StyleSheet, Text, View } from 'react-native';
 import Ionicons from '@expo/vector-icons/Ionicons';
 
-import { colors, spacing, typography } from '../theme';
+import { spacing, typography, useAppTheme, type AppThemeColors } from '../theme';
 
 type SectionHeaderProps = {
   title: string;
@@ -9,28 +9,35 @@ type SectionHeaderProps = {
 };
 
 export function SectionHeader({ title, caption }: SectionHeaderProps) {
+  const { colors } = useAppTheme();
+  const styles = getStyles(colors);
+
   return (
     <View style={styles.wrapper}>
       <View style={styles.titleRow}>
-        <Ionicons color={colors.accent} name="star" size={18} />
-        <Text style={styles.title}>{title}</Text>
+        <Ionicons color={colors.primary} name="sparkles-outline" size={18} />
+        <Text style={[styles.title, { color: colors.text }]}>{title}</Text>
       </View>
-      {caption ? <Text style={styles.caption}>{caption}</Text> : null}
+      {caption ? (
+        <Text style={[styles.caption, { color: colors.textSecondary }]}>
+          {caption}
+        </Text>
+      ) : null}
     </View>
   );
 }
 
-const styles = StyleSheet.create({
+const getStyles = (colors: AppThemeColors) => StyleSheet.create({
   caption: {
     ...typography.body,
-    color: colors.muted,
-    fontSize: 13,
+    color: colors.textSecondary,
+    fontSize: 14,
     marginTop: 4
   },
   title: {
     ...typography.sectionTitle,
     color: colors.text,
-    fontSize: 19
+    fontSize: 22
   },
   titleRow: {
     alignItems: 'center',
@@ -39,6 +46,7 @@ const styles = StyleSheet.create({
   },
   wrapper: {
     marginBottom: spacing.md,
-    marginTop: spacing.xl
+    marginTop: spacing.lg
   }
 });
+
