@@ -1,0 +1,751 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<meta name="theme-color" content="#0F766E" />
+<title>EnferNote — Resumos de Enfermagem</title>
+<style>
+  :root{
+    --primary:#14B8A6; --primary-dark:#0F766E; --primary-soft:#DDF8EF;
+    --accent:#D6A84F; --accent-soft:#F6ECCF;
+    --bg:#F1F5F9; --surface:#FFFFFF; --card:#FFFFFF;
+    --text:#0F172A; --text-soft:#64748B; --muted:#94A3B8;
+    --border:#E5E7EB; --border-soft:#F1F5F9;
+    --success:#16A34A; --success-soft:#DCFCE7;
+    --danger:#DC2626; --danger-soft:#FEE2E2;
+    --warning:#D97706;
+    --shadow:0 6px 20px rgba(15,23,42,.08);
+    --shadow-lg:0 14px 40px rgba(15,23,42,.16);
+    --r-sm:8px; --r-md:14px; --r-lg:20px; --r-xl:26px;
+    --font:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;}
+  html,body{height:100%;}
+  body{
+    font-family:var(--font);background:#0b1220;color:var(--text);
+    display:flex;align-items:center;justify-content:center;min-height:100vh;
+    background:radial-gradient(1200px 800px at 20% -10%,#134e4a 0%,#0b1220 55%);
+    padding:24px;
+  }
+  /* ---------- Phone frame ---------- */
+  .phone{
+    width:390px;max-width:100%;height:844px;max-height:96vh;
+    background:var(--bg);border-radius:42px;overflow:hidden;position:relative;
+    box-shadow:var(--shadow-lg),0 0 0 12px #0c1320,0 0 0 14px #1e293b;
+    display:flex;flex-direction:column;
+  }
+  .statusbar{
+    height:46px;flex:0 0 46px;display:flex;align-items:center;justify-content:space-between;
+    padding:0 26px;font-size:13px;font-weight:700;color:var(--text);
+    background:transparent;z-index:30;
+  }
+  .statusbar .dots{display:flex;gap:5px;align-items:center;}
+  .statusbar .dots span{width:5px;height:5px;border-radius:50%;background:var(--text);opacity:.85;}
+  .notch{position:absolute;top:10px;left:50%;transform:translateX(-50%);width:120px;height:26px;background:#0c1320;border-radius:0 0 16px 16px;z-index:40;}
+
+  /* ---------- Screen container ---------- */
+  .screen-wrap{flex:1;overflow:hidden;position:relative;}
+  .screen{position:absolute;inset:0;overflow-y:auto;-webkit-overflow-scrolling:touch;padding-bottom:96px;display:none;animation:fade .25s ease;}
+  .screen.active{display:block;}
+  @keyframes fade{from{opacity:0;transform:translateY(6px);}to{opacity:1;transform:none;}}
+  .screen::-webkit-scrollbar{display:none;}
+
+  /* ---------- Header ---------- */
+  .topbar{padding:6px 20px 14px;background:var(--bg);position:sticky;top:0;z-index:10;}
+  .brand{display:flex;align-items:center;gap:10px;}
+  .brand .logo{width:38px;height:38px;border-radius:11px;background:linear-gradient(135deg,var(--primary),var(--primary-dark));display:flex;align-items:center;justify-content:center;color:#fff;font-weight:900;font-size:18px;box-shadow:var(--shadow);}
+  .brand h1{font-size:20px;font-weight:900;letter-spacing:-.5px;}
+  .brand small{color:var(--text-soft);font-weight:600;font-size:12px;}
+  .greet{margin-top:14px;}
+  .greet h2{font-size:25px;font-weight:900;letter-spacing:-.6px;line-height:1.15;}
+  .greet p{color:var(--text-soft);font-size:13.5px;margin-top:3px;font-weight:500;}
+
+  .page-title{padding:10px 20px 4px;}
+  .page-title h2{font-size:26px;font-weight:900;letter-spacing:-.6px;}
+  .page-title p{color:var(--text-soft);font-size:13px;margin-top:2px;font-weight:500;}
+
+  /* ---------- Cards / sections ---------- */
+  .section{padding:10px 20px 0;}
+  .section-head{display:flex;align-items:center;justify-content:space-between;margin:18px 0 10px;}
+  .section-head h3{font-size:16px;font-weight:800;}
+  .section-head a{color:var(--primary-dark);font-size:12.5px;font-weight:800;text-decoration:none;}
+
+  .stat-row{display:flex;gap:10px;padding:4px 20px 0;}
+  .stat{flex:1;background:var(--surface);border-radius:var(--r-md);padding:13px;box-shadow:var(--shadow);border:1px solid var(--border-soft);}
+  .stat .n{font-size:22px;font-weight:900;letter-spacing:-.5px;}
+  .stat .l{font-size:11px;color:var(--text-soft);font-weight:700;margin-top:1px;text-transform:uppercase;letter-spacing:.4px;}
+  .stat .n.teal{color:var(--primary-dark);} .stat .n.gold{color:var(--accent);} .stat .n.green{color:var(--success);}
+
+  .disc-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:0 20px;}
+  .disc{background:var(--surface);border-radius:var(--r-md);padding:15px;box-shadow:var(--shadow);border:1px solid var(--border-soft);cursor:pointer;transition:transform .12s,box-shadow .12s;position:relative;overflow:hidden;}
+  .disc:active{transform:scale(.97);}
+  .disc .ic{width:42px;height:42px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:22px;margin-bottom:10px;}
+  .disc h4{font-size:14.5px;font-weight:800;line-height:1.2;}
+  .disc p{font-size:11.5px;color:var(--text-soft);margin-top:4px;font-weight:600;}
+  .disc .bar{height:5px;border-radius:99px;background:var(--border-soft);margin-top:10px;overflow:hidden;}
+  .disc .bar i{display:block;height:100%;border-radius:99px;background:var(--primary);}
+
+  .quick{display:flex;gap:10px;padding:2px 20px 0;overflow-x:auto;}
+  .quick::-webkit-scrollbar{display:none;}
+  .quick .q{flex:0 0 auto;background:var(--surface);border:1px solid var(--border-soft);border-radius:99px;padding:9px 15px;font-size:12.5px;font-weight:800;display:flex;align-items:center;gap:7px;box-shadow:var(--shadow);cursor:pointer;}
+  .quick .q .e{font-size:15px;}
+
+  /* topic list */
+  .topic{background:var(--surface);border-radius:var(--r-md);padding:14px 15px;box-shadow:var(--shadow);border:1px solid var(--border-soft);margin-bottom:11px;display:flex;align-items:center;gap:13px;cursor:pointer;transition:transform .1s;}
+  .topic:active{transform:scale(.98);}
+  .topic .ix{width:38px;height:38px;border-radius:11px;background:var(--primary-soft);color:var(--primary-dark);display:flex;align-items:center;justify-content:center;font-weight:900;font-size:15px;flex:0 0 auto;}
+  .topic .body{flex:1;min-width:0;}
+  .topic h4{font-size:14.5px;font-weight:800;}
+  .topic p{font-size:12px;color:var(--text-soft);margin-top:2px;font-weight:600;}
+  .topic .chev{color:var(--muted);font-size:20px;}
+  .tag{display:inline-block;font-size:10px;font-weight:800;padding:3px 8px;border-radius:99px;background:var(--accent-soft);color:#92741f;text-transform:uppercase;letter-spacing:.3px;}
+
+  /* summary detail */
+  .detail-head{padding:12px 20px 6px;}
+  .back{display:inline-flex;align-items:center;gap:6px;background:none;border:none;color:var(--primary-dark);font-weight:800;font-size:14px;cursor:pointer;padding:6px 0;}
+  .detail-head h2{font-size:23px;font-weight:900;letter-spacing:-.5px;margin-top:6px;line-height:1.15;}
+  .detail-head .meta{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap;}
+  .summary-body{padding:6px 20px 0;}
+  .summary-body h3{font-size:16px;font-weight:900;margin:20px 0 8px;color:var(--primary-dark);display:flex;align-items:center;gap:8px;}
+  .summary-body h3 .b{width:4px;height:18px;border-radius:9px;background:var(--accent);}
+  .summary-body p{font-size:14px;line-height:1.6;color:#334155;margin-bottom:8px;}
+  .summary-body ul{margin:4px 0 10px;padding-left:2px;list-style:none;}
+  .summary-body li{font-size:13.5px;line-height:1.55;color:#334155;padding-left:22px;position:relative;margin-bottom:7px;}
+  .summary-body li::before{content:'';position:absolute;left:4px;top:8px;width:7px;height:7px;border-radius:50%;background:var(--primary);}
+  .summary-body .hl{background:var(--accent-soft);padding:1px 4px;border-radius:5px;font-weight:700;color:#7a5e16;}
+  .callout{background:var(--primary-soft);border-left:4px solid var(--primary);border-radius:var(--r-sm);padding:13px 15px;margin:12px 0;}
+  .callout.warn{background:#FEF3C7;border-color:var(--warning);}
+  .callout.danger{background:var(--danger-soft);border-color:var(--danger);}
+  .callout h5{font-size:12px;font-weight:900;text-transform:uppercase;letter-spacing:.4px;color:var(--primary-dark);margin-bottom:5px;}
+  .callout.warn h5{color:#92660b;} .callout.danger h5{color:#991b1b;}
+  .callout p{font-size:13px;margin:0;color:#334155;line-height:1.5;}
+
+  /* ---------- Flashcards ---------- */
+  .deck-list{padding:0 20px;}
+  .deck{background:var(--surface);border-radius:var(--r-md);padding:15px;box-shadow:var(--shadow);border:1px solid var(--border-soft);margin-bottom:12px;cursor:pointer;display:flex;align-items:center;gap:13px;transition:transform .1s;}
+  .deck:active{transform:scale(.98);}
+  .deck .ic{width:46px;height:46px;border-radius:13px;display:flex;align-items:center;justify-content:center;font-size:24px;flex:0 0 auto;}
+  .deck .body{flex:1;}
+  .deck h4{font-size:15px;font-weight:800;}
+  .deck p{font-size:12px;color:var(--text-soft);margin-top:3px;font-weight:600;}
+  .deck .due{background:var(--danger);color:#fff;font-size:11px;font-weight:900;border-radius:99px;min-width:24px;height:24px;padding:0 7px;display:flex;align-items:center;justify-content:center;}
+
+  .fc-stage{padding:14px 20px 0;display:flex;flex-direction:column;height:100%;}
+  .fc-progress{height:7px;border-radius:99px;background:var(--border-soft);overflow:hidden;margin-bottom:6px;}
+  .fc-progress i{display:block;height:100%;background:var(--primary);border-radius:99px;transition:width .3s;}
+  .fc-count{text-align:center;font-size:12px;color:var(--text-soft);font-weight:700;margin-bottom:14px;}
+  .flashcard{flex:1;min-height:330px;perspective:1400px;cursor:pointer;}
+  .fc-inner{position:relative;width:100%;height:100%;transition:transform .55s;transform-style:preserve-3d;}
+  .flashcard.flipped .fc-inner{transform:rotateY(180deg);}
+  .fc-face{position:absolute;inset:0;backface-visibility:hidden;border-radius:var(--r-lg);padding:26px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;box-shadow:var(--shadow-lg);}
+  .fc-front{background:linear-gradient(160deg,#fff,#f0fdfa);border:1px solid var(--primary-soft);}
+  .fc-back{background:linear-gradient(160deg,var(--primary-dark),#0d5c54);color:#fff;transform:rotateY(180deg);}
+  .fc-label{font-size:11px;font-weight:900;text-transform:uppercase;letter-spacing:1px;color:var(--primary-dark);margin-bottom:14px;}
+  .fc-back .fc-label{color:var(--primary-soft);}
+  .fc-q{font-size:20px;font-weight:800;line-height:1.35;color:var(--text);}
+  .fc-a{font-size:16px;line-height:1.55;font-weight:600;}
+  .fc-hint{position:absolute;bottom:18px;font-size:11.5px;color:var(--muted);font-weight:700;}
+  .fc-back .fc-hint{color:rgba(255,255,255,.6);}
+  .fc-actions{display:flex;gap:10px;padding:16px 0 8px;}
+  .fc-actions button{flex:1;border:none;border-radius:var(--r-md);padding:15px;font-size:14px;font-weight:900;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px;transition:transform .1s;}
+  .fc-actions button:active{transform:scale(.96);}
+  .fc-actions .again{background:var(--danger-soft);color:var(--danger);}
+  .fc-actions .hard{background:#FEF3C7;color:#92660b;}
+  .fc-actions .good{background:var(--success-soft);color:var(--success);}
+  .fc-actions span small{font-size:10px;font-weight:700;opacity:.8;}
+  .fc-done{text-align:center;padding:40px 24px;}
+  .fc-done .big{font-size:54px;}
+  .fc-done h3{font-size:22px;font-weight:900;margin:10px 0 6px;}
+  .fc-done p{color:var(--text-soft);font-size:14px;font-weight:600;}
+
+  /* ---------- Quiz ---------- */
+  .quiz-intro{padding:0 20px;}
+  .quiz-card{background:var(--surface);border-radius:var(--r-md);padding:16px;box-shadow:var(--shadow);border:1px solid var(--border-soft);margin-bottom:12px;cursor:pointer;display:flex;align-items:center;gap:13px;}
+  .quiz-card:active{transform:scale(.98);}
+  .quiz-card .ic{width:46px;height:46px;border-radius:13px;display:flex;align-items:center;justify-content:center;font-size:24px;}
+  .quiz-card .body{flex:1;} .quiz-card h4{font-size:15px;font-weight:800;} .quiz-card p{font-size:12px;color:var(--text-soft);margin-top:3px;font-weight:600;}
+
+  .q-stage{padding:14px 20px 0;}
+  .q-meta{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;}
+  .q-meta .step{font-size:13px;font-weight:800;color:var(--text-soft);}
+  .q-meta .score{font-size:13px;font-weight:900;color:var(--primary-dark);background:var(--primary-soft);padding:5px 12px;border-radius:99px;}
+  .q-question{background:var(--surface);border-radius:var(--r-md);padding:18px;box-shadow:var(--shadow);border:1px solid var(--border-soft);margin-bottom:14px;}
+  .q-question .qtag{font-size:10.5px;font-weight:900;color:var(--accent);text-transform:uppercase;letter-spacing:.5px;}
+  .q-question h3{font-size:16.5px;font-weight:800;line-height:1.4;margin-top:8px;}
+  .opt{background:var(--surface);border:1.5px solid var(--border);border-radius:var(--r-md);padding:14px 15px;margin-bottom:10px;font-size:14px;font-weight:600;cursor:pointer;display:flex;align-items:center;gap:12px;line-height:1.4;transition:all .15s;}
+  .opt .k{width:26px;height:26px;border-radius:8px;background:var(--border-soft);display:flex;align-items:center;justify-content:center;font-weight:900;font-size:13px;flex:0 0 auto;color:var(--text-soft);}
+  .opt.correct{border-color:var(--success);background:var(--success-soft);} .opt.correct .k{background:var(--success);color:#fff;}
+  .opt.wrong{border-color:var(--danger);background:var(--danger-soft);} .opt.wrong .k{background:var(--danger);color:#fff;}
+  .opt.disabled{cursor:default;opacity:.92;}
+  .q-explain{background:var(--primary-soft);border-radius:var(--r-md);padding:14px;margin-bottom:14px;animation:fade .3s;}
+  .q-explain h5{font-size:12px;font-weight:900;text-transform:uppercase;letter-spacing:.4px;color:var(--primary-dark);margin-bottom:5px;}
+  .q-explain p{font-size:13.5px;line-height:1.55;color:#334155;}
+  .btn{display:block;width:100%;border:none;border-radius:var(--r-md);padding:16px;font-size:15px;font-weight:900;cursor:pointer;background:var(--primary-dark);color:#fff;transition:transform .1s;box-shadow:var(--shadow);}
+  .btn:active{transform:scale(.98);}
+  .btn.ghost{background:var(--surface);color:var(--primary-dark);border:1.5px solid var(--primary-soft);box-shadow:none;}
+  .btn:disabled{opacity:.4;cursor:default;}
+  .quiz-result{text-align:center;padding:34px 24px;}
+  .quiz-result .ring{width:140px;height:140px;border-radius:50%;margin:0 auto 18px;display:flex;align-items:center;justify-content:center;flex-direction:column;background:conic-gradient(var(--primary) var(--pct),var(--border-soft) 0);}
+  .quiz-result .ring .inner{width:112px;height:112px;border-radius:50%;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;}
+  .quiz-result .ring .pc{font-size:30px;font-weight:900;color:var(--primary-dark);}
+  .quiz-result .ring .pl{font-size:11px;font-weight:800;color:var(--text-soft);text-transform:uppercase;}
+  .quiz-result h3{font-size:22px;font-weight:900;margin-bottom:6px;}
+  .quiz-result p{color:var(--text-soft);font-size:14px;font-weight:600;margin-bottom:20px;}
+
+  /* ---------- Notes ---------- */
+  .note-search{padding:4px 20px 12px;}
+  .note-search input{width:100%;border:1px solid var(--border);border-radius:99px;padding:12px 16px;font-size:14px;background:var(--surface);font-family:var(--font);outline:none;}
+  .note-search input:focus{border-color:var(--primary);}
+  .note{background:var(--surface);border-radius:var(--r-md);padding:15px;box-shadow:var(--shadow);border:1px solid var(--border-soft);margin-bottom:12px;cursor:pointer;border-left:4px solid var(--accent);}
+  .note h4{font-size:15px;font-weight:800;margin-bottom:5px;}
+  .note p{font-size:13px;color:var(--text-soft);line-height:1.5;font-weight:500;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;}
+  .note .foot{display:flex;justify-content:space-between;align-items:center;margin-top:10px;}
+  .note .date{font-size:11px;color:var(--muted);font-weight:700;}
+  .note .pill{font-size:10.5px;font-weight:800;padding:3px 9px;border-radius:99px;background:var(--primary-soft);color:var(--primary-dark);}
+  .empty{text-align:center;padding:50px 30px;color:var(--text-soft);}
+  .empty .e{font-size:48px;} .empty h3{font-size:17px;font-weight:800;margin:12px 0 5px;color:var(--text);} .empty p{font-size:13.5px;font-weight:500;}
+
+  .fab{position:absolute;right:18px;bottom:84px;width:58px;height:58px;border-radius:50%;background:linear-gradient(135deg,var(--primary),var(--primary-dark));color:#fff;border:none;font-size:30px;font-weight:300;display:flex;align-items:center;justify-content:center;box-shadow:var(--shadow-lg);cursor:pointer;z-index:25;transition:transform .12s;}
+  .fab:active{transform:scale(.92);}
+
+  /* note editor modal */
+  .modal{position:absolute;inset:0;background:rgba(15,23,42,.4);z-index:60;display:none;align-items:flex-end;animation:fade .2s;}
+  .modal.open{display:flex;}
+  .sheet{background:var(--bg);width:100%;border-radius:var(--r-xl) var(--r-xl) 0 0;max-height:92%;display:flex;flex-direction:column;animation:slideup .3s ease;}
+  @keyframes slideup{from{transform:translateY(100%);}to{transform:none;}}
+  .sheet-head{display:flex;align-items:center;justify-content:space-between;padding:18px 20px 10px;}
+  .sheet-head h3{font-size:18px;font-weight:900;}
+  .sheet-head button{background:none;border:none;font-size:15px;font-weight:800;color:var(--primary-dark);cursor:pointer;}
+  .sheet-head .del{color:var(--danger);}
+  .sheet-body{padding:4px 20px 20px;overflow-y:auto;}
+  .sheet-body input.title{width:100%;border:none;background:transparent;font-size:21px;font-weight:900;font-family:var(--font);outline:none;padding:8px 0;color:var(--text);}
+  .sheet-body input.title::placeholder{color:var(--muted);}
+  .sheet-body textarea{width:100%;border:none;background:transparent;font-size:15px;line-height:1.6;font-family:var(--font);outline:none;resize:none;min-height:240px;color:#334155;}
+  .sheet-body textarea::placeholder{color:var(--muted);}
+  .chips{display:flex;gap:8px;margin:10px 0;flex-wrap:wrap;}
+  .chips .chip{font-size:12px;font-weight:800;padding:7px 13px;border-radius:99px;background:var(--surface);border:1.5px solid var(--border);cursor:pointer;color:var(--text-soft);}
+  .chips .chip.sel{background:var(--primary-soft);border-color:var(--primary);color:var(--primary-dark);}
+
+  /* ---------- Bottom nav ---------- */
+  .tabbar{position:absolute;bottom:0;left:0;right:0;height:74px;background:rgba(255,255,255,.94);backdrop-filter:blur(12px);border-top:1px solid var(--border);display:flex;z-index:50;padding-bottom:6px;}
+  .tabbar button{flex:1;border:none;background:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;cursor:pointer;color:var(--muted);font-weight:800;font-size:10.5px;padding-top:8px;}
+  .tabbar button .ic{font-size:21px;line-height:1;}
+  .tabbar button.active{color:var(--primary-dark);}
+  .tabbar button.active .ic{transform:translateY(-1px);}
+</style>
+</head>
+<body>
+<div class="phone">
+  <div class="notch"></div>
+  <div class="statusbar">
+    <span id="clock">9:41</span>
+    <div class="dots"><span></span><span></span><span></span><span style="opacity:.4"></span>
+      <span style="margin-left:6px;font-weight:800">5G</span>
+      <span style="margin-left:4px">🔋</span>
+    </div>
+  </div>
+
+  <div class="screen-wrap" id="screenWrap"></div>
+
+  <button class="fab" id="fab" style="display:none" onclick="openNote()">+</button>
+
+  <nav class="tabbar" id="tabbar">
+    <button data-tab="resumos" class="active" onclick="go('resumos')"><span class="ic">📚</span>Resumos</button>
+    <button data-tab="flashcards" onclick="go('flashcards')"><span class="ic">🃏</span>Flashcards</button>
+    <button data-tab="quiz" onclick="go('quiz')"><span class="ic">✏️</span>Questões</button>
+    <button data-tab="notas" onclick="go('notas')"><span class="ic">📝</span>Notas</button>
+  </nav>
+
+  <!-- Note editor sheet -->
+  <div class="modal" id="noteModal">
+    <div class="sheet">
+      <div class="sheet-head">
+        <button onclick="closeNote()">Cancelar</button>
+        <h3 id="noteSheetTitle">Nova nota</h3>
+        <button class="save" onclick="saveNote()">Salvar</button>
+      </div>
+      <div class="sheet-body">
+        <input class="title" id="noteTitle" placeholder="Título da nota" />
+        <div class="chips" id="noteChips"></div>
+        <textarea id="noteContent" placeholder="Escreva seu resumo, mnemônico, observação de plantão..."></textarea>
+        <button class="btn ghost del" id="noteDelBtn" style="display:none;color:var(--danger);border-color:var(--danger-soft)" onclick="deleteNote()">Excluir nota</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ============================ DATA ============================ */
+const DISCIPLINES = [
+  {id:'cardio', name:'Cardiologia', emoji:'❤️', color:'#FEE2E2', icColor:'#DC2626', desc:'8 resumos'},
+  {id:'farmaco', name:'Farmacologia', emoji:'💊', color:'#DBEAFE', icColor:'#2563EB', desc:'6 resumos'},
+  {id:'urgencia', name:'Urgência e Emergência', emoji:'🚑', color:'#FEF3C7', icColor:'#D97706', desc:'7 resumos'},
+  {id:'mulher', name:'Saúde da Mulher', emoji:'🤰', color:'#FCE7F3', icColor:'#DB2777', desc:'5 resumos'},
+  {id:'semio', name:'Semiologia', emoji:'🩺', color:'#DDF8EF', icColor:'#0F766E', desc:'6 resumos'},
+  {id:'micro', name:'Microbiologia', emoji:'🦠', color:'#E0E7FF', icColor:'#4F46E5', desc:'4 resumos'},
+];
+
+const TOPICS = {
+  cardio:[
+    {id:'ic', title:'Insuficiência Cardíaca', sub:'Fisiopatologia, classificação e manejo', tag:'Essencial'},
+    {id:'iam', title:'Infarto Agudo do Miocárdio', sub:'Diagnóstico, ECG e cuidados de enfermagem', tag:'Essencial'},
+    {id:'has', title:'Hipertensão Arterial Sistêmica', sub:'Aferição, metas e classes', tag:'Frequente'},
+    {id:'arrit', title:'Arritmias e Leitura de ECG', sub:'Ritmos chocáveis e não chocáveis', tag:''},
+  ],
+  farmaco:[
+    {id:'vaso', title:'Drogas Vasoativas', sub:'Noradrenalina, dobutamina, diluições', tag:'Essencial'},
+    {id:'atb', title:'Antibioticoterapia', sub:'Classes, espectro e tempos de infusão', tag:'Frequente'},
+    {id:'insulina', title:'Insulinoterapia', sub:'Tipos, curvas e conservação', tag:''},
+  ],
+  urgencia:[
+    {id:'pcr', title:'Parada Cardiorrespiratória (PCR)', sub:'Suporte básico e avançado de vida', tag:'Essencial'},
+    {id:'sepse', title:'Sepse e Choque Séptico', sub:'Pacote de 1 hora e ressuscitação', tag:'Essencial'},
+    {id:'trauma', title:'Atendimento ao Politraumatizado', sub:'Avaliação primária XABCDE', tag:''},
+  ],
+  mulher:[
+    {id:'preeclamp', title:'Pré-eclâmpsia e Eclâmpsia', sub:'Sinais de gravidade e sulfato de magnésio', tag:'Essencial'},
+    {id:'preparto', title:'Trabalho de Parto', sub:'Fases clínicas e assistência', tag:'Frequente'},
+  ],
+  semio:[
+    {id:'sinaisvitais', title:'Sinais Vitais', sub:'Valores de referência e técnica', tag:'Essencial'},
+    {id:'glasgow', title:'Escala de Coma de Glasgow', sub:'Avaliação neurológica do paciente', tag:'Frequente'},
+  ],
+  micro:[
+    {id:'precaucoes', title:'Precauções e Isolamento', sub:'Contato, gotículas e aerossóis', tag:'Essencial'},
+  ],
+};
+
+const SUMMARIES = {
+  ic:{title:'Insuficiência Cardíaca', disc:'Cardiologia', read:'7 min', sections:[
+    {h:'Conceito', type:'p', body:'Síndrome clínica em que o coração é <span class="hl">incapaz de bombear sangue</span> em quantidade suficiente para atender às demandas metabólicas dos tecidos, ou só consegue à custa de elevadas pressões de enchimento.'},
+    {h:'Classificação NYHA', type:'ul', items:[
+      '<b>Classe I:</b> sem limitação às atividades habituais.',
+      '<b>Classe II:</b> leve limitação; dispneia aos esforços moderados.',
+      '<b>Classe III:</b> limitação acentuada; sintomas aos pequenos esforços.',
+      '<b>Classe IV:</b> sintomas em repouso.'
+    ]},
+    {h:'Sinais e sintomas', type:'ul', items:[
+      'IC esquerda: dispneia, ortopneia, dispneia paroxística noturna, estertores.',
+      'IC direita: edema de MMII, turgência jugular, hepatomegalia, ascite.'
+    ]},
+    {type:'callout', variant:'', h:'Cuidados de enfermagem', body:'Controle rigoroso de peso diário, balanço hídrico, restrição hidrossalina, posição de Fowler e monitorização de sinais de congestão.'},
+    {type:'callout', variant:'warn', h:'Atenção', body:'Ganho de peso > 2 kg em 3 dias sugere descompensação e retenção hídrica — comunicar a equipe.'}
+  ]},
+  pcr:{title:'Parada Cardiorrespiratória', disc:'Urgência e Emergência', read:'9 min', sections:[
+    {h:'Reconhecimento', type:'p', body:'Avaliar <span class="hl">responsividade, respiração e pulso central</span> (carotídeo) em até 10 segundos. Ausência = iniciar RCP imediatamente e acionar o time.'},
+    {h:'RCP de alta qualidade', type:'ul', items:[
+      'Frequência de <b>100 a 120 compressões/min</b>.',
+      'Profundidade de <b>5 a 6 cm</b> no adulto.',
+      'Permitir retorno total do tórax entre as compressões.',
+      'Minimizar interrupções (< 10 s).',
+      'Relação <b>30:2</b> sem via aérea avançada.'
+    ]},
+    {h:'Ritmos', type:'ul', items:[
+      '<b>Chocáveis:</b> FV e TV sem pulso → desfibrilar.',
+      '<b>Não chocáveis:</b> AESP e assistolia → RCP + adrenalina.'
+    ]},
+    {type:'callout', variant:'danger', h:'Medicação', body:'Adrenalina 1 mg IV/IO a cada 3–5 min. Em ritmo chocável refratário: amiodarona 300 mg em bolus.'},
+    {type:'callout', variant:'', h:'Pós-PCR', body:'Após retorno da circulação espontânea: otimizar oxigenação, controle da PA, ECG de 12 derivações e controle direcionado de temperatura.'}
+  ]},
+  vaso:{title:'Drogas Vasoativas', disc:'Farmacologia', read:'6 min', sections:[
+    {h:'Conceito', type:'p', body:'Fármacos que atuam no <span class="hl">tônus vascular e na contratilidade</span> cardíaca, usados em estados de choque. Sempre em bomba de infusão e, preferencialmente, em acesso central.'},
+    {h:'Principais drogas', type:'ul', items:[
+      '<b>Noradrenalina:</b> vasopressor de escolha no choque séptico.',
+      '<b>Dobutamina:</b> inotrópico, melhora o débito cardíaco.',
+      '<b>Dopamina:</b> efeito dose-dependente.',
+      '<b>Nitroprussiato:</b> vasodilatador, fotossensível (proteger da luz).'
+    ]},
+    {type:'callout', variant:'danger', h:'Segurança', body:'Nunca administrar em bolus. Monitorizar o sítio de punção: extravasamento de noradrenalina causa necrose tecidual.'},
+    {type:'callout', variant:'warn', h:'Desmame', body:'A redução deve ser gradual, monitorando PA continuamente. Suspensão abrupta pode causar hipotensão grave.'}
+  ]},
+  sinaisvitais:{title:'Sinais Vitais', disc:'Semiologia', read:'5 min', sections:[
+    {h:'Valores de referência (adulto)', type:'ul', items:[
+      '<b>FC:</b> 60–100 bpm.',
+      '<b>FR:</b> 12–20 irpm.',
+      '<b>PA:</b> ~120/80 mmHg.',
+      '<b>Temperatura:</b> 36–37,5 °C.',
+      '<b>SatO₂:</b> ≥ 95%.'
+    ]},
+    {type:'callout', variant:'', h:'Boa prática', body:'Aferir a PA com manguito adequado à circunferência do braço (largura ~40% da circunferência) e o paciente em repouso por 5 minutos.'},
+    {type:'callout', variant:'warn', h:'Alterações', body:'Taquicardia + taquipneia + hipotensão são sinais precoces de instabilidade hemodinâmica — sempre reavaliar.'}
+  ]},
+};
+
+const DECKS = [
+  {id:'cardio', name:'Cardiologia', emoji:'❤️', color:'#FEE2E2'},
+  {id:'farmaco', name:'Farmacologia', emoji:'💊', color:'#DBEAFE'},
+  {id:'urgencia', name:'Urgência', emoji:'🚑', color:'#FEF3C7'},
+];
+const CARDS = {
+  cardio:[
+    {q:'Quais são os sinais clássicos da IC direita?', a:'Edema de MMII, turgência jugular, hepatomegalia e ascite (congestão sistêmica).'},
+    {q:'O que significa NYHA classe IV?', a:'Sintomas presentes mesmo em repouso — pior classe funcional.'},
+    {q:'Qual ganho de peso sugere descompensação da IC?', a:'Ganho > 2 kg em 3 dias indica retenção hídrica e descompensação.'},
+    {q:'Qual a tríade clássica da IC esquerda?', a:'Dispneia, ortopneia e dispneia paroxística noturna.'},
+  ],
+  farmaco:[
+    {q:'Vasopressor de escolha no choque séptico?', a:'Noradrenalina.'},
+    {q:'Por que o nitroprussiato deve ser protegido da luz?', a:'Porque é fotossensível e se degrada com a exposição luminosa.'},
+    {q:'Risco do extravasamento de noradrenalina?', a:'Necrose tecidual local — por isso o acesso central é preferido.'},
+  ],
+  urgencia:[
+    {q:'Frequência ideal das compressões na RCP?', a:'100 a 120 compressões por minuto.'},
+    {q:'Quais são os ritmos chocáveis?', a:'Fibrilação Ventricular (FV) e Taquicardia Ventricular sem pulso (TV).'},
+    {q:'Dose e intervalo da adrenalina na PCR?', a:'1 mg IV/IO a cada 3 a 5 minutos.'},
+    {q:'Profundidade correta das compressões no adulto?', a:'Entre 5 e 6 cm.'},
+  ],
+};
+
+const QUIZZES = {
+  cardio:{name:'Cardiologia', emoji:'❤️', color:'#FEE2E2', questions:[
+    {tag:'Cardiologia', q:'Paciente com IC apresenta ganho de 3 kg em 2 dias. Qual a conduta de enfermagem mais adequada?',
+     options:['Aumentar a oferta hídrica','Comunicar a equipe — sinal de descompensação','Liberar dieta hipersódica','Suspender a monitorização'], correct:1,
+     exp:'Ganho rápido de peso indica retenção hídrica e descompensação da IC, devendo ser comunicado prontamente.'},
+    {tag:'Cardiologia', q:'Na classificação NYHA, qual classe indica sintomas em repouso?',
+     options:['Classe I','Classe II','Classe III','Classe IV'], correct:3,
+     exp:'A classe IV representa sintomas mesmo em repouso, sendo a pior classe funcional.'},
+    {tag:'Cardiologia', q:'São sinais de IC direita, EXCETO:',
+     options:['Turgência jugular','Edema de MMII','Ortopneia','Hepatomegalia'], correct:2,
+     exp:'Ortopneia é sinal de congestão pulmonar (IC esquerda). Os demais são de congestão sistêmica (IC direita).'},
+  ]},
+  urgencia:{name:'Urgência', emoji:'🚑', color:'#FEF3C7', questions:[
+    {tag:'Urgência', q:'Qual a relação compressão-ventilação na RCP do adulto sem via aérea avançada?',
+     options:['15:2','30:2','5:1','10:2'], correct:1,
+     exp:'A relação recomendada é 30 compressões para 2 ventilações enquanto não houver via aérea avançada.'},
+    {tag:'Urgência', q:'Diante de um ritmo de assistolia, qual a conduta?',
+     options:['Desfibrilar imediatamente','Cardioverter','RCP e adrenalina (ritmo não chocável)','Apenas observar'], correct:2,
+     exp:'Assistolia é ritmo NÃO chocável. A conduta é RCP de alta qualidade associada à adrenalina.'},
+    {tag:'Urgência', q:'A profundidade adequada das compressões torácicas no adulto é:',
+     options:['2 a 3 cm','5 a 6 cm','8 a 10 cm','O máximo possível'], correct:1,
+     exp:'A profundidade recomendada é de 5 a 6 cm, permitindo o retorno total do tórax entre compressões.'},
+  ]},
+  farmaco:{name:'Farmacologia', emoji:'💊', color:'#DBEAFE', questions:[
+    {tag:'Farmacologia', q:'Qual o vasopressor de primeira escolha no choque séptico?',
+     options:['Dobutamina','Dopamina','Noradrenalina','Adrenalina'], correct:2,
+     exp:'A noradrenalina é o vasopressor de escolha no choque séptico segundo as diretrizes atuais.'},
+    {tag:'Farmacologia', q:'Cuidado essencial ao administrar noradrenalina:',
+     options:['Aplicar em bolus rápido','Monitorar o sítio (risco de necrose)','Expor à luz','Diluir em SF a 0,45%'], correct:1,
+     exp:'O extravasamento causa necrose tecidual; o sítio deve ser monitorado e o acesso central é preferencial.'},
+  ]},
+};
+
+const NOTE_TAGS = ['Plantão','Resumo','Mnemônico','Prova','Procedimento'];
+const SEED_NOTES = [
+  {id:1, title:'Mnemônico XABCDE — Trauma', tag:'Mnemônico',
+   content:'X – Exsanguinação (hemorragia exsanguinante)\nA – Vias aéreas + estabilização cervical\nB – Boa ventilação (respiração)\nC – Circulação e controle de hemorragia\nD – Disfunção neurológica (Glasgow)\nE – Exposição com controle de hipotermia', date:'14 jun'},
+  {id:2, title:'Diluição Noradrenalina', tag:'Plantão',
+   content:'Padrão da unidade: 4 ampolas (16 mg) em 234 mL de SG5% = 250 mL → 64 mcg/mL.\nSempre em BIC e acesso central. Conferir bomba a cada troca de plantão.', date:'12 jun'},
+];
+
+/* ============================ STATE ============================ */
+let currentTab='resumos';
+let editingNoteId=null;
+let selectedTag='Resumo';
+const wrap=document.getElementById('screenWrap');
+
+function loadNotes(){
+  try{ const s=localStorage.getItem('enfernote_notes'); if(s) return JSON.parse(s); }catch(e){}
+  return [...SEED_NOTES];
+}
+function saveNotes(n){ try{ localStorage.setItem('enfernote_notes', JSON.stringify(n)); }catch(e){} }
+let NOTES=loadNotes();
+
+/* ============================ NAV ============================ */
+function go(tab){
+  currentTab=tab;
+  document.querySelectorAll('.tabbar button').forEach(b=>b.classList.toggle('active', b.dataset.tab===tab));
+  document.getElementById('fab').style.display = tab==='notas' ? 'flex' : 'none';
+  render();
+}
+function render(){
+  if(currentTab==='resumos') renderResumos();
+  else if(currentTab==='flashcards') renderFlashHome();
+  else if(currentTab==='quiz') renderQuizHome();
+  else if(currentTab==='notas') renderNotas();
+}
+function setScreen(html){ wrap.innerHTML = '<div class="screen active">'+html+'</div>'; wrap.scrollTop=0; }
+
+/* ============================ RESUMOS ============================ */
+function renderResumos(){
+  let discs = DISCIPLINES.map((d,i)=>`
+    <div class="disc" onclick="openDiscipline('${d.id}')">
+      <div class="ic" style="background:${d.color};color:${d.icColor}">${d.emoji}</div>
+      <h4>${d.name}</h4><p>${d.desc}</p>
+      <div class="bar"><i style="width:${[70,45,60,30,55,20][i]}%"></i></div>
+    </div>`).join('');
+  setScreen(`
+    <div class="topbar">
+      <div class="brand">
+        <div class="logo">E</div>
+        <div><h1>EnferNote</h1><small>Resumos de Enfermagem</small></div>
+      </div>
+      <div class="greet"><h2>Bom estudo, Paulo 👋</h2><p>Continue de onde parou e mantenha a ofensiva.</p></div>
+    </div>
+    <div class="stat-row">
+      <div class="stat"><div class="n teal">36</div><div class="l">Resumos</div></div>
+      <div class="stat"><div class="n gold">7</div><div class="l">Dias seguidos</div></div>
+      <div class="stat"><div class="n green">82%</div><div class="l">Acertos</div></div>
+    </div>
+    <div class="section"><div class="section-head"><h3>Continuar estudando</h3></div></div>
+    <div class="section" style="padding-top:0">
+      <div class="topic" onclick="openSummary('ic')">
+        <div class="ix">❤️</div>
+        <div class="body"><h4>Insuficiência Cardíaca</h4><p>Cardiologia · 70% concluído</p></div>
+        <div class="chev">›</div>
+      </div>
+    </div>
+    <div class="section"><div class="section-head"><h3>Disciplinas</h3></div></div>
+    <div class="disc-grid">${discs}</div>
+  `);
+}
+
+function openDiscipline(id){
+  const d=DISCIPLINES.find(x=>x.id===id);
+  const topics=(TOPICS[id]||[]).map((t,i)=>`
+    <div class="topic" onclick="openSummary('${t.id}')">
+      <div class="ix">${String(i+1).padStart(2,'0')}</div>
+      <div class="body"><h4>${t.title}</h4><p>${t.sub}</p></div>
+      ${t.tag?`<span class="tag">${t.tag}</span>`:''}
+      <div class="chev">›</div>
+    </div>`).join('');
+  setScreen(`
+    <div class="detail-head">
+      <button class="back" onclick="go('resumos')">‹ Disciplinas</button>
+      <div style="display:flex;align-items:center;gap:12px;margin-top:8px">
+        <div class="ic" style="width:52px;height:52px;border-radius:15px;background:${d.color};color:${d.icColor};display:flex;align-items:center;justify-content:center;font-size:27px">${d.emoji}</div>
+        <div><h2 style="font-size:24px">${d.name}</h2><p style="color:var(--text-soft);font-size:13px;font-weight:600;margin-top:2px">${(TOPICS[id]||[]).length} resumos disponíveis</p></div>
+      </div>
+    </div>
+    <div class="section" style="padding-top:14px">${topics}</div>
+  `);
+}
+
+function openSummary(id){
+  const s=SUMMARIES[id];
+  if(!s){
+    setScreen(`<div class="detail-head"><button class="back" onclick="render()">‹ Voltar</button></div>
+      <div class="empty"><div class="e">🚧</div><h3>Resumo em produção</h3><p>Este conteúdo ainda está sendo escrito pela equipe editorial.</p></div>`);
+    return;
+  }
+  const body=s.sections.map(sec=>{
+    if(sec.type==='p') return `<h3><span class="b"></span>${sec.h}</h3><p>${sec.body}</p>`;
+    if(sec.type==='ul') return `<h3><span class="b"></span>${sec.h}</h3><ul>${sec.items.map(i=>`<li>${i}</li>`).join('')}</ul>`;
+    if(sec.type==='callout') return `<div class="callout ${sec.variant}"><h5>${sec.h}</h5><p>${sec.body}</p></div>`;
+    return '';
+  }).join('');
+  setScreen(`
+    <div class="detail-head">
+      <button class="back" onclick="render()">‹ ${s.disc}</button>
+      <h2>${s.title}</h2>
+      <div class="meta"><span class="tag" style="background:var(--primary-soft);color:var(--primary-dark)">${s.disc}</span><span class="tag">⏱ ${s.read} de leitura</span></div>
+    </div>
+    <div class="summary-body">${body}
+      <div style="height:14px"></div>
+      <button class="btn ghost" onclick="go('flashcards')">🃏 Revisar com flashcards</button>
+      <div style="height:10px"></div>
+      <button class="btn" onclick="go('quiz')">✏️ Testar conhecimento</button>
+    </div>
+  `);
+}
+
+/* ============================ FLASHCARDS ============================ */
+let fcState=null;
+function renderFlashHome(){
+  const decks=DECKS.map(d=>{
+    const due=(CARDS[d.id]||[]).length;
+    return `<div class="deck" onclick="startDeck('${d.id}')">
+      <div class="ic" style="background:${d.color}">${d.emoji}</div>
+      <div class="body"><h4>${d.name}</h4><p>${(CARDS[d.id]||[]).length} cartões · revisão espaçada</p></div>
+      <div class="due">${due}</div>
+    </div>`;
+  }).join('');
+  setScreen(`
+    <div class="page-title"><h2>Flashcards</h2><p>Revisão espaçada para fixar o conteúdo</p></div>
+    <div class="stat-row" style="padding-top:10px">
+      <div class="stat"><div class="n teal">11</div><div class="l">Para hoje</div></div>
+      <div class="stat"><div class="n gold">3</div><div class="l">Baralhos</div></div>
+      <div class="stat"><div class="n green">148</div><div class="l">Revisados</div></div>
+    </div>
+    <div class="section"><div class="section-head"><h3>Seus baralhos</h3></div></div>
+    <div class="deck-list">${decks}</div>
+  `);
+}
+function startDeck(id){
+  fcState={cards:[...CARDS[id]], i:0, flipped:false, deck:DECKS.find(d=>d.id===id), done:0, again:[]};
+  renderFlashcard();
+}
+function renderFlashcard(){
+  const st=fcState;
+  if(st.i>=st.cards.length){
+    if(st.again.length){ st.cards=st.again; st.again=[]; st.i=0; }
+    else return renderFlashDone();
+  }
+  const total=st.cards.length; const card=st.cards[st.i];
+  const pct=Math.round((st.i/total)*100);
+  setScreen(`
+    <div class="detail-head" style="padding-bottom:0"><button class="back" onclick="renderFlashHome()">‹ ${st.deck.name}</button></div>
+    <div class="fc-stage">
+      <div class="fc-progress"><i style="width:${pct}%"></i></div>
+      <div class="fc-count">Cartão ${st.i+1} de ${total}</div>
+      <div class="flashcard ${st.flipped?'flipped':''}" id="flashcard" onclick="flipCard()">
+        <div class="fc-inner">
+          <div class="fc-face fc-front">
+            <div class="fc-label">Pergunta</div>
+            <div class="fc-q">${card.q}</div>
+            <div class="fc-hint">Toque para ver a resposta</div>
+          </div>
+          <div class="fc-face fc-back">
+            <div class="fc-label">Resposta</div>
+            <div class="fc-a">${card.a}</div>
+            <div class="fc-hint">Toque para voltar</div>
+          </div>
+        </div>
+      </div>
+      <div class="fc-actions" style="visibility:${st.flipped?'visible':'hidden'}">
+        <button class="again" onclick="rateCard('again')">😕<span>Errei<br><small>de novo</small></span></button>
+        <button class="hard" onclick="rateCard('hard')">🤔<span>Difícil<br><small>1 dia</small></span></button>
+        <button class="good" onclick="rateCard('good')">😄<span>Acertei<br><small>4 dias</small></span></button>
+      </div>
+    </div>
+  `);
+}
+function flipCard(){ fcState.flipped=!fcState.flipped; renderFlashcard(); }
+function rateCard(r){
+  if(r==='again') fcState.again.push(fcState.cards[fcState.i]);
+  fcState.done++; fcState.i++; fcState.flipped=false; renderFlashcard();
+}
+function renderFlashDone(){
+  setScreen(`
+    <div class="detail-head" style="padding-bottom:0"><button class="back" onclick="renderFlashHome()">‹ Baralhos</button></div>
+    <div class="fc-done">
+      <div class="big">🎉</div>
+      <h3>Revisão concluída!</h3>
+      <p>Você revisou ${fcState.done} cartões de ${fcState.deck.name}. Volte amanhã para manter a ofensiva.</p>
+      <div style="height:24px"></div>
+      <button class="btn" onclick="renderFlashHome()">Voltar aos baralhos</button>
+    </div>
+  `);
+}
+
+/* ============================ QUIZ ============================ */
+let qzState=null;
+function renderQuizHome(){
+  const cards=Object.keys(QUIZZES).map(k=>{
+    const q=QUIZZES[k];
+    return `<div class="quiz-card" onclick="startQuiz('${k}')">
+      <div class="ic" style="background:${q.color}">${q.emoji}</div>
+      <div class="body"><h4>${q.name}</h4><p>${q.questions.length} questões · múltipla escolha</p></div>
+      <div class="chev" style="color:var(--muted);font-size:20px">›</div>
+    </div>`;
+  }).join('');
+  setScreen(`
+    <div class="page-title"><h2>Questões</h2><p>Teste seu conhecimento e veja a explicação</p></div>
+    <div class="quiz-intro" style="padding-top:14px"><div class="section-head" style="margin-top:4px"><h3>Simulados por tema</h3></div>${cards}</div>
+  `);
+}
+function startQuiz(id){
+  qzState={quiz:QUIZZES[id], i:0, score:0, answered:false, sel:null};
+  renderQuestion();
+}
+function renderQuestion(){
+  const st=qzState; const q=st.quiz.questions[st.i]; const total=st.quiz.questions.length;
+  const opts=q.options.map((o,idx)=>{
+    let cls='opt';
+    if(st.answered){ cls+=' disabled'; if(idx===q.correct) cls+=' correct'; else if(idx===st.sel) cls+=' wrong'; }
+    return `<div class="${cls}" onclick="answer(${idx})"><div class="k">${String.fromCharCode(65+idx)}</div><div>${o}</div></div>`;
+  }).join('');
+  setScreen(`
+    <div class="detail-head" style="padding-bottom:0"><button class="back" onclick="renderQuizHome()">‹ ${st.quiz.name}</button></div>
+    <div class="q-stage">
+      <div class="q-meta"><span class="step">Questão ${st.i+1} de ${total}</span><span class="score">⭐ ${st.score} pts</span></div>
+      <div class="fc-progress" style="margin-bottom:16px"><i style="width:${(st.i/total)*100}%"></i></div>
+      <div class="q-question"><span class="qtag">${q.tag}</span><h3>${q.q}</h3></div>
+      ${opts}
+      ${st.answered?`<div class="q-explain"><h5>${st.sel===q.correct?'✅ Resposta correta':'❌ Resposta incorreta'}</h5><p>${q.exp}</p></div>
+        <button class="btn" onclick="nextQuestion()">${st.i+1<total?'Próxima questão':'Ver resultado'}</button>`:''}
+    </div>
+  `);
+}
+function answer(idx){
+  if(qzState.answered) return;
+  qzState.answered=true; qzState.sel=idx;
+  if(idx===qzState.quiz.questions[qzState.i].correct) qzState.score+=10;
+  renderQuestion();
+}
+function nextQuestion(){
+  qzState.i++; qzState.answered=false; qzState.sel=null;
+  if(qzState.i>=qzState.quiz.questions.length) renderQuizResult();
+  else renderQuestion();
+}
+function renderQuizResult(){
+  const st=qzState; const total=st.quiz.questions.length; const correct=st.score/10;
+  const pct=Math.round((correct/total)*100);
+  const msg = pct>=80?'Excelente! Você domina o tema. 🏆' : pct>=50?'Bom trabalho! Revise os pontos que errou.' : 'Continue estudando — revise o resumo e tente de novo.';
+  setScreen(`
+    <div class="quiz-result">
+      <div class="ring" style="--pct:${pct}%"><div class="inner"><div class="pc">${pct}%</div><div class="pl">acertos</div></div></div>
+      <h3>${correct} de ${total} corretas</h3>
+      <p>${msg}</p>
+      <button class="btn" onclick="startQuiz('${Object.keys(QUIZZES).find(k=>QUIZZES[k]===st.quiz)}')">Refazer simulado</button>
+      <div style="height:10px"></div>
+      <button class="btn ghost" onclick="renderQuizHome()">Escolher outro tema</button>
+    </div>
+  `);
+}
+
+/* ============================ NOTAS ============================ */
+function renderNotas(filter=''){
+  const list = NOTES.filter(n=> !filter || (n.title+n.content).toLowerCase().includes(filter.toLowerCase()));
+  const items = list.length ? list.map(n=>`
+    <div class="note" onclick="openNote(${n.id})">
+      <h4>${escapeHtml(n.title)||'Sem título'}</h4>
+      <p>${escapeHtml(n.content)||'Sem conteúdo'}</p>
+      <div class="foot"><span class="pill">${n.tag}</span><span class="date">${n.date}</span></div>
+    </div>`).join('')
+    : `<div class="empty"><div class="e">📝</div><h3>${filter?'Nada encontrado':'Nenhuma nota ainda'}</h3><p>${filter?'Tente outra busca.':'Toque no + para criar seu primeiro resumo pessoal.'}</p></div>`;
+  setScreen(`
+    <div class="page-title"><h2>Minhas notas</h2><p>${NOTES.length} ${NOTES.length===1?'nota salva':'notas salvas'}</p></div>
+    <div class="note-search"><input placeholder="🔍  Buscar nas notas..." oninput="renderNotas(this.value)" value="${escapeHtml(filter)}" /></div>
+    <div class="section" style="padding-top:0">${items}</div>
+  `);
+}
+function openNote(id){
+  editingNoteId = (typeof id==='number') ? id : null;
+  const n = editingNoteId ? NOTES.find(x=>x.id===editingNoteId) : null;
+  document.getElementById('noteSheetTitle').textContent = n?'Editar nota':'Nova nota';
+  document.getElementById('noteTitle').value = n?n.title:'';
+  document.getElementById('noteContent').value = n?n.content:'';
+  selectedTag = n?n.tag:'Resumo';
+  document.getElementById('noteDelBtn').style.display = n?'block':'none';
+  document.getElementById('noteChips').innerHTML = NOTE_TAGS.map(t=>`<span class="chip ${t===selectedTag?'sel':''}" onclick="pickTag('${t}',this)">${t}</span>`).join('');
+  document.getElementById('noteModal').classList.add('open');
+}
+function pickTag(t,el){ selectedTag=t; document.querySelectorAll('#noteChips .chip').forEach(c=>c.classList.remove('sel')); el.classList.add('sel'); }
+function closeNote(){ document.getElementById('noteModal').classList.remove('open'); }
+function saveNote(){
+  const title=document.getElementById('noteTitle').value.trim();
+  const content=document.getElementById('noteContent').value.trim();
+  if(!title && !content){ closeNote(); return; }
+  const date=new Date().toLocaleDateString('pt-BR',{day:'2-digit',month:'short'}).replace('.','');
+  if(editingNoteId){
+    const n=NOTES.find(x=>x.id===editingNoteId);
+    n.title=title; n.content=content; n.tag=selectedTag; n.date=date;
+  } else {
+    NOTES.unshift({id:Date.now(), title, content, tag:selectedTag, date});
+  }
+  saveNotes(NOTES); closeNote(); renderNotas();
+}
+function deleteNote(){
+  if(editingNoteId){ NOTES=NOTES.filter(x=>x.id!==editingNoteId); saveNotes(NOTES); }
+  closeNote(); renderNotas();
+}
+function escapeHtml(s){ return (s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+
+/* ============================ INIT ============================ */
+function tick(){ const d=new Date(); document.getElementById('clock').textContent = d.getHours()+':'+String(d.getMinutes()).padStart(2,'0'); }
+tick(); setInterval(tick,30000);
+render();
+</script>
+</body>
+</html>
